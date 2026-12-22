@@ -1,0 +1,38 @@
+#waterTools,#lotSites{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:5px;margin:9px 0 13px}
+#waterTools button,#lotSites button{font-size:12px;padding:8px 4px}
+#allFlood{background:#e0f3ef;color:#115a54;border-color:#aacfcb}
+#allFlood:hover,#allFlood[aria-pressed=true]{background:#14675f;color:#fff;border-color:#14675f}
+#lotSites{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1px}
+#numbers .chosen,#lotSites .chosen{box-shadow:inset 0 -4px #198460}
+#farmPanel .allStreams{margin-top:6px}
+#estimate,#basket,#basinDetail{font-size:12px;padding:11px 13px;background:#f0f3e8;border:1px solid #d5dfce;border-radius:9px;margin:10px 0;line-height:1.45}
+#estimate p,#basket p,#basinDetail p{font-size:11.5px;margin:5px 0;color:#415c53}
+#price,#monthlyTotal{font-size:16px;letter-spacing:-.3px;font-weight:650}
+#estimate .quiet,#basket .quiet{font-size:12px;padding:3px 1px}
+#lotNote{color:#914323}
+#estimate #toggleLot{padding:7px 12px;font-size:12px}
+#toggleLot:disabled{opacity:.47;cursor:default}
+#estimate label{margin:6px 0 3px}
+#estimate #yardSize{cursor:text;padding:5px 7px;border:1px solid #96ab9d;border-radius:5px;width:118px;font:inherit;background:white}
+#basket{background:#e2f0e8}
+#lotRows{max-height:146px;overflow:auto;font-variant-numeric:tabular-nums}
+#lotRows .row{border-bottom:1px solid #153d371f;justify-content:flex-end;gap:10px}
+#lotRows .row button:first-child{margin-right:auto}
+#lotRows .row button:last-child{font-size:17px;padding:2px 5px}
+#basinPanel .row{gap:10px;margin:6px 0}
+#basinPanel select{flex:1;min-width:0;width:auto;margin:0}
+#basinPanel #basinDetail{font-size:14px;font-variant-numeric:tabular-nums}
+#basinPanel .hydroLegend{display:flex;flex-wrap:wrap;gap:5px 16px;margin:11px 0}
+#basinPanel label{display:flex;gap:5px;align-items:center;font-size:12px;margin:0}
+#basinPanel input{margin:0;accent-color:#14675f}
+#basinPanel i{height:12px;width:12px;border-radius:3px}
+#basinWidth{width:100%}
+#basinList{display:grid;gap:4px;margin:10px 0}
+#basinList button{font-weight:400;justify-content:flex-start;text-align:left;padding:7px 10px;font-size:12px;font-variant-numeric:tabular-nums}
+#basinList b{margin-right:auto}
+#basinList span{border-radius:50%;background:var(--swatch);color:#0a2925;display:grid;place-items:center;width:22px;height:22px;font-weight:650}
+.basinLink{display:block;margin-top:10px;text-align:left;padding:7px 9px;font-size:12px}
+@media(max-width:440px){#waterTools button{font-size:11px}#price,#monthlyTotal{font-size:14px}#waterTools{grid-template-columns:1.7fr 1fr}#view{min-height:340px}}
+#farmPanel.bulk #farmSummary{display:none}
+#basket small{display:block;margin-top:5px;font-size:11px}
+#loading{z-index:2;left:50%;transform:translateX(-50%);background:#fffef8eb;border:1px solid #ced9c7;border-radius:8px;padding:11px 18px;width:max-content;max-width:90%;pointer-events:none}

@@ -1,0 +1,64 @@
+# Floodplains
+
+An interactive relief and 3D atlas of Short’s Family Farm, Chimacum Creek and the Quimper Peninsula. The static site starts at the farm. It includes field estimates, FEMA flood hazard, stream buffers, drainage boundaries, land cover, habitat, groundwater observations and LiDAR download links.
+
+## Local preview
+
+From the repository root, run the following command.
+
+~~~sh
+python3 -m http.server 18794 --bind 127.0.0.1 --directory docs
+~~~
+
+Open [the farm](http://127.0.0.1:18794/#farm), [Chimacum Creek](http://127.0.0.1:18794/#watersheds/chimacum) or [all watersheds](http://127.0.0.1:18794/#watersheds). The old Chimacum-LiDAR.html URL redirects to the same application. Use a modern browser with gzip DecompressionStream support. The 3D view requires WebGL 2. WebXR additionally depends on a compatible headset and secure origin.
+
+## GitHub Pages
+
+The publish directory is **docs** on **main**. All application and data paths are relative. The website needs no package installation, server process, API key or build step.
+
+1. Push the reviewed main branch to the GitHub repository when ready to publish.
+2. Under Settings → Pages → Build and deployment, choose **Deploy from a branch**, **main** and **/docs**, then save.
+3. Once deployment completes, check the [project site](https://overview-solutions.github.io/floodplains/), [farm](https://overview-solutions.github.io/floodplains/#farm) and [watershed deep link](https://overview-solutions.github.io/floodplains/#watersheds/chimacum). These addresses assume the default project domain.
+
+The dotfile in docs disables Jekyll processing. Files in docs are delivered to visitors, including the terrain, public reference data and default pricing assumptions. Confirm source attribution and redistribution terms before public release. See [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+## Planning controls
+
+- Select a numbered field or choose **Sites & land**. Each of three building envelopes has a separate yard option. Add lots to see monthly totals and export an estimate CSV. Selection stays in memory for the current page.
+- **Select all floodplains & buffers** enables FEMA and mapped river and stream centerlines, restoring 150 ft if the buffer was off. On the farm it replaces the selected lots with all numbered fields touched by either layer. The set follows changes to the width, channels or FEMA checkbox until a lot is added or removed manually. The full-lot estimate and the estimate for the affected portion are alternatives. Adding them would double-count acres.
+- **Full watershed** opens Chimacum Creek from the farm. In the other landscape views, click the map and use the full drainage link for that point. In **Watersheds**, select a numbered map marker, boundary, list entry or dropdown item. **Show all 14** fits the study area. These views also work on 3D terrain.
+- Other routes include #valley, #estuary, #peninsula and #coast. The map URL specifies the extent and drainage selection. It does not encode a lease quote.
+
+### Monthly scenario
+
+| Category | Rate | Measured quantity |
+| --- | ---: | --- |
+| Fields | $12.50/ac | Traced field acres |
+| Nearby land | $0.07/ft² | Estimated open yard or a smaller entered area |
+| Building envelope | $0.10/ft² | Gross mapped envelope |
+
+A yard subtracts fields, ponds, lagoon and mapped historical structure footprints from its envelope. No separately surveyed yard parcels were available. Selecting intersecting lots is blocked for overlaps above one square foot. Unpriced features such as ponds and historical outlines are excluded. The [Port’s Exhibit 7](https://portofpt.com/wp-content/uploads/7.-Current-Tenants-and-Rates1.pdf) refers to building square footage. The gross envelope assumption here can produce much larger prices. A quote is a planning scenario and establishes neither availability nor terms.
+
+Computations use full precision before display rounding. A monthly total may differ by a cent from the sum of rounded line items. Mapped field areas can differ from the Port’s approximate acreages.
+
+### Geography and limits
+
+The farm boundary covers seven Jefferson County parcels. Field and feature polygons are approximate tracings from the Port’s Farm Plan. Distances use NAD83 / UTM zone 10N in meters. Buffer widths run from 0 to 300 ft per side in 25 ft increments. The calculations intersect the actual polygons before display simplification. The union equals flood area plus buffer area minus the intersection. Buffers measure distance from stream centerlines and cannot predict depth, flooding frequency or regulatory setbacks.
+
+The 14 study areas aggregate 24 historical [Hood Canal Coordinating Council catchments](https://services.arcgis.com/grGantog6t6Ry3Fi/arcgis/rest/services/Watershed_Polygons/FeatureServer/9) from the July 2015 source. Twenty touch the original peninsula map. Four additional catchments cover the headwaters and downstream reaches needed to complete Snow and Jimmycomelately creeks. Coastal groups and islands can have several outlets. A watershed indicates surface drainage. It cannot establish the source of a particular flood or delineate a groundwater basin.
+
+The watershed view clips the [FEMA National Flood Hazard Layer](https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28) special flood hazard areas and [USGS NHD](https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6) stream and river centerlines to these drainage areas. The 2026-12-22 regional query included 383 FEMA records. Flood acres use a dissolved hazard footprint intersected with each drainage polygon and include coastal flood hazard. The farm uses its higher-detail Zone A geometry. Consult the [Flood Map Service Center](https://msc.fema.gov/portal/home) for current effective maps. The atlas includes additional imagery, sources, dates and caveats in **Sources & limits**.
+
+## Maintenance
+
+Run the checks with Node.js 20 or newer. To create an optional offline copy, run the second command. This file embeds the local assets. External reference links still require internet access.
+
+~~~sh
+node --test tests/*.test.cjs
+node scripts/standalone.cjs Chimacum-LiDAR.html
+~~~
+
+- docs/index.html, atlas.css and planning.css define the layout. atlas.js handles map interaction, controls, Three.js and WebXR. pricing.js holds the monthly rate model, planning.js manages lot selection, and watersheds.js handles the wider drainage map.
+- docs/data/farm.json includes main stem intersections, lot geometries and overlaps. tributaries.json adds all-stream intersection arrays in matching feature order. watersheds.json stores SVG paths and summary statistics. Regional layers use the same horizontal coordinate system.
+- terrain.bin contains gzipped valley and peninsula grids, their land cover arrays, then the farm grid. The separate drainages.bin loads on demand. Each terrain grid stores unsigned little-endian 16-bit decimeters plus one, followed by unsigned 8-bit hillshade. The 2,200 × 2,200 drainage grid starts at easting 490000 and northing 5335000 and samples [USGS 3DEP](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer) every 17.5 m.
+- Three.js r170 is vendored under its [MIT license](docs/assets/THREE-LICENSE.txt). The datasets retain their respective source terms.

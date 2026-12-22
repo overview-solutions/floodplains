@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floodplains · Chimacum Creek & Quimper Peninsula</title>
+<link rel="stylesheet" href="./atlas.css">
+<link rel="stylesheet" href="./planning.css"></head><body>
+<header><div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#153d37"/><g fill="none" stroke="#d8e9b5" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 Q12 8 19 12 T35 10 M7 23 Q12 14 19 18 T35 16 M7 29 Q12 20 19 24 T35 22 M10 32 Q15 27 21 30 T34 28"/></g></svg><div><h1>Chimacum Creek</h1><small>Short’s Farm · Quimper Peninsula</small></div></div>
+<div class="seg"><button id="flat" class="active">Relief map</button><button id="orbit">3D terrain</button></div><button id="notes">Sources &amp; limits</button></header>
+<main><div id="view"><canvas id="map" aria-label="Terrain, stream, community forest and selected data layer"></canvas><canvas id="gl" hidden></canvas>
+<canvas id="tags3d" aria-hidden="true" hidden></canvas><div id="inspection" hidden><button id="dismiss" aria-label="Close details">×</button><div id="readout"></div></div><div id="loading">Preparing elevation data…</div>
+<div id="north">N<svg width="20" height="30" viewBox="0 0 20 30"><path d="M10 0 L19 27 L10 21 L1 27Z" fill="#23443a"/><path d="M10 3L10 20L17 24Z" fill="#fffef6"/></svg></div>
+<div id="controls"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset view" title="Reset view">↺</button></div><button id="webxr" hidden>WebXR</button><div id="foot"><span id="tip">Select a tile · Drag to pan · Scroll to zoom</span></div></div>
+<aside><div class="seg" aria-label="Map tools"><button class="active" id="showLayers">Layers</button><button id="lidar">LiDAR tiles</button><button id="ground">Groundwater</button></div>
+<section id="landscape">
+<div class="row"><h2 id="areaHeading">Chimacum valley</h2><button id="restore" class="quiet">Reset layers</button></div>
+<p id="extentText">5 × 11 km · Short’s Farm to the Irondale estuary</p>
+<div id="extents" class="seg" aria-label="Map extent"><button id="farm">Farm</button><button id="valley" class="active">Valley</button><button id="estuary">Estuary</button><button id="peninsula">Peninsula</button><button id="coast">Waterfront</button></div>
+<div id="waterTools">
+ <button id="allFlood">Select all floodplains &amp; buffers</button>
+ <button id="watersheds">Watersheds</button>
+</div>
+<section id="basinPanel" hidden>
+ <div class="row"><button id="allBasins">Show all 14</button><select id="basinPicker" aria-label="Full drainage area"></select></div>
+ <div id="basinDetail" aria-live="polite"></div>
+ <div class="hydroLegend">
+  <label><input id="basinFema" type="checkbox" checked><i class="violet"></i>FEMA 1% area</label>
+  <label><input id="basinStreams" type="checkbox" checked><i class="cyan"></i>Stream buffers</label>
+  <label><input id="basinParts" type="checkbox" checked>Catchment boundaries</label>
+ </div>
+ <div class="row"><label for="basinWidth">Distance each side</label><b id="basinFt"></b></div>
+ <input type="range" min="0" max="300" value="150" step="25" id="basinWidth">
+ <p class="micro">Click a drainage area to fit its entire boundary. Numbers match the list below. Purple shows mapped flood hazard, including coastal flooding. Teal shows planning buffers.</p>
+ <div id="basinList"></div>
+ <p class="micro">Coastal groups and islands can have many outlets. A geographic overlap does not establish which stream caused a flood. Flood layers here are clipped to the 14 drainage areas. Faded terrain beyond them provides context.</p>
+</section>
+<div id="farmPanel" hidden>
+ <div id="farmLayer" class="farmChoices">
+  <label><input type="checkbox" id="showFields" checked><i class="gold"></i>Fields</label>
+  <label><input type="checkbox" id="showSites" checked><i class="clay"></i>Sites</label>
+  <label><input type="checkbox" id="showWater" checked><i class="pool"></i>Water</label>
+  <label id="photoRow"><input type="checkbox" id="photo" checked>Aerial</label>
+ </div>
+ <div class="farmControls">
+  <div class="row"><label for="widthFt"><i class="cyan"></i>Creek buffer · each side</label><output for="widthFt" id="distance">150 ft</output></div>
+  <input id="widthFt" type="range" min="0" max="300" step="25" value="150">
+  <div id="ticks" class="row"><button data-ft="0">Off</button><button data-ft="75">75</button><button data-ft="150">150</button><button data-ft="225">225</button><button data-ft="300">300 ft</button></div>
+  <div class="row"><label for="farmFlood"><input id="farmFlood" type="checkbox"><i class="violet"></i>FEMA Zone A · 1% annual chance</label><b id="femaArea"></b></div>
+  <label class="allStreams"><input type="checkbox" id="tributaries">Include mapped tributaries and other streams</label>
+  <div class="micro" id="bufferCaption"></div>
+ </div>
+ <div class="farmSummary" aria-live="polite" id="farmSummary"></div>
+ <div id="estimate" aria-live="polite"></div>
+ <div id="basket" hidden>
+   <div class="row"><span id="lotCount"></span><strong id="monthlyTotal"></strong></div>
+   <div class="row"><button id="emptyLots" class="quiet">Clear lots</button><button id="estimateCSV" class="quiet">Estimate CSV ↓</button></div>
+   <div id="lineItems"></div>
+ </div>
+ <div class="row"><div class="seg" id="browse"><button id="listFields" class="active">21 fields</button><button id="listOther">Sites &amp; land</button></div><button class="quiet" id="farmCSV">Acres CSV ↓</button></div>
+ <div id="farmDirectory"></div>
+ <div class="micro" id="farmFine">Areas are estimates from traced map outlines. The Port lists about 196.3 acres of fields. The mapped totals differ slightly. The buffer uses stream centerlines and illustrates a planning scenario. FEMA shading shows flood hazard without depth or timing.</div>
+</div>
+<div id="valleyFlood" hidden>
+ <label><input type="checkbox" id="wideStreams">All streams</label>
+ <label><input id="carry" type="checkbox" checked><i class="cyan"></i><span id="carryText">Creek buffer</span></label>
+ <label id="hazardChoice"><input type="checkbox" id="zoneWide"><i class="violet"></i>FEMA 1% area</label>
+</div>
+<div class="row" id="layerTop"><span class="eyebrow">Overlays</span><div class="pack"><button class="quiet" id="habitat">Wildlife focus</button><button class="quiet" id="clear">Clear</button></div></div>
+<div id="layerRows"></div>
+<div class="note" id="context"></div>
+<div id="moreInfo" class="micro">Click the map or 3D terrain for details. Hatching shows mapped wetlands, including areas that overlap fields.</div>
+</section><section id="tiles" hidden><h2>Terrain &amp; point clouds</h2><p>Explore 55 km² of the Chimacum valley. Select a place or a grid cell to see its source files.</p>
+<div id="places" class="pack"><button>Short’s Farm</button><button>Forest</button><button>Estuary</button></div>
+<div class="rule"></div><div class="row"><span class="eyebrow">USGS 3DEP · LiDAR</span><small id="mb"></small></div><select id="tile" aria-label="Point cloud tile"></select>
+<p id="tags"></p><div class="row"><a class="btn main" id="laz">USGS LAZ ↓</a><a class="btn" id="copc">NOAA COPC ↓</a></div>
+<p class="micro">Two formats for the same survey. The size shown applies to the USGS file. The grid shows catalog bounds, which can overlap.</p>
+<div class="rule"></div><h3>Bare-earth elevation · 1 m</h3>
+<div class="scale"></div><div class="row micro"><span>0 m</span><span>40</span><span>80</span><span>120</span><span>160 m</span></div>
+<p class="micro">NAVD88 · NAD83 / UTM zone 10N. The map uses a 5 m preview. The blue marine surface has no depth data.</p>
+<div class="links" id="demlinks"></div><div class="rule"></div><div class="row"><button id="getgrid">Tile index · GeoJSON ↓</button><a href="https://lidarportal.dnr.wa.gov/#48.00700:-122.77200:12" target="_blank" rel="noopener">Washington DNR ↗</a></div></section>
+<section id="gw" hidden><h2>Groundwater</h2><p>Compare historical well readings with regional hydraulic head, the elevation water would rise to in a well. Deeper units can have different heads at the same location.</p>
+<label for="unit">USGS steady-state model · 1994–2009 calibration</label>
+<select id="unit"><option value="2">Upper aquifer · Layer 2</option><option value="4">Lower aquifer · Layer 4</option><option value="5">Lower confining unit · Layer 5</option><option value="0">Well observations only</option></select>
+<div id="key"><p class="micro">Modeled head in meters, NAVD88 · Gray outside mapped bands</p><div id="bars"></div></div>
+<div id="cross"><div class="row"><h3>West–east section</h3><button id="cut">3D cutaway</button></div><input type="range" min="0" max="2199" id="scan" aria-label="Move section from north to south" style="width:100%;accent-color:#165743" hidden><div id="slice"></div><div class="micro" id="sectionnote"></div></div>
+<label for="well">Historical wells · Select a dot or choose a site</label><select id="well"></select>
+<div id="wellstats"></div>
+<div class="note">Head bands show water pressure expressed as elevation. They do not locate aquifer boundaries or establish today’s depth to the water table. Dots mark wells. The observations view includes unassigned wells.</div><div class="pack"><button id="obs">Readings · CSV ↓</button><a id="welllink" rel="noopener" target="_blank">USGS well ↗</a></div>
+</section></aside></main>
+<dialog id="info"><div class="row"><h2>Sources &amp; limits</h2><button onclick="this.closest('dialog').close()">Close</button></div>
+<h3>Lease scenarios</h3>
+<p>Monthly estimates use $12.50 per mapped field acre, $0.07 per square foot of nearby land and $0.10 per square foot of gross envelope. The Port’s <a href="https://portofpt.com/wp-content/uploads/7.-Current-Tenants-and-Rates1.pdf">Exhibit 7</a> uses building square footage. Gross envelopes can be much larger. Each yard is an estimate of open land within an envelope after excluding fields, mapped water and historical structures. Enter a smaller area for a partial lease. No availability or lease terms are implied.</p>
+<h3>Full drainage areas</h3>
+<p>Twenty-four historical <a href="https://services.arcgis.com/grGantog6t6Ry3Fi/arcgis/rest/services/Watershed_Polygons/FeatureServer/9">Hood Canal Coordinating Council catchments</a> form 14 drainage areas. The regional map includes whole upstream catchments beyond the peninsula. The 38.5 km square uses 17.5 m samples of USGS 3DEP terrain. Areas use NAD83 / UTM zone 10N. Lines are simplified for display.</p>
+<p>Purple areas combine <a href="https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28">FEMA special flood hazard zones</a> including coastal areas. Figures report the area within each drainage boundary. USGS NHD stream and river centerlines include unnamed tributaries. Buffers are planning distances. Farm totals count overlapping ground once. The all-layer shortcut replaces the farm lot selection with affected fields when used on the farm.</p>
+<h3>Short’s Family Farm</h3>
+<p>Seven Jefferson County tax parcels form the 253.5-acre mapped boundary. Figures 3 and 4 in the Port’s July 2024 plan are raster maps. Their outlines were aligned to shared parcel corners, traced and clipped to the property. Positions are approximate, especially along the west edge. The Port numbers 21 fields and skips 8, 12 and 13. Its published acreages sum to about 196.3 acres using 13.5 for the hard-to-read Field 6 label. Traces and published acreages differ. The dashboard calculates areas from the traces.</p>
+<p>The remaining land is everything outside field outlines. The breakdown counts ponds and lagoon first, then building envelopes, then the remaining ground. Individual features can overlap fields or each other. Structure sites include historical footprints and may have changed. The display does not establish leasing rights or usable acreage.</p>
+<div class="links"><a href="https://portofpt.com/wp-content/uploads/4.-Shorts-Farm-Fields.pdf">Port field map</a><a href="https://portofpt.com/wp-content/uploads/6.-Shorts-Farm-Property-Features.pdf">Property features</a><a href="https://portofpt.com/wp-content/uploads/5.-Shorts-Farm-Structures_Envelope-1.pdf">Farmstead</a><a href="https://portofpt.com/wp-content/uploads/ShortsFamilyFarmCE_BaselineConditionsReport.pdf">Historic sites</a></div>
+<h3>Creek buffer and floodplain</h3>
+<p>The blue-green corridor measures horizontal distance on both sides of the USGS main stem or all mapped streams, continuing beyond the property to the valley edge and around the tidal reach. The slider changes the distance in 25 ft increments. A 150 ft concept appeared on a Port draft map. This centerline scenario cannot define a bank-based setback, flood extent or regulatory boundary. Naylor Creek and drainage ditches are excluded from the calculation.</p>
+<p>Purple hatching shows special flood hazard areas in the FEMA National Flood Hazard Layer. The farm intersects Zone A on panel 53031C0460C, effective June 7, 2019. The 1% annual chance area can overlap the planning corridor. Their acreages cannot be added. Actual flooding may occur outside mapped zones. Consult FEMA and Jefferson County for current determinations.</p>
+<div class="links"><a href="https://portofpt.com/wp-content/uploads/FSC-Mtg-Agenda-Packet.060524.pdf#page=11">Port draft · p. 11</a><a href="https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28">FEMA NFHL</a><a href="https://msc.fema.gov/portal/home">Flood Map Service Center</a><a href="https://www.co.jefferson.wa.us/371/Flood-Risk-on-Your-Property">County flood maps</a></div>
+<p>The farm view samples the 1 m bare-earth grid at 1.25 m spacing and uses a 5 m mesh. Groundwater and LiDAR catalog controls use the valley grid. Aerial photography from <a href="https://gisweb.jeffcowa.us/server/rest/services/Basemaps/2023_Imagery_D/MapServer">Jefferson County GIS, 2023</a>.</p>
+<h3>Valley and regional terrain</h3><p>Port Townsend sits at the northern tip of the Quimper Peninsula. The valley view uses a 5 m preview of the original 1 m LiDAR terrain. The 20.8 × 28.6 km regional view extends from beyond Discovery Bay in the west across the Quimper Peninsula to Port Townsend Bay in the east. The USGS 3DEP elevation grid has 13 m spacing. Waterfront zooms in on this same regional grid. All views use NAD83 / UTM 10N. Sea areas are flat and do not represent water depth. The LiDAR catalog and groundwater analysis stay within the original valley extent.</p><div class="links"><a href="https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer">USGS 3DEP elevation</a><a href="https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer">USGS hydrography</a><a href="https://co.jefferson.wa.us/DocumentCenter/View/952/Port-Townsend-Walking-Map-PDF#page=2">County peninsula map</a></div>
+<h3>Irondale estuary</h3><p>The named USGS creek line ends about 860 m inland from the bay opening. The atlas continues downstream using the two USGS coastal banks to outline the tidal water. The mouth marker uses the geographic names location near 48.049° N, 122.772° W. The 1.7-mile distance runs straight from that point to the Skunk Island reference point. The inlet shifts with tides and sediment.</p>
+<div class="links"><a href="https://www.atsdr.cdc.gov/HAC/pha/IrondaleBeachPark/Irondale_Beach_Park%20HC%207-28-2008.pdf#page=25">State location map</a><a href="https://srp.rco.wa.gov/project/170/8994">Estuary restoration</a><a href="https://www.anyplaceamerica.com/directory/wa/jefferson-county-53031/streams/chimacum-creek-1517711/">Creek coordinates</a><a href="https://www.anyplaceamerica.com/directory/wa/jefferson-county-53031/islands/skunk-island-1508400/">Island coordinates</a></div>
+<h3>Land use and infrastructure</h3><p>WSDA’s 2025 inventory includes hay, pasture, crops and fallow fields. Most were surveyed in 2023. Field shapes do not establish property boundaries, lease availability or current use. The USGS 2025 Annual NLCD uses 30 m cells. Forest includes deciduous, evergreen and mixed forest. Developed areas include low through high intensity development.</p>
+<p>Jefferson County supplies road centerlines, culverts and wetland mapping. Coverage ends at the county line, including across Discovery Bay. Road colors distinguish principal routes, secondary roads and local streets. Line widths are symbolic. Private roads appear at closer zoom. A culvert symbol says nothing about fish passage. Mapped wetlands include buffers and require field verification. Turquoise lines show other mapped streams. The creek trace follows the USGS main stem.</p>
+<div class="links"><a href="https://agr.wa.gov/departments/land-and-water/natural-resources/agricultural-land-use">WSDA fields</a><a href="https://www.usgs.gov/data/annual-national-land-cover-database-nlcd-collection-1-products-ver-12-june-2026">USGS land cover</a><a href="https://gisweb.jeffcowa.us/server/rest/services/OpenData/OpenData/MapServer">County GIS · 14, 17, 20</a></div>
+<h3>Wildlife and fish</h3><p>TerrAdapt’s regional model for Washington’s 2025 Habitat Connectivity Action Plan shows potential terrestrial links and habitat cores in tiers 2 and 3. Darker shades represent tier 2. Tier 2 models intermediate tolerance of human disturbance. Tier 3 models greater tolerance. These broad areas do not establish specific animal trails, observed crossings or access rights. Outlined wildlife areas are WDFW management units. Separate WDFW and tribal SWIFD records show documented use of stream reaches. Use the species menu to isolate individual runs. A mapped reach does not establish fish presence today.</p>
+<div class="links"><a href="https://www.arcgis.com/home/item.html?id=9d396fcf202b409e89e849875259faea">TerrAdapt model</a><a href="https://wdfw.wa.gov/sites/default/files/publications/02630/wdfw02630.pdf#page=145">Connectivity plan</a><a href="https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/SWIFD/MapServer/0">Fish distribution</a><a href="https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/WildlifeAreas/MapServer/0">Wildlife areas</a></div>
+<h3>Bull kelp and the waterfront</h3><p>Green beds mark floating bull kelp seen at least once in Washington DNR’s 2020–24 Strait surveys. These combined footprints include small gaps. Dashed segments show separate 2022 observations of floating kelp along the bay and nearby islands. They indicate presence along a surveyed stretch, without locating individual plants or a bed edge. Coverage is incomplete. Unmarked water may contain kelp.</p>
+<div class="links"><a href="https://services.arcgis.com/4x406oNViizbGo13/arcgis/rest/services/WA_State_Floating_Kelp_Inventory_1989_2024/FeatureServer/3">DNR bed inventory</a><a href="https://services.arcgis.com/4x406oNViizbGo13/arcgis/rest/services/linear_extent_most_recent/FeatureServer/0">DNR shoreline segments</a><a href="https://dnr.wa.gov/aquatics/aquatic-science/nearshore-habitat-program/kelp-monitoring">Survey methods</a></div>
+<h3>Valley terrain and streams</h3><p>USGS 3DEP project WA_Olympic_Peninsula_C1_2017. Both 1 m grids are in EPSG 26910. NOAA’s local point-cloud index dates these tiles to February 13, 2018. Hydroflattened water is unsuitable for channel-bed elevations. Shoreline and stream positions can change.</p>
+<div class="links"><a href="https://www.fisheries.noaa.gov/inport/item/59232">Survey metadata</a><a href="https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6">USGS flowlines</a><a href="https://saveland.org/protected-properties/short-family-farm/">Farm marker</a><a href="https://www.co.jefferson.wa.us/293/GIS">County parcels</a><a href="https://saveland.org/protected-properties/chimacum-ridge-community-forest/">Forest outline</a></div>
+<h3>Historical groundwater</h3><p>Approved static USGS field measurements of water elevation, parameter 62611. Each well has its own observation dates and depth. A well is assigned to a model unit only if its USGS identifier matches calibration Table 4. Unmatched wells appear in the observations view. Observations made in different decades cannot describe a single surface.</p>
+<p>Colored bands come from Figure 11 of USGS SIR 2013–5160, aligned to 24 monitoring sites. The 200 ft model cells support regional interpretation. The section cuts through these published elevation ranges and the 5 m terrain preview. It preserves the full ranges, including parts above ground. No individual-field or seasonal predictions are implied.</p>
+<div class="links"><a href="https://pubs.usgs.gov/sir/2013/5160/pdf/sir20135160.pdf#page=51">Head maps</a><a href="https://pubs.usgs.gov/sir/2011/5129/pdf/sir20115129_plate1.pdf">Geologic sections</a><a href="https://pubs.usgs.gov/publication/ofr20131258">Model limitations</a><a href="https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?bbox=-122.806,47.957,-122.738,48.057&amp;parameter_code=62611&amp;limit=10000&amp;f=json">Water data</a></div>
+<h3>3D and WebXR</h3><p>Three.js renders a 5 m farm mesh, 20 m valley mesh, 52 m peninsula mesh or 70 m watershed mesh with 4× vertical exaggeration and the active map layer. Head colors are projected on terrain. The cutaway shows up to 1.95 km north of the section with heights exaggerated 10×. Blue bands on its face show ranges of modeled head in NAVD88. The profile gives the elevation scale. Immersive VR displays the relief model in front of you on compatible devices. A headset needs a trusted HTTPS address it can reach. The desktop’s loopback address stays on the desktop.</p></dialog>
+<script src="./assets/three.min.js"></script>
+<script src="./pricing.js"></script>
+<script src="./planning.js"></script>
+<script src="./watersheds.js"></script>
+<script src="./loader.js"></script>
+<script src="./atlas.js"></script>
+</body></html>

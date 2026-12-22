@@ -1,0 +1,5 @@
+*.bin binary
+*.jpg binary
+docs/data/*.json -diff
+docs/data/*.geojson -diff
+docs/assets/three.min.js -diff
