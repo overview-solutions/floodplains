@@ -910,6 +910,7 @@ async function init(){
   setArea('farm');openBasin(id)
  }else setArea(initial);
  choose(tileAt(D.places[spot]),spot);draw();
+ if(initial==='farm')changeView(true);
  window.addEventListener('hashchange',()=>{const k=hashExtent();switchPanel('landscape');if(k==='watersheds')openBasin(location.hash.split('/')[1]);else $(k).click()})
 
 }
