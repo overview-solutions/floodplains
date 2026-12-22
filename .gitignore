@@ -1,3 +1,24 @@
+# Local operating system files and logs
 .DS_Store
-/Chimacum-LiDAR.html
+._*
 *.log
+
+# Offline atlas export. The redirect under docs/ stays tracked.
+/Chimacum-LiDAR.html
+
+# Local tooling
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Working GIS data outside the published atlas
+/raw-data/
+/scratch/
+*.las
+*.laz

@@ -4,9 +4,25 @@ An interactive relief and 3D atlas of Short’s Family Farm, Chimacum Creek and 
 
 ## Local preview
 
-On macOS, double-click **Start-Floodplains.command** at the repository root. It opens the [farm atlas](http://127.0.0.1:8794/#farm) and serves the [peninsula](http://127.0.0.1:8794/#peninsula), [field plan](http://127.0.0.1:8794/Shorts-Farm-Field-Plan.html) and [original design concept](http://127.0.0.1:8794/Shorts-Farm.html). Stop any Workbench preview on port 8794 first. The launcher requires Python 3.9 or newer. Use a different port with `./Start-Floodplains.command --port 0`.
+On macOS, double-click [Start-Floodplains.command](Start-Floodplains.command). The launcher requires Python 3.9 or newer and opens the farm atlas. Keep its Terminal window open while exploring. Press **Control-C** in that window to stop the server.
 
-The **concept** directory preserves the Workbench model, RFP schedule, source files, downloadable timeline and optional local Circaevum connection. Open concept/Shorts-Farm.html directly or rebuild it with `node concept/tools/build.cjs`. The schedule includes internal planning targets. Review those before sharing the repository. The Pages site uses only **docs**. Browser storage stays on the original browser and origin.
+| View | Default local URL |
+| --- | --- |
+| Short’s Family Farm | [Farm atlas](http://127.0.0.1:8794/#farm) |
+| Chimacum Creek | [Full watershed](http://127.0.0.1:8794/#watersheds/chimacum) |
+| Quimper Peninsula | [Regional atlas](http://127.0.0.1:8794/#peninsula) |
+| Pilot strips and monitoring | [Field plan](http://127.0.0.1:8794/Shorts-Farm-Field-Plan.html) |
+| Original design and RFP timeline | [Local concept](http://127.0.0.1:8794/Shorts-Farm.html) |
+
+To leave another preview running on port 8794, run this from the repository root. It picks a free port and prints the links without opening a browser.
+
+~~~sh
+./Start-Floodplains.command --port 0 --no-browser
+~~~
+
+Use the printed `127.0.0.1` address. The launcher rejects `localhost`. Browser storage is specific to each browser and origin, including the port.
+
+The [concept](concept/) directory preserves the Workbench model, RFP schedule, downloadable timeline and optional local Circaevum connection. You can also open [Shorts-Farm.html](concept/Shorts-Farm.html) directly. Review internal planning targets before sharing the repository. Only [docs](docs/) is published to Pages.
 
 For a preview limited to the Pages site, run the following command from the repository root.
 
@@ -55,6 +71,8 @@ The watershed view clips the [FEMA National Flood Hazard Layer](https://hazards.
 
 ## Maintenance
 
+See [AGENTS.md](AGENTS.md) for the source layout, data conventions and browser checks.
+
 Run the checks with Node.js 20 or newer. To create an optional offline copy, run the second command. This file embeds the local assets. External reference links still require internet access.
 
 ~~~sh
@@ -66,6 +84,23 @@ node scripts/standalone.cjs Chimacum-LiDAR.html
 - docs/data/farm.json includes main stem intersections, lot geometries and overlaps. tributaries.json adds all-stream intersection arrays in matching feature order. watersheds.json stores SVG paths and summary statistics. Regional layers use the same horizontal coordinate system.
 - terrain.bin contains gzipped valley and peninsula grids, their land cover arrays, then the farm grid. The separate drainages.bin loads on demand. Each terrain grid stores unsigned little-endian 16-bit decimeters plus one, followed by unsigned 8-bit hillshade. The 2,200 × 2,200 drainage grid starts at easting 490000 and northing 5335000 and samples [USGS 3DEP](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer) every 17.5 m.
 - Three.js r170 is vendored under its [MIT license](docs/assets/THREE-LICENSE.txt). The datasets retain their respective source terms.
+
+### Rebuild the farm concept
+
+Edit the template, styles and JavaScript in `concept/`. Run `node concept/tools/build.cjs` from the repository root to rebuild the self-contained HTML, SVG timeline, calendar and Circaevum JSON. The build embeds the existing PDF.
+
+When the timeline changes, check the date labels in `concept/tools/timeline.cjs` against `concept/data.js`. Regenerate the SVG and PDF before embedding them. The PDF script needs PyMuPDF and the macOS supplemental Arial, Arial Bold and Georgia fonts.
+
+~~~sh
+(
+  cd concept &&
+  node tools/timeline.cjs &&
+  python3 tools/print.py &&
+  node tools/build.cjs
+)
+~~~
+
+Open the rebuilt concept and compare its visible timeline with the downloadable PDF and calendar.
 
 ## Cycling on the Quimper Peninsula
 
