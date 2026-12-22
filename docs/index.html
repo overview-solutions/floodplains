@@ -1,7 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Floodplains · Chimacum Creek & Quimper Peninsula</title>
 <link rel="stylesheet" href="./atlas.css">
-<link rel="stylesheet" href="./planning.css"></head><body>
+<link rel="stylesheet" href="./planning.css">
+<link rel="stylesheet" href="./cycling.css"></head><body>
 <header><div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#153d37"/><g fill="none" stroke="#d8e9b5" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 Q12 8 19 12 T35 10 M7 23 Q12 14 19 18 T35 16 M7 29 Q12 20 19 24 T35 22 M10 32 Q15 27 21 30 T34 28"/></g></svg><div><h1>Chimacum Creek</h1><small>Short’s Farm · Quimper Peninsula</small></div></div>
 <div class="seg"><button id="flat" class="active">Relief map</button><button id="orbit">3D terrain</button></div><button id="notes">Sources &amp; limits</button></header>
 <main><div id="view"><canvas id="map" aria-label="Terrain, stream, community forest and selected data layer"></canvas><canvas id="gl" hidden></canvas>
@@ -32,6 +33,7 @@
  <p class="micro">Coastal groups and islands can have many outlets. A geographic overlap does not establish which stream caused a flood. Flood layers here are clipped to the 14 drainage areas. Faded terrain beyond them provides context.</p>
 </section>
 <div id="farmPanel" hidden>
+ <a id="fieldPlanLink" href="./Shorts-Farm-Field-Plan.html">Floodplain field plan <span>Open ↗</span></a>
  <div id="farmLayer" class="farmChoices">
   <label><input type="checkbox" id="showFields" checked><i class="gold"></i>Fields</label>
   <label><input type="checkbox" id="showSites" checked><i class="clay"></i>Sites</label>
@@ -62,6 +64,23 @@
  <label><input id="carry" type="checkbox" checked><i class="cyan"></i><span id="carryText">Creek buffer</span></label>
  <label id="hazardChoice"><input type="checkbox" id="zoneWide"><i class="violet"></i>FEMA 1% area</label>
 </div>
+<section id="cycling" hidden aria-label="Cycling">
+ <div class="row"><span class="eyebrow">Cycling</span><button class="quiet" id="bikeToggle">Hide cycling</button></div>
+ <div id="bikeRows">
+  <label><input type="checkbox" id="bike-path" checked><i></i>Bike paths</label>
+  <label><input type="checkbox" id="bike-lane" checked><i></i>Bike lanes</label>
+  <label><input type="checkbox" id="bike-trail" checked><i class="fine"></i>Local trails</label>
+  <label><input type="checkbox" id="bike-road" checked><i class="broken"></i>Shared routes</label>
+  <label><input type="checkbox" id="bike-network"><i class="fine"></i>City streets with mixed traffic</label>
+ </div>
+ <select id="bikeZoom" aria-label="Zoom to a cycling area">
+  <option value="" disabled selected>Zoom to a cycling area…</option>
+  <option value="town">Port Townsend</option><option value="sims">Discovery &amp; Rainier bikeways</option>
+  <option value="scott">Larry Scott Trail</option><option value="hadlock">Rick Tollefson Trail</option>
+  <option value="gardiner">Discovery Bay &amp; Old Gardiner Rd</option><option value="home">Reset view</option>
+ </select>
+ <p class="micro">Select a line for details. Shared routes can carry traffic. US 101 gaps and the closed Anderson Lake extension are omitted. <a href="https://olympicdiscoverytrail.org/explore/trail-alerts/">Trail alerts ↗</a></p>
+</section>
 <div class="row" id="layerTop"><span class="eyebrow">Overlays</span><div class="pack"><button class="quiet" id="habitat">Wildlife focus</button><button class="quiet" id="clear">Clear</button></div></div>
 <div id="layerRows"></div>
 <div class="note" id="context"></div>
@@ -105,6 +124,10 @@
 <h3>Land use and infrastructure</h3><p>WSDA’s 2025 inventory includes hay, pasture, crops and fallow fields. Most were surveyed in 2023. Field shapes do not establish property boundaries, lease availability or current use. The USGS 2025 Annual NLCD uses 30 m cells. Forest includes deciduous, evergreen and mixed forest. Developed areas include low through high intensity development.</p>
 <p>Jefferson County supplies road centerlines, culverts and wetland mapping. Coverage ends at the county line, including across Discovery Bay. Road colors distinguish principal routes, secondary roads and local streets. Line widths are symbolic. Private roads appear at closer zoom. A culvert symbol says nothing about fish passage. Mapped wetlands include buffers and require field verification. Turquoise lines show other mapped streams. The creek trace follows the USGS main stem.</p>
 <div class="links"><a href="https://agr.wa.gov/departments/land-and-water/natural-resources/agricultural-land-use">WSDA fields</a><a href="https://www.usgs.gov/data/annual-national-land-cover-database-nlcd-collection-1-products-ver-12-june-2026">USGS land cover</a><a href="https://gisweb.jeffcowa.us/server/rest/services/OpenData/OpenData/MapServer">County GIS · 14, 17, 20</a></div>
+<h3>Peninsula cycling</h3>
+<p>December 2026 snapshot. Purple paths include multi-use trails and bikeways. Green dotted trails have bicycle access in the county inventory. Surfaces and difficulty vary. Pink lanes can be unprotected. Indigo dashes mark routes that may mix with traffic, including the čičməhán route and Old Gardiner Road. Optional gray streets show existing city connections. Nearby street names are approximate. Verify signs, crossings and current closures before riding.</p>
+<p>The Olympic Discovery Trail uses parts of US 101 between local roads. The map leaves those gaps open. Anderson Lake park trails and the unfinished Four Corners extension are excluded.</p>
+<div class="links"><a href="https://gisweb.jeffcowa.us/server/rest/services/TrailsGISWEB/MapServer/0">County trails</a><a href="https://gisweb.jeffcowa.us/server/rest/services/Transportation/MapServer/4">County roads</a><a href="https://services2.arcgis.com/myRUAsa84ahaMBXL/arcgis/rest/services/ActiveTransportationOnline_gdb/FeatureServer">Port Townsend</a><a href="https://data.wsdot.wa.gov/arcgis/rest/services/Shared/ActiveTransportationData/FeatureServer/6">WSDOT</a><a href="https://olympicdiscoverytrail.org/explore/trail-segments/east-end/">ODT East</a><a href="https://parks.wa.gov/find-parks/state-parks/anderson-lake-state-park">Anderson Lake</a></div>
 <h3>Wildlife and fish</h3><p>TerrAdapt’s regional model for Washington’s 2025 Habitat Connectivity Action Plan shows potential terrestrial links and habitat cores in tiers 2 and 3. Darker shades represent tier 2. Tier 2 models intermediate tolerance of human disturbance. Tier 3 models greater tolerance. These broad areas do not establish specific animal trails, observed crossings or access rights. Outlined wildlife areas are WDFW management units. Separate WDFW and tribal SWIFD records show documented use of stream reaches. Use the species menu to isolate individual runs. A mapped reach does not establish fish presence today.</p>
 <div class="links"><a href="https://www.arcgis.com/home/item.html?id=9d396fcf202b409e89e849875259faea">TerrAdapt model</a><a href="https://wdfw.wa.gov/sites/default/files/publications/02630/wdfw02630.pdf#page=145">Connectivity plan</a><a href="https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/SWIFD/MapServer/0">Fish distribution</a><a href="https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/WildlifeAreas/MapServer/0">Wildlife areas</a></div>
 <h3>Bull kelp and the waterfront</h3><p>Green beds mark floating bull kelp seen at least once in Washington DNR’s 2020–24 Strait surveys. These combined footprints include small gaps. Dashed segments show separate 2022 observations of floating kelp along the bay and nearby islands. They indicate presence along a surveyed stretch, without locating individual plants or a bed edge. Coverage is incomplete. Unmarked water may contain kelp.</p>
@@ -120,5 +143,6 @@
 <script src="./planning.js"></script>
 <script src="./watersheds.js"></script>
 <script src="./loader.js"></script>
+<script src="./cycling.js"></script>
 <script src="./atlas.js"></script>
 </body></html>

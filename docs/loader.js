@@ -22,6 +22,6 @@ function loadData() {
   return Promise.all([
     json('assembled.json'), json('index.geojson'), asset('observations.csv').then(r => r.text()),
     json('overlays.json'), json('farm.json'), json('tributaries.json'), json('watersheds.json'),
-    terrainFile('terrain.bin', 24777500)
+    terrainFile('terrain.bin', 24777500), json('cycling.json')
   ]);
 }

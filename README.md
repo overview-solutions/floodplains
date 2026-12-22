@@ -62,3 +62,17 @@ node scripts/standalone.cjs Chimacum-LiDAR.html
 - docs/data/farm.json includes main stem intersections, lot geometries and overlaps. tributaries.json adds all-stream intersection arrays in matching feature order. watersheds.json stores SVG paths and summary statistics. Regional layers use the same horizontal coordinate system.
 - terrain.bin contains gzipped valley and peninsula grids, their land cover arrays, then the farm grid. The separate drainages.bin loads on demand. Each terrain grid stores unsigned little-endian 16-bit decimeters plus one, followed by unsigned 8-bit hillshade. The 2,200 × 2,200 drainage grid starts at easting 490000 and northing 5335000 and samples [USGS 3DEP](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer) every 17.5 m.
 - Three.js r170 is vendored under its [MIT license](docs/assets/THREE-LICENSE.txt). The datasets retain their respective source terms.
+
+## Cycling on the Quimper Peninsula
+
+Use Peninsula or Waterfront, then **Cycling**. The same linework appears on the relief map and terrain. Select a line for the agency, source feature ID, route type and available surface or road details. Ordinary gray street connections are optional. Use the zoom menu for Port Townsend, Discovery and Rainier, Larry Scott, Rick Tollefson or Old Gardiner Road.
+
+The December 22, 2026 snapshot in `docs/data/cycling.json` records the source service URLs and feature IDs. The 614 features include overlapping inventories, split segments and both directions on some streets. Do not sum them for mileage. To refresh the inventory, request lines in NAD83 / UTM zone 10N, clip to easting 502200–523000 and northing 5311600–5340200, simplify within 1.3 m, and store path coordinates as (easting − 502200) / 13 and (5340200 − northing) / 13.
+
+- Jefferson County trails require affirmative bicycle access. Omit duplicates, proposed work and known closures. Check the [trail alerts](https://olympicdiscoverytrail.org/explore/trail-alerts/) and [Anderson Lake](https://parks.wa.gov/find-parks/state-parks/anderson-lake-state-park) before restoring the extension or park trails.
+- Port Townsend layers 1, 3 and 9 supply the čičməhán bike route, existing connected streets and inventoried bike facilities. Street names inferred from proximity are hints.
+- WSDOT layer 6 supplies existing facilities including SR 20 bike lanes and the shared section of the Larry Scott route. The short shared segment is cut out of the continuous path. Old Gardiner Road uses county centerlines on the [eastern Olympic Discovery Trail](https://olympicdiscoverytrail.org/explore/trail-segments/east-end/). Gaps that require using US 101 are intentional. This inventory does not rate route safety or provide navigation.
+
+## Field plan
+
+Farm links to [Short’s Farm field plan](docs/Shorts-Farm-Field-Plan.html), a self-contained companion with selectable management zones, pilot strips, observations, source links and a monitoring proposal. The standalone generator also embeds it for offline use. The pilot map is a planning exercise. Access, flood levels and cropping history require field confirmation.

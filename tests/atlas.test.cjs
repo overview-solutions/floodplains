@@ -96,3 +96,31 @@ test('Site paths work under a Pages prefix and DEM payloads have the expected la
   assert.equal(zlib.gunzipSync(read('data/drainages.bin')).length,14520000);
   assert.ok(fs.existsSync(path.join(root,'.nojekyll')));
 });
+
+test('Cycling uses the regional scene, preserves gaps and retains source IDs',()=>{
+  const bikes=require('../docs/data/cycling.json');
+  const html=read('index.html').toString();
+  const keys=new Set();
+  for (const r of bikes.routes) {
+    const key=r.source+'/'+r.id;
+    assert.ok(!keys.has(key) && bikes.sources[r.source],key);
+    keys.add(key);
+    assert.ok(html.includes('id="bike-'+r.kind+'"'),r.kind);
+    assert.doesNotMatch(r.name+' '+r.system,/Anderson Lake|Four Corners|US 101/i);
+    assert.match(r.p,/^M/);
+    for(const path of r.p.slice(1).split('M')){
+      const points=path.trim().split(/\s+/);
+      assert.ok(points.length>=2,key);
+      for(const pair of points){
+        const [x,y]=pair.split(',').map(Number);
+        assert.ok(x>=0 && x<=1600 && y>=0 && y<=2200,key);
+      }
+    }
+  }
+  const found=(kind,name)=>bikes.routes.some(r=>r.kind===kind&&r.name.includes(name));
+  assert.ok(found('path','Larry Scott') && found('path','Rick Tollefson'));
+  assert.ok(found('road','Old Gardiner') && found('road','čičməhán'));
+  assert.ok(found('lane','SR 20') && found('path','Rainier Street'));
+  assert.equal(keys.has('jc0/2387'),false);
+  assert.ok(!bikes.routes.find(r=>r.id===1276 && r.source==='jc0').p.includes('754.02,1260.3'));
+});

@@ -315,6 +315,7 @@ function compile(a,H,shade,cover,step){
 }
 const active=k=>panel==='landscape'?enabled.has(k):['creek','roads'].includes(k);
 function updateKey(){
+ $('cycling').hidden=!regional;
  for(const [k] of definitions){
   const el=$('ly-'+k);el.checked=enabled.has(k);el.parentNode.hidden=!regional&&k.startsWith('kelp')
  }
@@ -354,9 +355,10 @@ function initLayers(){
  $('dismiss').onclick=()=>{hideDetails();draw()};
  $('restore').onclick=()=>{if(onFarm())return restoreFarm();
  if(inBasin()){$('basinStreams').checked=$('basinFema').checked=$('basinParts').checked=true;setBuffer(150);return openBasin('')}
+ if(regional)cycling.reset(true);
  channels(false);$('carry').checked=true;$('zoneWide').checked=$('farmFlood').checked=false;if(!bandIndex)setBuffer(150);newSelection(defaults)};
- $('clear').onclick=()=>{$('carry').checked=false;$('zoneWide').checked=$('farmFlood').checked=false;newSelection([])};
- $('habitat').onclick=()=>newSelection(['creek','roads','streams','corridor','core','wild','fish','kelp','kelpLine']);
+ $('clear').onclick=()=>{if(regional)cycling.reset(false);$('carry').checked=false;$('zoneWide').checked=$('farmFlood').checked=false;newSelection([])};
+ $('habitat').onclick=()=>{if(regional)cycling.reset(false);newSelection(['creek','roads','streams','corridor','core','wild','fish','kelp','kelpLine'])};
  for(const id of locations)$(id).onclick=()=>{if(id==='watersheds')return openBasin(onFarm()?'chimacum':'');if(id==='coast'){enabled.add('kelp');enabled.add('kelpLine')}if(id==='estuary')enabled.add('creek');setArea(id)};
  $('showLayers').onclick=()=>switchPanel('landscape')
 }
@@ -431,6 +433,7 @@ function linear(c,scale,for3=false){
   stroke(L.kelpLine,'#f6ffde',3.5);c.setLineDash([4.5*q,3*q]);stroke(L.kelpLine,'#0c6040',2.6);c.setLineDash([])
  }
  if(active('culvert'))for(const [x,y] of L.culvert)dot(c,x,y,2.3*q,'#8d341f','#fffcf4',q*.98);
+ cycling.draw(c,q);
  c.restore()
 }
 function filterFish(){const v=$('fishPick').value;return L.fish.filter(a=>v==='All'||a[0]===v)}
@@ -447,6 +450,7 @@ function inspect(p,scale){
  const inside=a=>pc.isPointInPath(a,x,y,'evenodd'),on=a=>pc.isPointInStroke(a,x,y);
  const notes=[];let title;
  const label=t=>{if(!title)title=t;else notes.push(t)};
+ cycling.pick(p,scale,label);
  if(regional)for(const k of ['Cape George','Beckett Point','McCurdy Point','Diamond Point','Point Wilson','Fort Worden','Port Townsend']){
   if(dist(p,L.coastal[k])*scale<7){label(k);break}
  }
@@ -712,6 +716,7 @@ function drawLabels(c,project){
  const points=[],push=(txt,xy,side,color='#184639',off=0)=>points.push({txt,xy,side,color,off});
  if(regional){
   const sites=L.coastal;
+  cycling.labels(push);
   if(extent==='peninsula'){
    push('Cape George',sites['Cape George'],-1,'#1b503f',-4);
    push('Beckett Point',sites['Beckett Point'],-1,'#1b503f',0);
@@ -846,7 +851,7 @@ function changeView(value){
  home();redrawLayer();hint()
 }
 $('flat').onclick=()=>changeView(false);$('orbit').onclick=()=>changeView(true);
-function zoom(mult,x=w/2,y=h/2){const v=clamp(z*mult,.76,6.5);if(!view3){dx=(x-w/2)-(x-w/2-dx)*v/z;dy=(y-h/2+10)-(y-h/2+10-dy)*v/z}z=v;if(view3&&!cutMode){if(!zoomFrame)zoomFrame=requestAnimationFrame(()=>{zoomFrame=0;redrawLayer()})}else draw()}
+function zoom(mult,x=w/2,y=h/2){const v=clamp(z*mult,.76,regional?16:6.5);if(!view3){dx=(x-w/2)-(x-w/2-dx)*v/z;dy=(y-h/2+10)-(y-h/2+10-dy)*v/z}z=v;if(view3&&!cutMode){if(!zoomFrame)zoomFrame=requestAnimationFrame(()=>{zoomFrame=0;redrawLayer()})}else draw()}
 $('plus').onclick=()=>zoom(1.35);$('minus').onclick=()=>zoom(.74);$('reset').onclick=()=>{home();redrawLayer()};
 let drag,zoomFrame=0;
 for(const canvas of [map,$('gl')]){
@@ -889,11 +894,15 @@ function makeRelief({H,shade:sh}){
 async function init(){
  document.querySelectorAll('aside button,header .seg button,#controls button').forEach(b=>b.disabled=true);
  const data=await loadData();
- const [catalog,geo,csv,[local,region],farm,extra,drainages,raw]=data;
+ const [catalog,geo,csv,[local,region],farm,extra,drainages,raw,bikes]=data;
  D=catalog;GEO=geo;CSV=csv;initCatalog();
  grids=[compile(local,new Uint16Array(raw,0,2200000),new Uint8Array(raw,4400000,2200000),new Uint8Array(raw,coverStart,localCells/16),5),
  compile(region,new Uint16Array(raw,regionalStart,regionCells),new Uint8Array(raw,regionalStart+2*regionCells,regionCells),new Uint8Array(raw,regionCoverStart,regionCells/4),13),buildFarm(farm,raw,extra),buildBasins(drainages)];
- initLayers();ready=true;$('loading').hidden=true;
+ if(window.embedded&&location.protocol==='file:'){
+  const report=window.embedded['Shorts-Farm-Field-Plan.html'];
+  $('fieldPlanLink').href=URL.createObjectURL(new Blob([Uint8Array.from(atob(report),c=>c.charCodeAt(0))],{type:'text/html;charset=utf-8'}));
+ }
+ cycling.init(bikes);initLayers();ready=true;$('loading').hidden=true;
  document.querySelectorAll('aside button,header .seg button,#controls button').forEach(b=>b.disabled=false);
  const initial=hashExtent(),spot=initial==='estuary'?2:0;
  if(initial==='watersheds'){
