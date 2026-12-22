@@ -1,0 +1,167 @@
+[
+  {
+    "uid": "shorts-farm-issue@floodplain.local",
+    "summary": "Short’s Farm · RFP issued",
+    "description": "The Port invites proposals for farming, monitoring, research and partnerships at Short’s Family Farm.",
+    "dtstart": {
+      "date": "2026-10-23"
+    },
+    "dtend": {
+      "date": "2026-10-24"
+    },
+    "location": "Short’s Family Farm, 1720 Center Road, Chimacum, WA 98325",
+    "category": "Farm · Port RFP",
+    "status": "CONFIRMED",
+    "color": "#52bcb8"
+  },
+  {
+    "uid": "shorts-farm-tour1@floodplain.local",
+    "summary": "Short’s Farm · First tour",
+    "description": "The Port scheduled its first farm tour at 11 am Pacific.",
+    "dtstart": {
+      "date": "2026-11-13"
+    },
+    "dtend": {
+      "date": "2026-11-14"
+    },
+    "location": "Short’s Family Farm, 1720 Center Road, Chimacum, WA 98325",
+    "category": "Farm · Port RFP",
+    "status": "CONFIRMED",
+    "color": "#52bcb8"
+  },
+  {
+    "uid": "shorts-farm-info@floodplain.local",
+    "summary": "Short’s Farm · Information session",
+    "description": "Virtual information session at 2 pm Pacific. A recording is linked from the Port’s RFP page.",
+    "dtstart": {
+      "date": "2026-11-18"
+    },
+    "dtend": {
+      "date": "2026-11-19"
+    },
+    "location": "Short’s Family Farm, 1720 Center Road, Chimacum, WA 98325",
+    "category": "Farm · Port RFP",
+    "status": "CONFIRMED",
+    "color": "#52bcb8"
+  },
+  {
+    "uid": "shorts-farm-tour2@floodplain.local",
+    "summary": "Short’s Farm · Second tour",
+    "description": "The Port scheduled its second farm tour at 1 pm Pacific.",
+    "dtstart": {
+      "date": "2026-11-23"
+    },
+    "dtend": {
+      "date": "2026-11-24"
+    },
+    "location": "Short’s Family Farm, 1720 Center Road, Chimacum, WA 98325",
+    "category": "Farm · Port RFP",
+    "status": "CONFIRMED",
+    "color": "#52bcb8"
+  },
+  {
+    "uid": "shorts-farm-tour3@floodplain.local",
+    "summary": "Short’s Farm · Farm visit",
+    "description": "The third farm tour began at 1 pm Pacific. The visit identified flooded pasture as a priority for the concept.",
+    "dtstart": {
+      "date": "2026-12-11"
+    },
+    "dtend": {
+      "date": "2026-12-12"
+    },
+    "location": "Short’s Family Farm, 1720 Center Road, Chimacum, WA 98325",
+    "category": "Farm · Port RFP",
+    "status": "CONFIRMED",
+    "color": "#52bcb8"
+  },
+  {
+    "uid": "shorts-farm-concept@floodplain.local",
+    "summary": "Short’s Farm · Design concept",
+    "description": "Trace the field map and connect three proposed sampling sites to a seasonal 3D model in Circaevum.",
+    "dtstart": {
+      "date": "2026-12-21"
+    },
+    "dtend": {
+      "date": "2026-12-22"
+    },
+    "location": "Short’s Family Farm, 1720 Center Road, Chimacum, WA 98325",
+    "category": "Farm · Design",
+    "status": "CONFIRMED",
+    "color": "#dcb748"
+  },
+  {
+    "uid": "shorts-farm-scope@floodplain.local",
+    "summary": "Short’s Farm · Confirm scope (internal)",
+    "description": "Identify requested fields, discuss access with the Port and tenants, and check easement and permit requirements.",
+    "dtstart": {
+      "date": "2027-01-08"
+    },
+    "dtend": {
+      "date": "2027-01-09"
+    },
+    "location": "Short’s Family Farm, 1720 Center Road, Chimacum, WA 98325",
+    "category": "Farm · Design",
+    "status": "TENTATIVE",
+    "color": "#dcb748"
+  },
+  {
+    "uid": "shorts-farm-draft@floodplain.local",
+    "summary": "Short’s Farm · Draft review (internal)",
+    "description": "Review the model, sampling plan, costs, agreement terms, qualifications and proposed value to the Port.",
+    "dtstart": {
+      "date": "2027-01-19"
+    },
+    "dtend": {
+      "date": "2027-01-20"
+    },
+    "location": "Short’s Family Farm, 1720 Center Road, Chimacum, WA 98325",
+    "category": "Farm · Design",
+    "status": "TENTATIVE",
+    "color": "#dcb748"
+  },
+  {
+    "uid": "shorts-farm-send@floodplain.local",
+    "summary": "Short’s Farm · Send target (internal)",
+    "description": "Check addenda and email one PDF to Heron Scott. Retain the Port’s receipt confirmation. This is an internal target.",
+    "dtstart": {
+      "date": "2027-01-27"
+    },
+    "dtend": {
+      "date": "2027-01-28"
+    },
+    "location": "Short’s Family Farm, 1720 Center Road, Chimacum, WA 98325",
+    "category": "Farm · Design",
+    "status": "TENTATIVE",
+    "color": "#dcb748"
+  },
+  {
+    "uid": "shorts-farm-due@floodplain.local",
+    "summary": "Short’s Farm · Proposals due",
+    "description": "Email one PDF to hscott@portofpt.com. Use the subject “Short’s Family Farm RFP – [RESPONDENT NAME]”. The RFP gives no cutoff hour.",
+    "dtstart": {
+      "date": "2027-01-31"
+    },
+    "dtend": {
+      "date": "2027-02-01"
+    },
+    "location": "Short’s Family Farm, 1720 Center Road, Chimacum, WA 98325",
+    "category": "Farm · Port RFP",
+    "status": "CONFIRMED",
+    "color": "#f19b64"
+  },
+  {
+    "uid": "shorts-farm-review@floodplain.local",
+    "summary": "Short’s Farm · Selection & negotiations (anticipated)",
+    "description": "The Port anticipates selection and negotiations through March 31. Fieldwork requires a signed agreement and applicable approvals.",
+    "dtstart": {
+      "date": "2027-02-01"
+    },
+    "dtend": {
+      "date": "2027-04-01"
+    },
+    "location": "Short’s Family Farm, 1720 Center Road, Chimacum, WA 98325",
+    "category": "Farm · Port RFP",
+    "status": "TENTATIVE",
+    "color": "#52bcb8"
+  }
+]

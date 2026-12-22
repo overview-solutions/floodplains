@@ -3,3 +3,5 @@
 docs/data/*.json -diff
 docs/data/*.geojson -diff
 docs/assets/three.min.js -diff
+
+concept/assets/*.ics binary

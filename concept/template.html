@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183e33">
+<title>Productive Floodplain Design Concept · Short’s Family Farm</title>
+<style>/*INLINE_STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="42" height="42" viewBox="0 0 46 46" fill="none" aria-hidden="true"><rect width="46" height="46" rx="13" fill="#193f32"/><path stroke="#dae9b1" stroke-width="2" stroke-linecap="round" d="M8 17 Q15 10 23 14 T38 12 M8 23 Q15 16 23 20 T38 18 M8 29 Q15 22 23 26 T38 24 M8 35 Q15 28 23 32 T38 30"/></svg>
+    <div>Short’s Family Farm<small>Chimacum, Washington</small></div>
+  </div>
+  <nav aria-label="Views">
+    <button data-tab="model" aria-current="page"><i data-i="layers"></i>Farm model</button>
+    <button data-tab="schedule"><i data-i="timeline"></i>RFP timeline</button>
+    <button data-tab="orbit"><i data-i="orbit"></i>Circaevum</button>
+  </nav>
+  <div class="utilities">
+    <button id="sources"><i data-i="book"></i><span>Sources</span></button>
+    <details id="downloads">
+      <summary class="button solid"><i data-i="download"></i>Export<i data-i="down"></i></summary>
+      <div class="menu">
+        <button data-file="pdf">Timeline PDF</button><button data-file="svg">Editable timeline SVG</button>
+        <button data-file="view">Farm view SVG</button>
+        <button data-file="json">Circaevum events JSON</button><button data-file="ics">Calendar ICS</button>
+        <button data-file="data">Sample records JSON</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main>
+  <section id="model" class="page">
+    <div class="toprow">
+      <div class="viewport">
+        <div class="maphead"><div class="eyebrow">Design concept <b>·</b> 253 acres</div>
+          <h1>Productive Floodplain</h1></div>
+        <div id="terrain" aria-label="Farm view. Drag to orbit. Use arrow keys to rotate or tilt and plus and minus to zoom." tabindex="0">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div id="mapOverlay"></div>
+        </div>
+        <div class="maptools">
+          <button id="compass" aria-label="Face north" title="Face north"><svg width="37" height="37" viewBox="0 0 40 40"><g id="needle"><text x="20" y="10" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">N</text><path fill="#215344" d="M20 12L13 32L20 27Z"/><path fill="#a1b4a7" d="M20 12L27 32L20 27Z"/></g></svg></button>
+          <div class="tools">
+            <button data-camera="plus" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button>
+            <button data-camera="minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button>
+            <button id="plan" title="Top view" aria-label="Switch to plan view">2D</button>
+            <button data-camera="reset" title="Reset view" aria-label="Reset view"><i data-i="reset"></i></button>
+          </div>
+          <button id="number" title="Toggle field numbers" aria-label="Toggle field numbers" aria-pressed="false"><i data-i="fields"></i></button>
+        </div>
+        <div id="fieldNote" hidden></div>
+        <div class="viewbar">
+        <div class="scenario">
+          <div class="eyebrow"><i data-i="waves"></i> Water scenario</div>
+          <div id="stage" class="switch" aria-label="Illustrative water scenario">
+            <button data-stage="0">Dry</button><button data-stage="1">Flooded</button><button data-stage="2">Drawdown</button>
+          </div>
+        </div>
+        <div class="land">
+          <div class="eyebrow"><i data-i="layers"></i>Land view</div>
+          <div id="extent" class="switch" role="group" aria-label="Land view">
+            <button data-extent="farm" aria-pressed="true">Farm only</button>
+            <button data-extent="valley" aria-pressed="false">Surroundings</button>
+          </div>
+        </div>
+        </div>
+        <div class="modelnote"><span id="boundaryKey" hidden>Farm boundary</span>Illustrative terrain and water</div>
+      </div>
+      <aside id="side">
+        <div class="eyebrow"><i data-i="leaf"></i> Sampling plan</div>
+        <h2>Bioavailability</h2>
+        <p class="intro">Track nutrients that plants can use as floodwater rises and recedes.</p>
+        <div class="sites" aria-label="Proposed sampling locations">
+          <button data-site="0"><strong>A</strong>Upper</button>
+          <button data-site="1"><strong>B</strong>Low</button>
+          <button data-site="2"><strong>C</strong>Creek</button>
+        </div>
+        <div id="inspection"></div>
+        <div class="actions"><button id="add" class="button solid"><i data-i="plus"></i>Log sample</button><button id="history" class="button outline">Records <span id="count"></span></button></div>
+      </aside>
+    </div>
+    <div id="dock">
+      <div class="dockheading"><h3>RFP timeline</h3><span class="mini" id="eventContext"></span><button id="viewSchedule">Full schedule <i data-i="arrow"></i></button></div>
+      <div class="scroll"><div id="rail"></div></div>
+    </div>
+  </section>
+  <section id="schedule" class="page" hidden>
+    <div class="paperbox">
+      <div class="paperbar"><span class="eyebrow">Proposal timeline</span><button class="button outline" data-file="pdf"><i data-i="download"></i>PDF</button><button class="button outline" data-file="svg">SVG</button></div>
+      <div id="graphic"></div>
+      <div class="paperlinks"><button id="enlarge"><i data-i="plus"></i>Enlarge graphic</button><a href="https://portofpt.com/bids-rfps-rfqs/" target="_blank" rel="noreferrer">Port notices and addenda ↗</a></div>
+    </div>
+    <aside class="agenda">
+      <div class="eyebrow">Port of Port Townsend</div><h2>Submission plan</h2>
+      <p class="intro">One PDF by <b>January 31, 2027.</b> The Port gives no cutoff hour. January 27 is the internal send target.</p>
+      <div class="tabs" id="rfpTabs"><button data-pane="dates">Dates</button><button data-pane="package">Checklist</button><button data-pane="pilot">Field pilot</button></div>
+      <div id="rfpDetail"></div>
+    </aside>
+  </section>
+  <section id="orbit" class="page" hidden>
+    <div class="viewer"><div id="orbitFrame"></div>
+      <div class="status"><i data-i="orbit"></i><span id="viewerStatus" aria-live="polite"></span></div>
+    </div>
+    <aside class="agenda">
+      <div class="eyebrow">Local event layer</div><h2>Circaevum</h2>
+      <p class="intro">Select a milestone or sample to focus the orbital calendar. Events stay local to this viewer.</p>
+      <div class="actions"><button class="button outline" data-file="json"><i data-i="download"></i>VEVENT JSON</button><button class="button outline" data-file="ics">ICS</button></div>
+      <div id="orbitList"></div>
+    </aside>
+  </section>
+</main>
+<dialog id="modal"><div class="dialogtop"><h2 id="modalTitle"></h2><button aria-label="Close dialog" id="close"><i data-i="x"></i></button></div><div id="modalBody"></div></dialog>
+<div role="status" id="message" hidden></div>
+<script>/*INLINE_SCRIPT*/</script>
+</body>
+</html>

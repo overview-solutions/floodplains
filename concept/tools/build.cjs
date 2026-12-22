@@ -1,0 +1,11 @@
+const fs=require('node:fs'),path=require('node:path');
+process.chdir(path.join(__dirname,'..'));
+const read=f=>fs.readFileSync(f,'utf8');
+const timeline=require('./timeline.cjs')();
+fs.writeFileSync('assets/Shorts-Farm-Timeline.svg',timeline);
+const D=require('../data.js');
+fs.writeFileSync('assets/Shorts-Farm-Circaevum.json',JSON.stringify(D.vevents(),null,2));
+fs.writeFileSync('assets/Shorts-Farm.ics',D.calendar(D.vevents()));
+const inline=['const TIMELINE='+JSON.stringify(timeline)+';','const PDF='+JSON.stringify(fs.readFileSync('assets/Shorts-Farm-Timeline.pdf').toString('base64'))+';',...['data.js','landscape.js','circa.js','app.js'].map(read)].join('\n').replace(/<\/script/gi,'<\\/script');
+const html=read('template.html').replace('/*INLINE_STYLE*/',()=>read('style.css')).replace('/*INLINE_SCRIPT*/',()=>inline);
+fs.writeFileSync('Shorts-Farm.html',html);

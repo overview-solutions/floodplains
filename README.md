@@ -4,7 +4,11 @@ An interactive relief and 3D atlas of Short’s Family Farm, Chimacum Creek and 
 
 ## Local preview
 
-From the repository root, run the following command.
+On macOS, double-click **Start-Floodplains.command** at the repository root. It opens the [farm atlas](http://127.0.0.1:8794/#farm) and serves the [peninsula](http://127.0.0.1:8794/#peninsula), [field plan](http://127.0.0.1:8794/Shorts-Farm-Field-Plan.html) and [original design concept](http://127.0.0.1:8794/Shorts-Farm.html). Stop any Workbench preview on port 8794 first. The launcher requires Python 3.9 or newer. Use a different port with `./Start-Floodplains.command --port 0`.
+
+The **concept** directory preserves the Workbench model, RFP schedule, source files, downloadable timeline and optional local Circaevum connection. Open concept/Shorts-Farm.html directly or rebuild it with `node concept/tools/build.cjs`. The schedule includes internal planning targets. Review those before sharing the repository. The Pages site uses only **docs**. Browser storage stays on the original browser and origin.
+
+For a preview limited to the Pages site, run the following command from the repository root.
 
 ~~~sh
 python3 -m http.server 18794 --bind 127.0.0.1 --directory docs
