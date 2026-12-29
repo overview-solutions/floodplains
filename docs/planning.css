@@ -36,3 +36,20 @@
 #farmPanel.bulk #farmSummary{display:none}
 #basket small{display:block;margin-top:5px;font-size:11px}
 #loading{z-index:2;left:50%;transform:translateX(-50%);background:#fffef8eb;border:1px solid #ced9c7;border-radius:8px;padding:11px 18px;width:max-content;max-width:90%;pointer-events:none}
+#fieldTools{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:5px;margin-top:12px}
+#fieldTools button{font-size:12px;padding:9px 3px;color:#145546;border-color:#abc5ba}
+#fieldTools #multiFields[aria-pressed=true]{color:#fff;background:#145546;border-color:#145546}
+#fieldTools #multiFields[aria-pressed=true]::before{content:"✓"}
+#fieldTools button:disabled,#estimateCSV:disabled{opacity:.5;cursor:default}
+#fieldMessage:not(:empty){color:#853e19;background:#fcf1de;border-radius:7px;padding:8px;margin:6px 0}
+#farmPanel #numbers button.active.chosen{background:#10483a;border-color:#10483a;color:#fff;box-shadow:inset 0 -3px #f2cb69}
+#fieldComparison table{border-collapse:collapse;width:100%;margin:7px 0;font-size:11.5px;line-height:1.4}
+#fieldComparison caption{font-size:11px;text-align:left;color:#38584b;padding:1px 0 6px}
+#fieldComparison th,#fieldComparison td{padding:5px 2px;text-align:right;border-bottom:1px solid #18433b21;white-space:nowrap}
+#fieldComparison th:first-child{white-space:normal;text-align:left}
+#fieldComparison tbody th{font-weight:500}
+#fieldComparison thead{color:#3d5d52}
+#fieldComparison tbody tr:first-child>*{font-weight:700}
+#fieldComparison tbody tr:nth-child(2){background:#cae8e2;color:#074f50}
+#fieldComparison small{margin-bottom:6px}
+@media(max-width:380px){#fieldComparison table{font-size:10.5px}#fieldComparison td{padding:5px 1px}#basket{padding:9px}}

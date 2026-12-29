@@ -1,0 +1,218 @@
+{
+  "reviewed": "2026-12-29",
+  "refs": {
+    "P1": "https://portofpt.com/request-for-proposals-at-shorts-family-farm/",
+    "P2": "https://portofpt.com/bids-rfps-rfqs/",
+    "P3": "https://portofpt.com/wp-content/uploads/Res.-830-24-CSHI-Update.pdf",
+    "P4": "https://portofpt.com/wp-content/uploads/CSHI-2020-Update-Final.101420.pdf",
+    "P5": "https://portal.sao.wa.gov/ReportSearch/Home/ViewReportFile?arn=1040972&isFinding=false&sp=false",
+    "P6": "https://portofpt.com/wp-content/uploads/2025-07-09-Workshop-Agenda-Packet.pdf",
+    "P7": "https://portofpt.com/quilcene/",
+    "P9": "https://portofpt.com/boat-launches/",
+    "P10": "https://portofpt.com/port-to-remove-port-hadlock-floats-rebuild-possible/",
+    "P11": "https://cityofpt.granicus.com/MetaViewer.php?clip_id=879&meta_id=90109&view_id=4",
+    "E1": "https://saveland.org/protected-properties/short-family-farm/",
+    "E2": "https://portofpt.com/wp-content/uploads/ShortsFamilyFarmCE_BaselineConditionsReport.pdf",
+    "E3": "https://saveland.org/protected-properties/chimacum-ridge-community-forest/",
+    "E4": "https://saveland.org/protected-properties/ruby-ranch/",
+    "E5": "https://wdfw.wa.gov/places-to-go/wildlife-areas/chimacum-wildlife-area-unit",
+    "E6": "https://portofpt.com/wp-content/uploads/FSC-Mtg4-Agenda-Packet.041824.pdf",
+    "NOAA": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3A5165",
+    "DNR": "https://dnr.wa.gov/sites/default/files/2025-12/aqr_ports_31_agree.pdf",
+    "terms": "https://portofpt.com/wp-content/uploads/20210811-Comm-Mtg-Pkt.pdf#page=32"
+  },
+  "assets": [
+    {
+      "id": "shorts_farm",
+      "name": "Short’s Family Farm",
+      "interest": "Farm · conservation easement",
+      "waterbody": "Chimacum and Naylor creeks",
+      "type": "farm",
+      "page": 0,
+      "tenure": "The Port reports 253 acres. Jefferson Land Trust holds the easement. Confirm tenant access and lease limits before choosing fields.",
+      "idea": "Compare crop trials and wet meadow refuges. Keep any lagoon research independent.",
+      "sources": [
+        "P1",
+        "P2",
+        "E1"
+      ]
+    },
+    {
+      "id": "herb_beck",
+      "name": "Herb Beck Marina",
+      "interest": "Waterfront & submerged tidelands",
+      "waterbody": "West shore of Quilcene Bay, Hood Canal",
+      "type": "marine",
+      "page": 43,
+      "tenure": "The plan separates 57.75 acres of waterfront and uplands from additional submerged tidelands. Check oyster leases, intervening ownership and aquatic boundaries.",
+      "idea": "First regional candidate. Compare freshwater and marine observations with shellfish operators under a separate agreement.",
+      "sources": [
+        "P3",
+        "P5",
+        "P6",
+        "P7"
+      ]
+    },
+    {
+      "id": "boat_haven",
+      "name": "Boat Haven",
+      "interest": "Industrial uplands & marina",
+      "waterbody": "Port Townsend Bay",
+      "type": "marine",
+      "page": 16,
+      "tenure": "The plan describes 30 upland acres and a 32-acre marina on Port tidelands, except the perimeter breakwater on land leased from DNR. Check the current lease.",
+      "idea": "Test industrial stormwater monitoring. Keep boatyard waste completely separate from farms and seafood.",
+      "sources": [
+        "P3",
+        "P4",
+        "P5"
+      ]
+    },
+    {
+      "id": "point_hudson",
+      "name": "Point Hudson",
+      "interest": "Marina & uplands",
+      "waterbody": "Port Townsend Bay / Admiralty Inlet vicinity",
+      "type": "marine",
+      "page": 31,
+      "tenure": "The 2020 plan describes about 32 acres including tidelands. Protect tenants, historic structures, public access and navigation.",
+      "idea": "Shore-based instruments and public environmental exhibits, subject to approval.",
+      "sources": [
+        "P3",
+        "P5"
+      ]
+    },
+    {
+      "id": "airport",
+      "name": "Jefferson County Airport",
+      "interest": "Airport & adjacent land",
+      "waterbody": "Quimper Peninsula",
+      "type": "land",
+      "page": 0,
+      "tenure": "Confirm each boundary and compatibility with aviation operations. Exclude ponds and other wildlife attractants.",
+      "idea": "Indoor sensor calibration and fabrication only.",
+      "sources": [
+        "P3",
+        "P5"
+      ]
+    },
+    {
+      "id": "fort_worden_beach",
+      "name": "Fort Worden Beach",
+      "interest": "Intertidal beach",
+      "waterbody": "Admiralty Inlet",
+      "type": "marine",
+      "page": 60,
+      "tenure": "The plan identifies roughly 1,200 ft of intertidal beach. The state park, access stairs and platform are separate. Site limits need survey review.",
+      "idea": "Coordinate passive erosion observations with the park and marine science center.",
+      "sources": [
+        "P3",
+        "P4"
+      ]
+    },
+    {
+      "id": "union_wharf",
+      "name": "Union Wharf",
+      "interest": "Fixtures & adjacent tideland",
+      "waterbody": "Port Townsend Bay",
+      "type": "marine",
+      "page": 62,
+      "tenure": "Port improvements occupy a City street right-of-way. Tideland 51 is a separate reported interest. Check the deed before assuming water access.",
+      "idea": "Consider public observations that leave the wharf unobstructed.",
+      "sources": [
+        "P3",
+        "P4"
+      ]
+    },
+    {
+      "id": "city_dock",
+      "name": "City Dock",
+      "interest": "Dock improvements",
+      "waterbody": "Port Townsend Bay",
+      "type": "other",
+      "page": 66,
+      "tenure": "The City transferred Cotton Dock in 2013. Adjacent uplands remain City property. Dock ownership does not establish seabed title.",
+      "idea": "Explore a coastal data station without restricting access.",
+      "sources": [
+        "P3",
+        "P4"
+      ]
+    },
+    {
+      "id": "quincy",
+      "name": "Quincy Street",
+      "interest": "Former dock · tidelands",
+      "waterbody": "Port Townsend Bay",
+      "type": "marine",
+      "page": 64,
+      "tenure": "The plan describes about 3,000 ft² of Port tidelands beside City uplands. The former ferry dock is gone.",
+      "idea": "Study shore changes from authorized vantage points.",
+      "sources": [
+        "P3",
+        "P4"
+      ]
+    },
+    {
+      "id": "gardiner",
+      "name": "Gardiner launch",
+      "interest": "Access easement",
+      "waterbody": "Discovery Bay",
+      "type": "other",
+      "page": 48,
+      "tenure": "The plan records a 40 ft wide launch easement. Resolve the scope of use and the county assessment against the deed. No fee ownership inferred.",
+      "idea": "Maintain recreational access during any observation work.",
+      "sources": [
+        "P3",
+        "P9"
+      ]
+    },
+    {
+      "id": "hadlock",
+      "name": "Hadlock launch",
+      "interest": "Ramp & tidelands",
+      "waterbody": "Port Townsend Bay",
+      "type": "marine",
+      "page": 53,
+      "tenure": "The plan includes tidelands and about 100 ft of frontage. The Port reported removal plans for the floats in 2026. Verify current ramp conditions.",
+      "idea": "Coordinate creek-to-bay observations with launch changes.",
+      "sources": [
+        "P3",
+        "P10"
+      ]
+    },
+    {
+      "id": "mats_mats",
+      "name": "Mats Mats launch",
+      "interest": "Launch parcel",
+      "waterbody": "Mats Mats Bay",
+      "type": "marine",
+      "page": 51,
+      "tenure": "The plan identifies half an acre at the inner bay. Verify the aquatic boundary separately from the ramp.",
+      "idea": "Propose passive monitoring while maintaining boat access.",
+      "sources": [
+        "P3",
+        "P9"
+      ]
+    }
+  ],
+  "labels": {
+    "P1": "Port RFP · 2026",
+    "P2": "Bids",
+    "P3": "Scheme · 2024",
+    "P4": "Port plan · 2020",
+    "P5": "State audit",
+    "P6": "Workshop · 2025",
+    "P7": "Port marina",
+    "P9": "Boat launches",
+    "P10": "Works · 2026",
+    "E1": "Easement",
+    "E2": "Baseline · 2016",
+    "E3": "Chimacum Ridge",
+    "E4": "Ruby Ranch",
+    "E5": "WDFW",
+    "E6": "Stewardship · 2024",
+    "NOAA": "NOAA · 2014",
+    "DNR": "DNR agreements",
+    "terms": "2021 request"
+  }
+}

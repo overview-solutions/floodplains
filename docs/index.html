@@ -2,21 +2,118 @@
 <title>Floodplains · Chimacum Creek & Quimper Peninsula</title>
 <link rel="stylesheet" href="./atlas.css">
 <link rel="stylesheet" href="./planning.css">
-<link rel="stylesheet" href="./cycling.css"></head><body>
-<header><div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#153d37"/><g fill="none" stroke="#d8e9b5" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 Q12 8 19 12 T35 10 M7 23 Q12 14 19 18 T35 16 M7 29 Q12 20 19 24 T35 22 M10 32 Q15 27 21 30 T34 28"/></g></svg><div><h1>Chimacum Creek</h1><small>Short’s Farm · Quimper Peninsula</small></div></div>
-<div class="seg"><button id="flat" class="active">Relief map</button><button id="orbit">3D terrain</button></div><button id="notes">Sources &amp; limits</button></header>
-<main><div id="view"><canvas id="map" aria-label="Terrain, stream, community forest and selected data layer"></canvas><canvas id="gl" hidden></canvas>
+<link rel="stylesheet" href="./cycling.css">
+<link rel="stylesheet" href="./clocks.css">
+<link rel="stylesheet" href="./pathways.css">
+<link rel="stylesheet" href="./network.css">
+<link rel="stylesheet" href="./nearshore.css">
+<link rel="stylesheet" href="./navigation.css"></head><body>
+<header><a class="brand" href="#farm" aria-label="Floodplains · Return to the farm map"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#153d37"/><g fill="none" stroke="#d8e9b5" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 Q12 8 19 12 T35 10 M7 23 Q12 14 19 18 T35 16 M7 29 Q12 20 19 24 T35 22 M10 32 Q15 27 21 30 T34 28"/></g></svg><h1>Floodplains</h1></a>
+ <button id="indexToggle" aria-expanded="false" aria-controls="atlasIndex" disabled>
+  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg>
+  Index
+ </button>
+ <div id="trail" aria-live="polite"><span id="trailGroup"></span><b id="trailPage"></b></div>
+ <div class="seg" aria-label="Map style"><button id="flat" class="active" aria-pressed="true">Relief map</button><button id="orbit" aria-pressed="false">3D terrain</button></div>
+</header>
+<dialog id="indexDialog" aria-labelledby="indexTitle">
+ <div class="row indexHead"><h2 id="indexTitle">Floodplains index</h2><button id="indexClose" aria-label="Close index">×</button></div>
+ <div id="indexSheet"></div>
+</dialog>
+<main>
+<div id="indexRail" hidden>
+ <nav id="atlasIndex" aria-label="Floodplains index">
+  <div class="indexSearch">
+   <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+   <input type="search" id="indexFind" autocomplete="off" placeholder="Search index" aria-label="Search index" aria-keyshortcuts="/">
+   <kbd>/</kbd>
+  </div>
+  <div id="indexGroups">
+   <section>
+    <h3>Short’s Farm</h3>
+    <button data-page="farm" data-find="shorts short’s family fields acres buffers floodplains leases cost rent estimate sites buildings crops FEMA aerial farm map">Fields &amp; pricing</button>
+    <button data-page="projects" data-find="proposals core trial ecology habitat lagoon dairy wetland restoration stations regional">Farm projects</button>
+    <button data-page="pathways" id="bioOpen" aria-haspopup="dialog" data-find="bioavailability sprout farm crops harvest food safety NRF2 broccoli mustard wheat peas mushrooms sulforaphane spermidine">Nutrient pathways</button>
+    <a data-page="fieldPlan" data-find="pilot rotation strips flood zones monitoring crops" id="fieldPlanLink" href="./Shorts-Farm-Field-Plan.html">Field plan</a>
+    <a data-page="proposal" data-find="print pdf RFP stewardship habitat research review water appendix regional" id="proposalLink" href="./Shorts-Farm-Proposal.html">Lease proposal</a>
+    <!-- local index entry -->
+   </section>
+   <section>
+    <h3>Regional maps</h3>
+    <button data-page="valley" data-find="chimacum creek landscape overlays land use fish salmon roads habitat wildlife wetlands">Chimacum Valley</button>
+    <button data-page="watersheds" data-find="chimacum creek drainage catchments area streams basins FEMA floods buffers">Watersheds</button>
+    <button data-page="estuary" data-find="creek mouth skunk island salmon tide">Irondale estuary</button>
+    <button data-page="peninsula" data-find="bike bicycle cycling trails habitats quimper peninsula port townsend forest roads wildlife">Quimper Peninsula</button>
+    <button data-page="coast" data-find="quimper coast point wilson port townsend cycling shoreline kelp">Town waterfront</button>
+    <button data-page="port" data-find="port of port townsend properties parcels sites marine ownership tidelands seabed leases herb beck marina quilcene">Port lands &amp; waters</button>
+   </section>
+   <section>
+    <h3>Water studies</h3>
+    <button data-page="kelp" data-find="North Beach surveys samples canopy kelp drone imaging bluff camera kayak Kelley Taylor Glass Beach oxygen">Kelp surveys</button>
+    <button data-page="seaweed" data-find="seaweeds dulse sea lettuce skunk island hood canal kelp tanks">Seaweed projects</button>
+    <button data-page="mill" data-find="port townsend paper discharge effluent outfall treatment oxygen BOD TSS wastewater permit ROV">Paper mill</button>
+    <button data-page="water" id="oxygenOpen" aria-haspopup="dialog" data-find="lichen panels fine bubbles air aeration injection fountain stepped waterfall cascade algae algal turf lagoon water quality dissolved oxygen calculator">Oxygen systems</button>
+   </section>
+   <section>
+    <h3>Tools &amp; sources</h3>
+    <button data-page="clocks" id="clockOpen" aria-haspopup="dialog" data-find="calendar time day seasonal weather temperature tide tides lunar moon crop rotation annual 2d 3d">Circaevum clocks</button>
+    <button data-page="groundwater" data-find="well wells water table aquifer cutaway elevation USGS">Groundwater</button>
+    <button data-page="lidar" data-find="LiDAR tiles terrain point clouds downloads 3DEP NOAA USGS LAZ COPC DEM">LiDAR tiles</button>
+    <button data-page="sources" id="notes" aria-haspopup="dialog" data-find="limits assumptions methods references data evidence WebXR">Sources &amp; limits</button>
+   </section>
+  </div>
+  <p id="indexEmpty" hidden>No matching views. <button class="quiet">Clear search</button></p>
+ </nav>
+</div>
+<div id="view"><canvas id="map" aria-label="Terrain, stream, community forest and selected data layer"></canvas><canvas id="gl" hidden></canvas>
 <canvas id="tags3d" aria-hidden="true" hidden></canvas><div id="inspection" hidden><button id="dismiss" aria-label="Close details">×</button><div id="readout"></div></div><div id="loading">Preparing elevation data…</div>
 <div id="north">N<svg width="20" height="30" viewBox="0 0 20 30"><path d="M10 0 L19 27 L10 21 L1 27Z" fill="#23443a"/><path d="M10 3L10 20L17 24Z" fill="#fffef6"/></svg></div>
 <div id="controls"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset view" title="Reset view">↺</button></div><button id="webxr" hidden>WebXR</button><div id="foot"><span id="tip">Select a tile · Drag to pan · Scroll to zoom</span></div></div>
-<aside><div class="seg" aria-label="Map tools"><button class="active" id="showLayers">Layers</button><button id="lidar">LiDAR tiles</button><button id="ground">Groundwater</button></div>
+<aside id="detailsPanel" tabindex="-1" aria-label="Map controls">
 <section id="landscape">
 <div class="row"><h2 id="areaHeading">Chimacum valley</h2><button id="restore" class="quiet">Reset layers</button></div>
 <p id="extentText">5 × 11 km · Short’s Farm to the Irondale estuary</p>
-<div id="extents" class="seg" aria-label="Map extent"><button id="farm">Farm</button><button id="valley" class="active">Valley</button><button id="estuary">Estuary</button><button id="peninsula">Peninsula</button><button id="coast">Waterfront</button></div>
+<section id="shorePanel" aria-label="Nearshore studies" hidden>
+ <div id="shoreBody"></div>
+ <div class="studyFooter">NOAA 2014 · Select water for modeled elevation. Markers are references only. Confirm tenure, permits and Tribal interests separately.</div>
+</section>
+<section id="portPanel" hidden>
+ <div class="row"><button id="portFit">All sites</button><button id="portHarbor">Town waterfront</button></div>
+ <select id="portSites" aria-label="Go to a Port site"><option value="">Explore all sites…</option></select>
+ <div class="micro" id="portCounts"></div>
+ <div id="portDetail" aria-live="polite"></div>
+ <div id="portLayers" class="ecoLayers"></div>
+ <label id="portBuffer" hidden>Each side of mapped streams · <output id="portFt"></output><input type="range" min="0" max="300" value="150" step="25" id="portWidth" aria-label="Stream buffer width in feet"></label>
+ <div id="portRamp"></div>
+ <div class="row micro"><span>−200 m</span><span>0 NAVD88</span><span>+1,500 m</span></div>
+ <p class="micro">NOAA land and seabed model · 20 m grid. No tidal correction. Do not use for navigation. Select an outline for its record or open the site list for a closer view.</p>
+ <p class="micro">Recorded habitat includes mapped fish use, wildlife areas and observed kelp in the peninsula survey area. Magenta shows modeled connections. The stream buffer covers Chimacum only.</p>
+ <p class="micro">Assessments can include mixed uplands and tidelands. Verify title and current agreements. No regional site is offered with the farm.</p>
+ <div class="links" id="portSources"></div>
+
+</section>
+<section id="projectsPanel" hidden>
+ <div class="row"><a id="draftLink" href="./Shorts-Farm-Proposal.html">Read the proposal</a><button class="quiet" id="projectClose">Fields &amp; pricing →</button></div>
+ <div id="workChoices"></div>
+ <div id="workDetails"></div>
+ <section id="trialFields" aria-label="Draft field comparisons">
+  <div class="row"><b>Compare trial fields</b><span>Acres outside Zone A &amp; buffer</span></div>
+  <div id="trialList"></div>
+  <small>Inspect whole fields without changing the quote. Draft limit of ½ acre per site, subject to access and survey.</small>
+ </section>
+ <div class="ecoLayers" id="farmEcoLayers">
+  <label><input type="checkbox" id="ecoFish" checked><i style="--ink:#c33268"></i>Fish use</label>
+  <label><input type="checkbox" id="ecoWet"><i style="--ink:#18917b"></i>Wetlands</label>
+  <label><input type="checkbox" id="ecoLinks"><i style="--ink:#884191"></i>Modeled links</label>
+  <label><input type="checkbox" id="ecoPilot"><i style="--ink:#c67623"></i>Lagoon study</label>
+  <label><input type="checkbox" id="ecoStations"><i style="--ink:#125481"></i>Station study</label>
+ </div>
+ <div class="micro" id="workLegend"></div>
+ <div id="workScreen" aria-live="polite"></div>
+ <div class="row" id="workActions"><button id="workClock">Seasonal review</button><button id="workSave">Save comparison ↓</button></div>
+</section>
 <div id="waterTools">
  <button id="allFlood">Select all floodplains &amp; buffers</button>
- <button id="watersheds">Watersheds</button>
 </div>
 <section id="basinPanel" hidden>
  <div class="row"><button id="allBasins">Show all 14</button><select id="basinPicker" aria-label="Full drainage area"></select></div>
@@ -33,7 +130,6 @@
  <p class="micro">Coastal groups and islands can have many outlets. A geographic overlap does not establish which stream caused a flood. Flood layers here are clipped to the 14 drainage areas. Faded terrain beyond them provides context.</p>
 </section>
 <div id="farmPanel" hidden>
- <a id="fieldPlanLink" href="./Shorts-Farm-Field-Plan.html">Floodplain field plan <span>Open ↗</span></a>
  <div id="farmLayer" class="farmChoices">
   <label><input type="checkbox" id="showFields" checked><i class="gold"></i>Fields</label>
   <label><input type="checkbox" id="showSites" checked><i class="clay"></i>Sites</label>
@@ -48,15 +144,23 @@
   <label class="allStreams"><input type="checkbox" id="tributaries">Include mapped tributaries and other streams</label>
   <div class="micro" id="bufferCaption"></div>
  </div>
+ <h3 class="subheading">Select land for an estimate</h3>
+ <div class="row" id="fieldTools">
+  <button id="multiFields" aria-pressed="false">Multi-select</button>
+  <button id="everyField" title="Select all numbered fields">All 21</button>
+  <button id="bufferFields" title="Select whole fields touched by the current stream buffer">In buffer</button>
+ </div>
+ <div id="fieldMessage" role="status"></div>
+ <div class="row"><div class="seg" id="browse"><button id="listFields" class="active">21 fields</button><button id="listOther">Sites &amp; land</button></div><button class="quiet" id="farmCSV">Acres CSV ↓</button></div>
+ <div id="farmDirectory"></div>
  <div class="farmSummary" aria-live="polite" id="farmSummary"></div>
  <div id="estimate" aria-live="polite"></div>
  <div id="basket" hidden>
-   <div class="row"><span id="lotCount"></span><strong id="monthlyTotal"></strong></div>
+   <div class="row" aria-live="polite"><span id="lotCount"></span><strong id="monthlyTotal"></strong></div>
+   <div id="fieldComparison"></div>
    <div class="row"><button id="emptyLots" class="quiet">Clear lots</button><button id="estimateCSV" class="quiet">Estimate CSV ↓</button></div>
    <div id="lineItems"></div>
  </div>
- <div class="row"><div class="seg" id="browse"><button id="listFields" class="active">21 fields</button><button id="listOther">Sites &amp; land</button></div><button class="quiet" id="farmCSV">Acres CSV ↓</button></div>
- <div id="farmDirectory"></div>
  <div class="micro" id="farmFine">Areas are estimates from traced map outlines. The Port lists about 196.3 acres of fields. The mapped totals differ slightly. The buffer uses stream centerlines and illustrates a planning scenario. FEMA shading shows flood hazard without depth or timing.</div>
 </div>
 <div id="valleyFlood" hidden>
@@ -118,7 +222,10 @@
 <p>Purple hatching shows special flood hazard areas in the FEMA National Flood Hazard Layer. The farm intersects Zone A on panel 53031C0460C, effective June 7, 2019. The 1% annual chance area can overlap the planning corridor. Their acreages cannot be added. Actual flooding may occur outside mapped zones. Consult FEMA and Jefferson County for current determinations.</p>
 <div class="links"><a href="https://portofpt.com/wp-content/uploads/FSC-Mtg-Agenda-Packet.060524.pdf#page=11">Port draft · p. 11</a><a href="https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28">FEMA NFHL</a><a href="https://msc.fema.gov/portal/home">Flood Map Service Center</a><a href="https://www.co.jefferson.wa.us/371/Flood-Risk-on-Your-Property">County flood maps</a></div>
 <p>The farm view samples the 1 m bare-earth grid at 1.25 m spacing and uses a 5 m mesh. Groundwater and LiDAR catalog controls use the valley grid. Aerial photography from <a href="https://gisweb.jeffcowa.us/server/rest/services/Basemaps/2023_Imagery_D/MapServer">Jefferson County GIS, 2023</a>.</p>
-<h3>Valley and regional terrain</h3><p>Port Townsend sits at the northern tip of the Quimper Peninsula. The valley view uses a 5 m preview of the original 1 m LiDAR terrain. The 20.8 × 28.6 km regional view extends from beyond Discovery Bay in the west across the Quimper Peninsula to Port Townsend Bay in the east. The USGS 3DEP elevation grid has 13 m spacing. Waterfront zooms in on this same regional grid. All views use NAD83 / UTM 10N. Sea areas are flat and do not represent water depth. The LiDAR catalog and groundwater analysis stay within the original valley extent.</p><div class="links"><a href="https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer">USGS 3DEP elevation</a><a href="https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer">USGS hydrography</a><a href="https://co.jefferson.wa.us/DocumentCenter/View/952/Port-Townsend-Walking-Map-PDF#page=2">County peninsula map</a></div>
+<h3>Port lands &amp; waters</h3><p>Jefferson County assessments dated December 28, 2026 identify Port parcels by owner ID 25026. The 66 records exclude improvements-only assessments. Coral flags 13 records with a tideland reference. Boundaries can include uplands. Gardiner is shown separately because the 2020 Port plan describes a launch easement. Purple areas are Washington DNR state aquatic lands mapped under agreement 20-080014, retrieved December 29. Verify the signed term and title. Markers locate facilities approximately. The Port district boundary conveys no rights to neighboring shores or kelp.</p>
+<p>The NOAA Puget Sound 2014 model includes interpolated elevations. Bilinear sampling at 20 m in NAD83 / UTM 10N, meters above or below NAVD88. Zero elevation is neither the current water surface nor a tidal boundary. Marine shading uses 25 m contour intervals. Shoreline infrastructure may have changed. No navigation or survey use.</p>
+<div class="links"><a href="https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3A5165">NOAA DEM 5165</a><a href="https://portofpt.com/wp-content/uploads/Res.-830-24-CSHI-Update.pdf">Port resolution 830-24</a><a href="https://portofpt.com/wp-content/uploads/CSHI-2020-Update-Final.101420.pdf">2020 facility plan</a><a href="https://gis.dnr.wa.gov/site3/rest/services/Aquatics/AQ_ENC_Public_Prod/MapServer/25">DNR aquatic areas</a><a href="https://gisweb.jeffcowa.us/server/rest/services/OpenData/TaxParcelsStatePlane/MapServer/6">County parcel layer</a></div>
+<h3>Valley and regional terrain</h3><p>Port Townsend sits at the northern tip of the Quimper Peninsula. The valley view uses a 5 m preview of the original 1 m LiDAR terrain. The 20.8 × 28.6 km regional view extends from beyond Discovery Bay in the west across the Quimper Peninsula to Port Townsend Bay in the east. The USGS 3DEP elevation grid has 13 m spacing. Waterfront zooms in on this same regional grid. All views use NAD83 / UTM 10N. Sea areas in the original views are flat. Port lands &amp; waters has its own seabed model. The LiDAR catalog and groundwater analysis stay within the original valley extent.</p><div class="links"><a href="https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer">USGS 3DEP elevation</a><a href="https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer">USGS hydrography</a><a href="https://co.jefferson.wa.us/DocumentCenter/View/952/Port-Townsend-Walking-Map-PDF#page=2">County peninsula map</a></div>
 <h3>Irondale estuary</h3><p>The named USGS creek line ends about 860 m inland from the bay opening. The atlas continues downstream using the two USGS coastal banks to outline the tidal water. The mouth marker uses the geographic names location near 48.049° N, 122.772° W. The 1.7-mile distance runs straight from that point to the Skunk Island reference point. The inlet shifts with tides and sediment.</p>
 <div class="links"><a href="https://www.atsdr.cdc.gov/HAC/pha/IrondaleBeachPark/Irondale_Beach_Park%20HC%207-28-2008.pdf#page=25">State location map</a><a href="https://srp.rco.wa.gov/project/170/8994">Estuary restoration</a><a href="https://www.anyplaceamerica.com/directory/wa/jefferson-county-53031/streams/chimacum-creek-1517711/">Creek coordinates</a><a href="https://www.anyplaceamerica.com/directory/wa/jefferson-county-53031/islands/skunk-island-1508400/">Island coordinates</a></div>
 <h3>Land use and infrastructure</h3><p>WSDA’s 2025 inventory includes hay, pasture, crops and fallow fields. Most were surveyed in 2023. Field shapes do not establish property boundaries, lease availability or current use. The USGS 2025 Annual NLCD uses 30 m cells. Forest includes deciduous, evergreen and mixed forest. Developed areas include low through high intensity development.</p>
@@ -132,17 +239,192 @@
 <div class="links"><a href="https://www.arcgis.com/home/item.html?id=9d396fcf202b409e89e849875259faea">TerrAdapt model</a><a href="https://wdfw.wa.gov/sites/default/files/publications/02630/wdfw02630.pdf#page=145">Connectivity plan</a><a href="https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/SWIFD/MapServer/0">Fish distribution</a><a href="https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/WildlifeAreas/MapServer/0">Wildlife areas</a></div>
 <h3>Bull kelp and the waterfront</h3><p>Green beds mark floating bull kelp seen at least once in Washington DNR’s 2020–24 Strait surveys. These combined footprints include small gaps. Dashed segments show separate 2022 observations of floating kelp along the bay and nearby islands. They indicate presence along a surveyed stretch, without locating individual plants or a bed edge. Coverage is incomplete. Unmarked water may contain kelp.</p>
 <div class="links"><a href="https://services.arcgis.com/4x406oNViizbGo13/arcgis/rest/services/WA_State_Floating_Kelp_Inventory_1989_2024/FeatureServer/3">DNR bed inventory</a><a href="https://services.arcgis.com/4x406oNViizbGo13/arcgis/rest/services/linear_extent_most_recent/FeatureServer/0">DNR shoreline segments</a><a href="https://dnr.wa.gov/aquatics/aquatic-science/nearshore-habitat-program/kelp-monitoring">Survey methods</a></div>
+<h3>Kelp surveys and mill water</h3><p>The five historical colors show how often DNR recorded bull kelp in survey years between 1989 and 2024. Survey coverage, current, glare and submerged fronds affect detection. Jefferson MRC’s North Beach measurements come from two trips in 2023. Point numbers are local to each trip.</p>
+<p>Port Townsend Paper charts show permit WA0000922 reporting points and units for January–November 2026. The internal basin outlet and marine discharge point are distinct. Daily and monthly limits have different averaging periods. The permit locates outfall 001 about 33 m south of the fact sheet position. The map uses the permit. No plume, ecological cause or treatment performance is inferred.</p>
+<div class="links"><a href="https://services.arcgis.com/4x406oNViizbGo13/arcgis/rest/services/WA_State_Floating_Kelp_Inventory_1989_2024/FeatureServer/6">DNR persistence</a><a href="https://www.jeffersonmrc.org/media/21086/q4_t38_yr2-bullkelpprojectsummary.pdf#page=29">MRC survey</a><a href="https://echo.epa.gov/effluent-charts?p_id=WA0000922">EPA reports</a><a href="https://apps.ecology.wa.gov/paris/DownloadDocument.aspx?id=648280#page=6">Ecology daily loads</a></div>
 <h3>Valley terrain and streams</h3><p>USGS 3DEP project WA_Olympic_Peninsula_C1_2017. Both 1 m grids are in EPSG 26910. NOAA’s local point-cloud index dates these tiles to February 13, 2018. Hydroflattened water is unsuitable for channel-bed elevations. Shoreline and stream positions can change.</p>
 <div class="links"><a href="https://www.fisheries.noaa.gov/inport/item/59232">Survey metadata</a><a href="https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6">USGS flowlines</a><a href="https://saveland.org/protected-properties/short-family-farm/">Farm marker</a><a href="https://www.co.jefferson.wa.us/293/GIS">County parcels</a><a href="https://saveland.org/protected-properties/chimacum-ridge-community-forest/">Forest outline</a></div>
 <h3>Historical groundwater</h3><p>Approved static USGS field measurements of water elevation, parameter 62611. Each well has its own observation dates and depth. A well is assigned to a model unit only if its USGS identifier matches calibration Table 4. Unmatched wells appear in the observations view. Observations made in different decades cannot describe a single surface.</p>
 <p>Colored bands come from Figure 11 of USGS SIR 2013–5160, aligned to 24 monitoring sites. The 200 ft model cells support regional interpretation. The section cuts through these published elevation ranges and the 5 m terrain preview. It preserves the full ranges, including parts above ground. No individual-field or seasonal predictions are implied.</p>
 <div class="links"><a href="https://pubs.usgs.gov/sir/2013/5160/pdf/sir20135160.pdf#page=51">Head maps</a><a href="https://pubs.usgs.gov/sir/2011/5129/pdf/sir20115129_plate1.pdf">Geologic sections</a><a href="https://pubs.usgs.gov/publication/ofr20131258">Model limitations</a><a href="https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?bbox=-122.806,47.957,-122.738,48.057&amp;parameter_code=62611&amp;limit=10000&amp;f=json">Water data</a></div>
-<h3>3D and WebXR</h3><p>Three.js renders a 5 m farm mesh, 20 m valley mesh, 52 m peninsula mesh or 70 m watershed mesh with 4× vertical exaggeration and the active map layer. Head colors are projected on terrain. The cutaway shows up to 1.95 km north of the section with heights exaggerated 10×. Blue bands on its face show ranges of modeled head in NAVD88. The profile gives the elevation scale. Immersive VR displays the relief model in front of you on compatible devices. A headset needs a trusted HTTPS address it can reach. The desktop’s loopback address stays on the desktop.</p></dialog>
+<h3>3D and WebXR</h3><p>Three.js renders a 5 m farm mesh, 20 m valley mesh, 52 m peninsula mesh 70 m watershed mesh or 80 m Port mesh with 4× vertical exaggeration and the active map layer. Head colors are projected on terrain. The cutaway shows up to 1.95 km north of the section with heights exaggerated 10×. Blue bands on its face show ranges of modeled head in NAVD88. The profile gives the elevation scale. Immersive VR displays the relief model in front of you on compatible devices. A headset needs a trusted HTTPS address it can reach. The desktop’s loopback address stays on the desktop.</p></dialog>
+<dialog id="pathways" aria-labelledby="bioTitle">
+ <div class="bio-bar">
+  <div><div class="bio-kicker">Short’s Family Farm · Crop research</div>
+   <h2 id="bioTitle">Bioavailability &amp; Nutrient Pathways</h2></div>
+  <button id="bioClose" autofocus>Back to atlas <span aria-hidden="true">×</span></button>
+ </div>
+ <div class="bio-body">
+  <nav class="bio-rail" aria-label="Crop candidates">
+   <div class="bio-kicker">Field candidates</div>
+   <div id="bioFields"></div>
+   <div class="bio-kicker">Protected growing</div>
+   <div id="bioProtected"></div>
+   <p>Candidate scenarios only. Wetland restoration and the farm’s proposed rotations stay separate.</p>
+   <a id="bioPlan" target="_blank" rel="noopener">Field plan ↗</a>
+  </nav>
+  <label class="bio-mobile">Crop or protected unit<select id="bioPicker"></select></label>
+  <div class="bio-main">
+   <section class="bio-route" aria-label="Biochemical pathway">
+    <div class="bio-line"><span id="bioRouteTitle"></span><span class="bio-kicker" id="bioMode"></span></div>
+    <ol id="bioSteps" aria-live="polite"></ol>
+   </section>
+   <div class="bio-details">
+    <section class="bio-card">
+     <h3>Harvest &amp; processing</h3>
+     <div class="bio-season"><strong id="bioPeriod"></strong><a id="bioTiming" target="_blank" rel="noopener"></a></div>
+     <p id="bioHarvest"></p><p id="bioProcess"></p>
+    </section>
+    <section class="bio-card">
+     <h3>Evidence by stage</h3>
+     <div id="bioEvidence"></div>
+    </section>
+    <section class="bio-card">
+     <h3>Nutrient yield</h3>
+     <div id="bioOutput" aria-live="polite"></div>
+     <details><summary>How estimates and lab results differ</summary>
+      <p>An estimate uses a reviewed composition reference for the same edible form. Lab-measured content requires an assay of that exact lot. Both yields are calculations of food content. Neither predicts absorption.</p>
+      <p>Multiply mg/kg by verified edible kg per harvested acre or by the serving weight in kg. Both require a matching harvest record. Protected batches have no field acreage.</p>
+     </details>
+    </section>
+   </div>
+   <div class="bio-site">
+    <section class="bio-card">
+     <div class="bio-line">
+      <h3 id="bioSiteName">Field context</h3>
+      <select id="bioField" aria-label="Field for comparison"></select>
+     </div>
+     <div id="bioExposure"></div>
+     <label for="bioContact">Floodwater contact · <span id="bioContactDate"></span></label>
+     <select id="bioContact">
+      <option value="unknown">Unassessed</option>
+      <option value="nearby">Nearby flooding or indirect exposure</option>
+      <option value="contact">Edible portion contacted floodwater</option>
+      <option value="none">No exposure reported</option>
+     </select>
+     <p id="bioWarning" role="status"></p>
+     <div id="bioSafetyLinks"></div>
+    </section>
+    <section class="bio-card bio-calendar">
+     <div class="bio-line"><h3>Circaevum</h3><span class="bio-kicker">Pacific time</span></div>
+     <div class="bio-orbit">
+      <canvas id="bioDial" aria-label="Seasonal comparison"></canvas>
+      <div><span id="bioSeason"></span><strong id="bioMonth"></strong><div id="bioWindow"></div></div>
+     </div>
+     <label for="bioDate">Planning date</label>
+     <input id="bioDate" type="date" min="1900-01-01" max="2099-12-31">
+     <label class="bio-target"><input type="checkbox" id="bioTarget"><span id="bioTargetLabel">Mark this date as a proposed harvest</span></label>
+     <div id="bioRotation"></div>
+     <div class="bio-buttons">
+      <button id="bioYear">Seasons ↗</button>
+      <button id="bioCrop">Crop rotation ↗</button>
+     </div>
+    </section>
+   </div>
+  </div>
+ </div>
+</dialog>
+<dialog id="oxygen" aria-labelledby="oxygenTitle">
+ <div class="oxyHead"><div><span class="eyebrow">Design comparison · conceptual</span><h2 id="oxygenTitle">Oxygen &amp; living systems</h2></div><button id="oxygenClose" autofocus>Close ×</button></div>
+ <div class="oxyScroll">
+  <div class="studyTabs" id="oxySite" aria-label="Study setting">
+   <button data-setting="farm">Farm trial</button><button data-setting="mill">Paper mill</button><button data-setting="creek">Creek &amp; bay</button>
+  </div>
+  <p id="oxyPriority"></p>
+  <div class="oxyLayout"><div id="oxyChoices" aria-label="Select a system"></div><section id="oxyDesign" aria-live="polite"></section></div>
+  <div class="oxyCalc" id="oxyCalc"></div>
+  <p class="oxyLimits">Measure temperature, oxygen saturation and dissolved oxygen at several depths, including pre-dawn lows. Compare matched controls, energy, maintenance, solids and downstream effects. No equipment, organism release or change to a waterway is authorized.</p>
+ </div>
+</dialog>
+<dialog id="clocks" aria-labelledby="clockTitle">
+ <div class="clockBar">
+  <div class="clockBrand"><svg width="40" height="40" viewBox="-20 -20 40 40" fill="none" aria-hidden="true">
+   <circle r="14" stroke="#8fdcca"/><ellipse rx="19" ry="6" stroke="#8fdcca" transform="rotate(-35)"/>
+   <circle r="3.5" fill="#ffcf78"/><circle cx="10" cy="-10" r="2.4" fill="#d6fff6"/></svg>
+   <div><h2 id="clockTitle">Circaevum</h2><small>Chimacum Creek · Floodplain clocks</small></div>
+  </div>
+  <div class="clockDate">
+   <input type="date" id="clockDate" min="1900-01-01" max="2099-12-31" aria-label="Pacific date">
+   <input type="time" id="clockTime" aria-label="Pacific time">
+   <span id="clockZone"></span>
+   <button id="clockNow">Now</button>
+  </div>
+  <button id="clockClose" autofocus><span id="clockReturn">Back to atlas</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+ </div>
+ <div class="clockStage">
+  <div class="clockHeading">
+   <div><span id="clockScale"></span><h3 id="clockName"></h3></div>
+   <div id="clockLayers" hidden>
+    <label id="clockCropLabel"><input type="checkbox" id="clockCropLayer" aria-controls="clockCrop clockDial"> Crop rotation</label>
+    <div id="clockCrop" hidden>
+     <select id="clockField" aria-label="Proposed trial strip"><option value="11">Field 11 · Western bench</option><option value="19">Field 19 · Upland</option></select>
+     <button id="clockTrial">Go to trial start</button>
+    </div>
+   </div>
+   <div class="clockSwitch" role="group" aria-label="Clock view">
+    <button id="clock2d" aria-pressed="true">2D</button><button id="clock3d" aria-pressed="false">3D</button>
+   </div>
+  </div>
+  <div class="clockViewport">
+   <canvas id="clockDial" tabindex="0" aria-describedby="clockHint"></canvas>
+  </div>
+  <div id="clockDepth" hidden>
+   <label>Turns <input type="range" id="clockTurns" min="1" max="8" value="4"><output id="turnCount" for="clockTurns">4</output></label>
+   <button id="clockReset">Reset view</button>
+  </div>
+  <div id="clockKey"></div>
+  <div id="clockHint"></div>
+ </div>
+ <div class="clockSide">
+  <div class="clockSection">Synchronized clocks</div>
+  <div id="clockChoices" role="group" aria-label="Choose a clock"></div>
+  <div id="clockDetail">
+   <div class="clockSection" id="clockSource"></div>
+   <h3 id="clockValue"></h3>
+   <div id="clockFacts"></div>
+   <label id="clockWaterLabel" for="clockWater">Satellite detections</label><select id="clockWater" aria-labelledby="clockWaterLabel"></select>
+   <button id="clockSample" hidden>View a 2026 tide cycle</button>
+   <p id="clockProject" hidden></p>
+   <p id="clockNote"></p>
+   <a id="clockClimate" href="https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00456678.csv" target="_blank" rel="noopener" hidden>NOAA station USC00456678 ↗</a>
+   <a id="clockLink" target="_blank" rel="noopener"></a>
+  </div>
+ </div>
+ <div class="clockTransport">
+  <div class="clockActions">
+   <button id="clockBack" aria-label="Step backward">‹</button>
+   <button id="clockPlay">Play</button>
+   <button id="clockNext" aria-label="Step forward">›</button>
+   <select id="clockStep" aria-label="Playback step">
+    <option value="15">15 min</option><option value="60">1 hour</option><option value="360">6 hours</option>
+    <option value="1440" selected>1 day</option><option value="10080">1 week</option><option value="43200">30 days</option>
+   </select>
+  </div>
+  <div class="clockSeek">
+   <input id="clockScrub" type="range" min="0" max="9999" step="1" aria-label="Position in focused cycle">
+   <div><span id="clockStart"></span><span id="clockEnd"></span></div>
+  </div>
+ </div>
+</dialog>
 <script src="./assets/three.min.js"></script>
 <script src="./pricing.js"></script>
 <script src="./planning.js"></script>
 <script src="./watersheds.js"></script>
 <script src="./loader.js"></script>
 <script src="./cycling.js"></script>
+<script src="./port-model.js"></script>
+<script src="./water-figures.js"></script>
+<script src="./oxygen.js"></script>
+<script src="./nearshore.js"></script>
+<script src="./port-map.js"></script>
+<script src="./farm-projects.js"></script>
 <script src="./atlas.js"></script>
+<script src="./tide-reference.js"></script>
+<script src="./cycles.js"></script>
+<script src="./clock-dial.js"></script>
+<script src="./clocks.js"></script>
+<script src="./nutrient-yield.js"></script>
+<script src="./pathways.js"></script>
+<script src="./pathways-ui.js"></script>
+<script src="./navigation.js"></script>
 </body></html>

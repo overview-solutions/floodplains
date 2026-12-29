@@ -1,0 +1,48 @@
+#workActions,#workChoices{display:flex;gap:5px;margin:9px 0}
+#workActions button,#workChoices button{flex:1;font-size:12px;min-height:36px;padding:8px 4px}
+#workChoices button[aria-pressed=true]{background:#194e40;border-color:#194e40;color:white}
+#portPanel,#projectsPanel{font-size:13px;margin:12px 0 16px}
+#portPanel p,#projectsPanel p{margin:6px 0;font-size:12.5px;line-height:1.5;color:#35574f}
+#portPanel h3,#projectsPanel h3{font:500 21px/1.16 Georgia,serif;letter-spacing:-.45px;margin:5px 0}
+#portPanel summary,#projectsPanel summary{cursor:pointer;font-size:12px;font-weight:650;margin:8px 0;color:#166258}
+#portPanel select{margin:6px 0}
+#portPanel .row>button:not(.quiet){flex:1;font-size:12px;padding:8px 6px}
+#portDetail,#workDetails,#workScreen{border:1px solid #c4d8ce;border-radius:10px;background:#f1f6ed;padding:12px 14px;margin:10px 0}
+#portDetail{background:#eef5f5;border-color:#bcd4d9}
+#portDetail .eyebrow{color:#255b70;font-size:10px;letter-spacing:1.2px}
+#portDetail h3{color:#194960}
+#portDetail p.caution,.recordNote{color:#723b28;font-size:12px;padding-left:8px;border-left:3px solid #c88450}
+#portDetail .ecoIdea{margin:10px 0 5px;border-top:1px solid #cadbd9;padding-top:9px}
+.ecoIdea p{margin-top:2px!important}
+#portCounts{font-variant-numeric:tabular-nums}
+.ecoLayers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:10px 0}
+.ecoLayers label{display:flex;align-items:center;gap:6px;padding:8px 6px;margin:0;border:1px solid #d8ded4;border-radius:7px;cursor:pointer;color:#34554e;font-size:11.5px;background:#fffefa}
+.ecoLayers label:has(:checked){background:#edf5ec;border-color:#b9cdbc}
+.ecoLayers input{accent-color:#195649;cursor:pointer;margin:0;flex-shrink:0}
+.ecoLayers i{width:10px;height:10px;border-radius:2px;background:var(--ink);flex-shrink:0}
+#portWidth{display:block;width:100%;accent-color:#158478}
+#portRamp{height:9px;border-radius:3px;background:linear-gradient(90deg,#0c2d4b,#217b92 33%,#aad5cb 49.8%,#dce1b8 50%,#52916e 70%,#ece6d1);margin-top:12px}
+#portPanel .links{margin:8px 0 3px;gap:6px 12px}
+#trialFields{font-size:11.5px;margin:14px 0}
+#trialFields .row span,#trialFields small{color:#536963;font-size:11px}
+#trialList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}
+#trialList button{display:flex;gap:5px;align-items:center;font-size:11px;padding:7px 6px;text-align:left;line-height:1.15}
+#trialList button[aria-pressed=true]{background:#fcead7;border-color:#a04922}
+#trialList b{color:white;background:#184a3f;border-radius:50%;text-align:center;line-height:21px;width:21px;flex-shrink:0}
+#trialList button[aria-pressed=true] b{background:#a04922}
+#trialList strong{margin-left:auto;font-variant-numeric:tabular-nums}
+#clockDetail #clockProject{font-size:13px;border-left:2px solid #9ae1c4;padding:4px 0 4px 10px;color:#d4f7e9;line-height:1.5}
+#workScreen{font-size:12px;background:#fffefa}
+#workScreen small{font-size:11.5px}
+#workScreen .impact{height:7px;background:#c5d8b4;overflow:hidden;border-radius:4px;margin:6px 0}
+#workScreen .impact i{display:block;height:100%;background:repeating-linear-gradient(45deg,#8165a6 0 4px,#a787c7 4px 8px)}
+#workScreen details{border-top:1px solid #d9e1d5;margin-top:9px}
+#workScreen summary{margin-bottom:0}
+#draftLink{font-weight:650;font-size:13px;color:#195649;text-underline-offset:3px}
+#workChoices button{border-radius:6px;font-size:11.5px}
+#projectClose{font-size:13px}
+#projectsPanel{padding-bottom:12px;border-bottom:1px solid var(--line)}
+@media(max-width:390px){
+ #workChoices button{font-size:11px}
+ .ecoLayers label{gap:4px;font-size:11px}
+}

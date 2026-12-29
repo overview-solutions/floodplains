@@ -6,7 +6,9 @@ This repository holds the Short’s Family Farm atlas, the regional watershed vi
 
 Run commands from the repository root.
 
-- Preview the atlas and concept with `./Start-Floodplains.command --no-browser` (Python 3.9+). Open the printed `127.0.0.1` URLs. If port 8794 is busy, add `--port 0`.
+- Preview the atlas and concept with `./Start-Floodplains.command --no-browser` (Python 3.9+). Open the printed `127.0.0.1` URLs. If port 8794 is busy the launcher picks a free port automatically.
+- After changes to the atlas, reuse a running preview of this checkout or start it directly. Check for the current feature before reporting that it is running. A dashboard or the older farm concept can point to a different checkout.
+- If the environment denies loopback binding (`EPERM` or `EACCES`), rebuild the offline atlas with `node scripts/standalone.cjs Chimacum-LiDAR.html` and provide the generated file. Report any browser checks you could not perform. To preview the clocks on a running server, open `/?clocks#farm`.
 - Run `node --test tests/*.test.cjs` with Node.js 20+ and `git diff --check`. No package install is needed for the atlas.
 - For map changes, check `#farm` and `#watersheds/chimacum` in the browser. Switch between relief and 3D and confirm that selections and overlays line up. For changes to asset loading, also open a fresh offline export.
 

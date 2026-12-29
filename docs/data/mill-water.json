@@ -1,0 +1,260 @@
+{
+  "asOf": "2026-12-29",
+  "permit": "WA0000922",
+  "facility": {
+    "name": "Port Townsend Paper Corporation",
+    "registryId": "110000490326",
+    "ecologyId": "34516979",
+    "lat": 48.094076,
+    "lon": -122.796979
+  },
+  "outfalls": {
+    "001": {
+      "lat": 48.08826,
+      "lon": -122.79466,
+      "description": "Combined discharge to Port Townsend Bay from 001A and sanitary treatment 005."
+    },
+    "003": {
+      "lat": 48.09233,
+      "lon": -122.79598,
+      "description": "Separate unused seawater overflow."
+    }
+  },
+  "coordinates": "Approximate decimal degrees, NAD83/WGS84. Ecology facility locator and permit S1.A. PARIS and the permit agree on 001. The fact sheet lists it about 33 m farther north.",
+  "months": [
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "series": {
+    "bod": {
+      "label": "Five-day biochemical oxygen demand",
+      "point": "001A",
+      "code": "00310",
+      "unit": "lb/day",
+      "statistic": "Monthly average",
+      "values": [
+        1380.0,
+        1839.81,
+        1492.0,
+        3580.0,
+        2081.0,
+        1737.0,
+        2527.0,
+        3031.0,
+        1750.39,
+        1268.0,
+        1285.0
+      ],
+      "dmrValueIds": [
+        "3863755941",
+        "3867249013",
+        "3868768155",
+        "3870564045",
+        "3871858377",
+        "3873519487",
+        "3876782917",
+        "3879119828",
+        "3880932309",
+        "3884333324",
+        "3886070190"
+      ],
+      "limit": 4913
+    },
+    "tss": {
+      "label": "Total suspended solids",
+      "point": "001A",
+      "code": "00530",
+      "unit": "lb/day",
+      "statistic": "Monthly average",
+      "values": [
+        1579.0,
+        2305.07,
+        2894.0,
+        8145.0,
+        4174.0,
+        2966.0,
+        4442.0,
+        4237.0,
+        2025.97,
+        1978.0,
+        3077.0
+      ],
+      "dmrValueIds": [
+        "3863755932",
+        "3867249002",
+        "3868768160",
+        "3870564049",
+        "3871858375",
+        "3873519485",
+        "3876782916",
+        "3879119829",
+        "3880932313",
+        "3884333329",
+        "3886070192"
+      ],
+      "limit": 8398
+    },
+    "do": {
+      "label": "Dissolved oxygen",
+      "point": "001A",
+      "code": "00300",
+      "unit": "mg/L",
+      "statistic": "Monthly average",
+      "values": [
+        0.89,
+        0.842857,
+        1.0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.9,
+        1.25333,
+        2.9,
+        2.8
+      ],
+      "dmrValueIds": [
+        "3863755938",
+        "3867249003",
+        "3868768154",
+        "3870564046",
+        "3871858394",
+        "3873519478",
+        "3876782914",
+        "3879119832",
+        "3880932311",
+        "3884333328",
+        "3886070185"
+      ]
+    },
+    "ammonia": {
+      "label": "Ammonia as nitrogen",
+      "point": "NUTR",
+      "code": "00610",
+      "unit": "mg/L",
+      "statistic": "Single reading",
+      "values": [
+        1.5,
+        1.6,
+        1.68,
+        3.87,
+        5.17,
+        5.82,
+        2.73,
+        8.52,
+        3.45,
+        4.51,
+        4.51
+      ],
+      "dmrValueIds": [
+        "3863755918",
+        "3867248987",
+        "3868768138",
+        "3870564013",
+        "3871858391",
+        "3873519459",
+        "3876861062",
+        "3879119845",
+        "3880932285",
+        "3884333342",
+        "3886070249"
+      ]
+    },
+    "phosphorus": {
+      "label": "Total phosphorus as P",
+      "point": "NUTR",
+      "code": "00665",
+      "unit": "mg/L",
+      "statistic": "Single reading",
+      "values": [
+        0.7,
+        0.77,
+        0.72,
+        1.98,
+        1.66,
+        1.06,
+        1.2,
+        4.68,
+        0.74,
+        0.49,
+        0.49
+      ],
+      "dmrValueIds": [
+        "3863755926",
+        "3867248999",
+        "3868768146",
+        "3870564020",
+        "3871858383",
+        "3873519461",
+        "3876861066",
+        "3879119842",
+        "3880932289",
+        "3884333334",
+        "3886070238"
+      ]
+    }
+  },
+  "daily": [
+    {
+      "date": "2026-04-08",
+      "metric": "bod",
+      "value": 12566,
+      "limit": 9477
+    },
+    {
+      "date": "2026-04-09",
+      "metric": "bod",
+      "value": 12830,
+      "limit": 9477
+    },
+    {
+      "date": "2026-04-09",
+      "metric": "tss",
+      "value": 17874,
+      "limit": 16518
+    },
+    {
+      "date": "2026-04-10",
+      "metric": "tss",
+      "value": 21258,
+      "limit": 16518
+    },
+    {
+      "date": "2026-04-12",
+      "metric": "tss",
+      "value": 21854,
+      "limit": 16518
+    },
+    {
+      "date": "2026-04-14",
+      "metric": "tss",
+      "value": 18732,
+      "limit": 16518
+    }
+  ],
+  "dailySource": "Ecology notice 24781, 14 September 2026, Table 1. Six daily maximum exceedances at 001A, in lb/day, across five April dates.",
+  "caveats": [
+    "EPA ECHO discharge monitoring reports by month. The aerated stabilization basin outlet 001A is upstream of marine discharge 001. NUTR identifies nutrient monitoring at 001A.",
+    "Compare monthly and daily loads only with limits for the same statistic. An average can hide daily excursions.",
+    "Nutrient values are individual reported readings. October and November repeat across multiple parameters. Check original records before treating them as independent.",
+    "A null indicates missing or qualified data. No paired effluent flow is included for calculating nutrient loads.",
+    "These records cannot establish present compliance, bay water quality, a plume boundary or a cause of kelp change."
+  ],
+  "sources": {
+    "echo": "https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?p_id=WA0000922&start_date=01/01/2026&end_date=12/01/2026&output=JSON",
+    "notice": "https://apps.ecology.wa.gov/paris/DownloadDocument.aspx?id=648280#page=6",
+    "permit": "https://fortress.wa.gov/ecy/industrial/UIPermit/ViewDocument.aspx?DocumentId=690#page=10",
+    "facility": "https://apps.ecology.wa.gov/facilitysite/FacilitySite/FacilitySiteReport?FacilitySiteId=34516979",
+    "paris": "https://apps.ecology.wa.gov/paris/FacilityDetails.aspx?FacilityId=34516979",
+    "factSheet": "https://fortress.wa.gov/ecy/industrial/UIPermit/ViewDocument.aspx?DocumentId=691#page=9"
+  }
+}

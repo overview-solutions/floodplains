@@ -1,0 +1,79 @@
+.studyTabs{display:flex;gap:5px;margin:9px 0}
+.studyTabs button{flex:1;font-size:12px;padding:9px 4px;min-width:0}
+.studyTabs button[aria-pressed=true]{background:#164d62;border-color:#164d62;color:white}
+.studyTabs button:hover{filter:brightness(.94)}
+#shorePanel{color:#234a4b;font-size:13px;line-height:1.48}
+#shorePanel h3,#oxyDesign h3{font:500 22px/1.14 Georgia,serif;letter-spacing:-.5px;color:#133e47;margin:12px 0 7px}
+#shorePanel p{margin:8px 0}
+#shorePanel summary,.oxyCalc summary{cursor:pointer;font-weight:650;color:#195f59}
+#shorePanel details{margin:10px 0}
+#shorePanel ol{margin:8px 0;padding-left:18px}
+#shorePanel li+li{margin-top:6px}
+#shorePanel select{margin:0 0 6px;width:100%;font-size:12px}
+#shorePanel a,#oxygen a{font-size:12px;text-underline-offset:2px;color:#055e77;font-weight:600}
+#shorePanel .links,#oxygen .links{gap:5px 12px;margin-top:9px}
+#shorePanel small,.studyFooter,.oxyLimits{color:#476364;font-size:11.5px;line-height:1.5}
+.subTabs button{padding:6px 3px;font-size:11.5px}
+.studyKicker{color:#346375;font-size:10px;letter-spacing:1.1px;font-weight:750;text-transform:uppercase}
+.seaCard{margin:11px 0;background:#eef5f5;border:1px solid #bdd4d5;border-radius:10px;padding:13px}
+.seaCard p{font-size:12.5px}
+#shorePanel .seaCard h3{margin-top:5px}
+.shoreAction{width:100%;background:#164d62;color:white;border-color:transparent;margin:3px 0}
+.shoreAction:hover{background:#23657e}
+.studyFooter{padding:11px 0;border-top:1px solid var(--line);margin:14px 0 4px}
+.kelpRamp{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:10.5px;font-variant-numeric:tabular-nums;margin:3px 0}
+.kelpRamp span{border-top:10px solid;padding-top:4px}
+#shorePanel table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;text-align:right;margin:7px 0}
+#shorePanel td,#shorePanel th{padding:4px 3px;border-bottom:1px solid #c8d9d8}
+#shorePanel th{font-size:10.5px;color:#537070}
+#shorePanel td:first-child,#shorePanel th:first-child{text-align:left}
+#shorePanel tr.chosen{background:#ffefbf}
+#waterSamples button{font-size:12px;padding:3px 8px;border-radius:5px;background:#183e66;color:white}
+#waterSamples button[aria-pressed=true]{background:#f1c158;color:#153d37}
+.monthReading{display:flex;align-items:center;justify-content:space-between;font-variant-numeric:tabular-nums}
+.monthReading span{font-size:10px;color:#476264}
+.millBars{height:75px;display:flex;gap:3px;position:relative;margin:14px 0 22px;border-bottom:1px solid #578686}
+.millBars button{position:relative;flex:1;height:100%;display:flex;align-items:flex-end;padding:0;border:none;background:none}
+.millBars button i{width:86%;background:#589398;border-radius:2px 2px 0 0}
+.millBars button[aria-pressed=true] i{background:#0b4258}
+.millBars button:hover i{background:#b36430}
+.millBars button span{position:absolute;top:calc(100% + 4px);font-size:10px;font-weight:500}
+.millBars button[aria-pressed=true] span{font-weight:800}
+.millLimit{width:100%;position:absolute;left:0;border-top:2px dashed #b25c29;pointer-events:none}
+#oxygen{width:min(920px,96vw);max-width:96vw;max-height:94dvh;padding:0;border:0;overflow:hidden;background:#fffdf7}
+#oxygen[open]{display:flex;flex-direction:column}
+#oxygen::backdrop{background:rgba(10,39,47,.62)}
+.oxyHead{padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#103d40;color:white}
+.oxyHead .eyebrow{color:#b6e1d1;font-size:10px;letter-spacing:1.5px}
+.oxyHead h2{font:normal 29px/1.12 Georgia,serif;margin:3px 0 0;color:inherit}
+#oxygenClose{padding:8px 11px;border-color:#53817b;background:transparent;color:white;white-space:nowrap}
+.oxyScroll{overflow:auto;padding:7px 24px 16px}
+#oxySite{max-width:445px}
+#oxyPriority{margin:10px 0 14px;color:#30565b;font-size:13px}
+.oxyLayout{display:grid;grid-template-columns:minmax(166px,26%) minmax(0,1fr);gap:18px}
+#oxyChoices{display:flex;flex-direction:column;gap:6px}
+#oxyChoices button{padding:13px 9px;width:100%;justify-content:flex-start;text-align:left;font-size:13px;gap:9px}
+#oxyChoices button[aria-pressed=true]{background:#d7eee3;border-color:#438373}
+#oxyChoices small{font-size:10px;color:#5a786e;font-weight:550}
+#oxyDesign{font-size:13px;line-height:1.48}
+#oxyDesign h3{margin:0}
+#oxyDesign .row{margin:0 0 8px;flex-wrap:wrap}
+#oxyDesign .row span{font-size:11px;color:#526858}
+#oxyDesign svg{display:block;width:100%;height:auto;max-height:clamp(150px,24vh,238px);background:#eef5ef;border-radius:9px}
+#oxyDesign p,.oxyCalc p{margin:8px 0}
+.oxyFit{font-weight:650;color:#144f53}
+.oxyCalc{padding:10px 13px;background:#edf4ed;margin-top:13px;border-radius:8px;font-size:13px}
+.oxyFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.oxyFields label{font-size:12px;display:block}
+.oxyFields input{display:block;width:100%;font:inherit;color:inherit;padding:7px 8px;border-radius:6px;border:1px solid #b7cbc3;margin-top:3px}
+.oxyCalc output{font-weight:bold}
+#oxygen .oxyLimits{margin:11px 0 0}
+@media(max-width:650px){
+ .oxyHead{padding:13px}.oxyHead h2{font-size:22px}
+ .oxyScroll{padding:4px 13px 12px}.oxyLayout{display:block}
+ #oxyChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0 0 14px}
+ #oxyChoices button{font-size:12px;padding:9px 6px;gap:4px}
+ #oxyDesign h3{font-size:21px}
+ #oxyDesign svg{max-height:none}
+ #shorePanel th{font-size:10px}
+}

@@ -2,6 +2,10 @@
 'use strict';
 const $=sel=>document.querySelector(sel), all=sel=>[...document.querySelectorAll(sel)];
 const D=FarmData, $map=$('#terrain'), modal=$('#modal');
+if (location.protocol === 'http:' && location.hostname === '127.0.0.1' && location.pathname === '/Shorts-Farm.html') {
+  $('#farmLocation').hidden = true;
+  $('#atlasIndex').hidden = false;
+}
 const icons={
   layers:'M2 8l10-5 10 5-10 5z M2 12l10 5 10-5 M2 16l10 5 10-5',
   timeline:'M3 12h4m3 0h4m3 0h4 M5 9V5h4 M12 15v4h4 M19 9V5h-4 M3 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M17 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0',

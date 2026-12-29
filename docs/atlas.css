@@ -36,7 +36,6 @@ dialog{color:inherit;background:var(--paper);border:1px solid var(--line);border
 #inspection b{display:block;font-size:14px;margin-bottom:3px}#dismiss{position:absolute;right:5px;top:5px;padding:1px 6px;font-size:18px;border:0;background:none}
 #inspection #readout{white-space:pre-line}
 aside>.seg{margin-bottom:17px}aside>.seg button{padding:10px 5px}#areaHeading{font-size:26px;margin:0}#extentText{margin:5px 0 11px;font-size:12px}
-#extents{background:#f5f5ee}#extents button{flex:auto;font-size:12px;padding:8px 3px}#extents .active{background:#dceade;box-shadow:none}
 .quiet{background:none;border:0;padding:3px 4px;color:#12665e;font-size:12px;font-weight:600}
 .quiet:hover{background:#deeee5}#layerTop{margin:15px 0 6px}
 #layerRows{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
@@ -47,8 +46,6 @@ aside>.seg{margin-bottom:17px}aside>.seg button{padding:10px 5px}#areaHeading{fo
 .layer i.line{height:5px;border-radius:5px}.layer i.dot{width:10px;height:10px;margin:0 3px 0 2px;border-radius:50%}
 #fishPick{grid-column:1/-1;font-size:12px;padding:7px}#context{margin:12px 0 8px;line-height:1.45}#moreInfo{line-height:1.45}
 @media(max-width:410px){.layer{gap:5px;font-size:11.5px;padding:8px 6px}#areaHeading{font-size:23px}.seg button{font-size:12px}}
-#extents button{padding:8px 2px;font-size:12px;min-width:0}
-#extents .active{background:#d3e6db;box-shadow:0 1px 3px #1231;color:#103f34}
 #farmPanel{font-size:12px;font-variant-numeric:tabular-nums}
 #farmPanel label,#valleyFlood label{display:flex;align-items:center;gap:5px;cursor:pointer;margin:0;color:#2b5048}
 #farmPanel input,#valleyFlood input{cursor:pointer;accent-color:#136858;margin:0}
@@ -83,4 +80,4 @@ aside>.seg{margin-bottom:17px}aside>.seg button{padding:10px 5px}#areaHeading{fo
 #siteSelect{font-size:12px;padding:6px;margin-top:7px}
 #balance{line-height:1.45;margin:8px 0}
 #farmFine{line-height:1.48;font-size:11.5px;border-top:1px solid var(--line);padding-top:10px}
-@media(max-width:450px){#extents button{font-size:11px;padding:9px 1px}#extents{gap:1px}#farmPanel label{font-size:11.5px}}
+@media(max-width:450px){#farmPanel label{font-size:11.5px}}

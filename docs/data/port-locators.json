@@ -1,0 +1,134 @@
+{
+  "shorts_farm": {
+    "lat": 47.9847,
+    "lon": -122.7762,
+    "url": "https://portofpt.com/wp-content/uploads/4.-Shorts-Farm-Fields.pdf",
+    "date": "2024-07",
+    "note": "Existing atlas farm label inside the mapped parcel group. The Port field plan provides site context.",
+    "xy": [
+      516699.4,
+      5314623.9
+    ]
+  },
+  "herb_beck": {
+    "lat": 47.801,
+    "lon": -122.8653,
+    "url": "https://portofpt.com/quilcene/",
+    "date": null,
+    "note": "Port marina reference at 47°48.06′ N, 122°51.92′ W. Marks the water approach in Quilcene Bay.",
+    "xy": [
+      510086.6,
+      5294191.4
+    ]
+  },
+  "boat_haven": {
+    "lat": 48.1065,
+    "lon": -122.771,
+    "url": "https://portofpt.com/boat-haven-marina/",
+    "date": null,
+    "note": "Port marina reference at 48°6.389′ N, 122°46.257′ W. The industrial park extends inland.",
+    "xy": [
+      517047.2,
+      5328162.7
+    ]
+  },
+  "point_hudson": {
+    "lat": 48.116,
+    "lon": -122.7503,
+    "url": "https://portofpt.com/wp-content/uploads/Point-Hudson-Permit-Dwgs-6-21-191.pdf#page=1",
+    "date": "2019-06",
+    "note": "Project locator from the Port’s Point Hudson breakwater permit drawings, cover sheet.",
+    "xy": [
+      518584.7,
+      5329223.4
+    ]
+  },
+  "airport": {
+    "lat": 48.0538,
+    "lon": -122.8106,
+    "url": "https://www.airnav.com/airport/0S9",
+    "date": "2026-12-24",
+    "note": "FAA airport reference point for 0S9 via AirNav. Adjacent land is not delineated.",
+    "xy": [
+      514113.7,
+      5322297.2
+    ]
+  },
+  "fort_worden_beach": {
+    "lat": 48.1335,
+    "lon": -122.7624,
+    "url": "https://portofpt.com/wp-content/uploads/CSHI-2020-Update-Final.101420.pdf#page=61",
+    "date": "2020-10",
+    "note": "Approximate beach location south of the science pier. Matched Port figure III-19 to W and Walnut streets. Allow for tens of meters of uncertainty.",
+    "xy": [
+      517678.1,
+      5331165.7
+    ]
+  },
+  "union_wharf": {
+    "lat": 48.1135,
+    "lon": -122.7558,
+    "url": "https://mapcarta.com/39608862",
+    "date": null,
+    "note": "Mapcarta pier locator at the end of Taylor Street. Approximate public landmark.",
+    "xy": [
+      518176.2,
+      5328944.2
+    ]
+  },
+  "city_dock": {
+    "lat": 48.115,
+    "lon": -122.7528,
+    "url": "https://www.geonames.org/12573837/port-townsend-city-dock.html",
+    "date": "2023-10-04",
+    "note": "GeoNames pier record 12573837 at Madison Street. Marker identifies the dock only.",
+    "xy": [
+      518399.0,
+      5329111.7
+    ]
+  },
+  "quincy": {
+    "lat": 48.1148,
+    "lon": -122.754,
+    "url": "https://portofpt.com/wp-content/uploads/CSHI-2020-Update-Final.101420.pdf#page=65",
+    "date": "2020-10",
+    "note": "County road endpoint at the foot of Quincy Street, matched to Port figure III-21. Approximate shore reference for the former dock.",
+    "xy": [
+      518309.7,
+      5329089.2
+    ]
+  },
+  "gardiner": {
+    "lat": 48.05736,
+    "lon": -122.91726,
+    "url": "https://portofpt.com/wp-content/uploads/2.-Gardiner-Appendices.pdf#page=126",
+    "date": null,
+    "note": "Launch location in the Port’s Gardiner appendices. The marker does not define the easement.",
+    "xy": [
+      506165.2,
+      5322678.9
+    ]
+  },
+  "hadlock": {
+    "lat": 48.0334,
+    "lon": -122.7523,
+    "url": "https://response-jtti.s3.us-west-2.amazonaws.com/wp-content/uploads/sites/5/2021/05/24153725/AI_GRP_ResponseStrategiesandPriorities.pdf#page=185",
+    "date": "2017-06",
+    "note": "Admiralty Inlet Geographic Response Plan launch BL-AI-05.1. Historical location only. Verify current facilities.",
+    "xy": [
+      518465.4,
+      5320042.2
+    ]
+  },
+  "mats_mats": {
+    "lat": 47.9506,
+    "lon": -122.686,
+    "url": "https://response-jtti.s3.us-west-2.amazonaws.com/wp-content/uploads/sites/5/2021/05/24153725/AI_GRP_ResponseStrategiesandPriorities.pdf#page=197",
+    "date": "2017-06",
+    "note": "Admiralty Inlet Geographic Response Plan launch BL-AI-21.1. Historical location on the southeast shore of Mats Mats Bay.",
+    "xy": [
+      523445.3,
+      5310857.3
+    ]
+  }
+}

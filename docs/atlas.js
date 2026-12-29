@@ -2,8 +2,6 @@
 const $=s=>document.getElementById(s),map=$('map'),ctx=map.getContext('2d'),V=$('view'),T=THREE;
 let cols=1000,D,GEO,CSV,paths;
 const buff=(width=1000)=>Object.assign(document.createElement('canvas'),{width,height:2200});
-const locations=['farm','valley','estuary','peninsula','coast','watersheds'];
-const hashExtent=()=>locations.find(id=>location.hash.split('/')[0]==='#'+id)||'farm';
 const paint=buff(),pc=paint.getContext('2d'),mask=buff(),mc=mask.getContext('2d',{willReadFrequently:true});
 let H,ready=false,panel='landscape',z=1,dx=0,dy=0,view3=false,w,h,s,xo,yo,focusY=0,activeIndex=0,liveWells=[],selectedWell='475830122462101',frame=0;
 const colors=['#bae3e8','#65cbcb','#119fae','#207cb2','#3951a2','#5b3284'];
@@ -12,12 +10,11 @@ const units={2:'Upper aquifer',4:'Lower aquifer',5:'Lower confining unit',0:'Una
 const labels=['Short’s Farm','Chimacum Ridge','Irondale estuary'],clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
 const path=pts=>new Path2D('M'+pts.map(p=>p.join(' ')).join('L')+'Z');
 const tileAt=p=>paths.findIndex(a=>pc.isPointInPath(a,p[0],p[1])),grid=(x,y)=>clamp(Math.floor(x),0,cols-1)+cols*clamp(Math.floor(y),0,2199);
-const elev=(x,y)=>Math.max(0,(H[grid(x,y)]-1)/10);
+const elev=(x,y)=>onPort()?H[grid(x,y)]/10:Math.max(0,(H[grid(x,y)]-1)/10);
 const save=(name,body,type)=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('getgrid').onclick=()=>save('Chimacum-LiDAR-index.geojson',JSON.stringify(GEO),'application/geo+json');
 $('obs').onclick=()=>save('Chimacum-groundwater.csv',CSV,'text/csv');
-$('notes').onclick=()=>$('info').showModal();
-for(const a of document.links){a.target='_blank';a.rel='noopener'}
+for(const a of document.links)if(a.origin!==location.origin){a.target='_blank';a.rel='noopener'}
 function initCatalog(){
  focusY=D.places[0][1];paths=D.tiles.map(t=>path(t.points));
  $('demlinks').innerHTML=D.dems.map((d,i)=>'<a target="_blank" rel="noopener" href="'+d.url+'">'+['Farm and ridge','Lower creek'][i]+' · '+Math.round(d.size/1e6)+' MB ↓</a>').join('');
@@ -57,7 +54,7 @@ function buildFarm(data,raw,extra){
  $('zoneWide').onchange=()=>{$('farmFlood').checked=$('zoneWide').checked;refreshPlanning()};
  $('carry').onchange=()=>{if($('carry').checked&&!bandIndex)setBuffer(150);else refreshPlanning()};
  $('listFields').onclick=()=>pickLand(null,false);
- $('listOther').onclick=()=>pickLand(data.rest,true);
+ $('listOther').onclick=()=>{multiFields=false;pickLand(data.rest,true)};
  $('farmCSV').onclick=exportAcres;
  for(const id of ['showFields','showSites','showWater','photo'])$(id).onchange=()=>{selectedLand=null;farmReadout();redrawLayer()};
  {
@@ -85,28 +82,37 @@ function restoreFarm(){
 }
 function farmReadout(){
  const d=farmData,ft=25*bandIndex,u=selectedLand||d.farm;
- $('farmPanel').classList.toggle('bulk', trackAffected&&!selectedLand);
+ $('farmPanel').classList.toggle('bulk', (multiFields||trackAffected)&&!selectedLand);
  syncSelection();
- $('farmPanel').hidden=!onFarm();
+ $('farmPanel').hidden=!onFarm()||FarmProjects.active();
+ const coastal=onPort()&&!!Nearshore.active();
+ $('portPanel').hidden=!onPort()||coastal;
+ $('shorePanel').hidden=!coastal;
+ $('waterTools').hidden=onPort()||FarmProjects.active();
+ $('restore').hidden=FarmProjects.active();
+ FarmProjects.update();
  $('basinPanel').hidden=!inBasin();
- $('watersheds').textContent=onFarm()?'Full watershed':'Watersheds';
  $('allFlood').title=onFarm()?'Show FEMA and all stream buffers. Replace selection with all affected fields.':'Show all mapped FEMA floodplains and stream buffers.';
  $('allFlood').setAttribute('aria-pressed',String(inBasin()?$('basinStreams').checked&&!!bandIndex&&$('basinFema').checked:allStreams()&&!!bandIndex&&$('carry').checked&&$('farmFlood').checked));
- for(const key of ['layerTop','layerRows','context','moreInfo'])$(key).hidden=onFarm()||inBasin();
- $('valleyFlood').hidden=onFarm()||inBasin();
+ for(const key of ['layerTop','layerRows','context','moreInfo'])$(key).hidden=onFarm()||inBasin()||onPort();
+ $('valleyFlood').hidden=onFarm()||inBasin()||onPort();
  $('hazardChoice').hidden=false;
+ if(onPort())return PortMap.info();
  if(inBasin())return basinInfo();
  $('carryText').textContent=ft?'Creek buffer · '+ft+' ft':'Creek buffer';
  $('restore').textContent=onFarm()?'Reset farm':'Reset layers';
  if(!onFarm())return;
- $('areaHeading').textContent='Short’s Family Farm';
+ $('areaHeading').textContent=FarmProjects.active()?'Farm projects':'Short’s Family Farm';
  $('extentText').textContent=fmt(d.farm.ac)+' mapped acres · Seven parcels · '+(d.channelLength/1000).toFixed(1)+' km of creek';
  $('femaArea').textContent=fmt(d.farm.fema)+' ac';
  $('distance').textContent=ft?ft+' ft':'Off';
  $('widthFt').setAttribute('aria-valuetext',ft?ft+' feet each side':'Off');
  for(const b of $('ticks').children)b.classList.toggle('current',+b.dataset.ft===ft);
  const affected=d.fieldHits[bandIndex].buffer;
- $('bufferCaption').textContent=ft?fmt(d.farm.buf[bandIndex])+' ac on farm · '+fmt(d.cropped.buf[bandIndex])+' ac in '+affected.length+' fields · '+fmt(d.rest.buf[bandIndex])+' ac elsewhere.':'Set a distance from stream centerlines to compare land areas.';
+ $('multiFields').setAttribute('aria-pressed',String(multiFields));
+ $('bufferFields').disabled=!affected.length;
+ $('fieldMessage').textContent='';
+ $('bufferCaption').textContent=ft?fmt(d.farm.buf[bandIndex])+' ac on farm · '+fmt(d.cropped.buf[bandIndex])+' ac in '+affected.length+' fields ('+money(d.cropped.buf[bandIndex]*Lease.rates.f)+'/mo) · '+fmt(d.rest.buf[bandIndex])+' ac elsewhere.':'Set a distance from stream centerlines to compare land areas.';
  if(ft&&$('farmFlood').checked){
   const shared=d.combined[bandIndex],union=d.farm.fema+d.farm.buf[bandIndex]-shared;
   $('bufferCaption').textContent+=' On the farm, '+fmt(shared)+' ac fall in both layers and '+fmt(union)+' ac in at least one.';
@@ -122,14 +128,19 @@ function farmReadout(){
   const box=document.createElement('div');box.id='numbers';
   for(const f of d.fields){
    const b=document.createElement('button');b.textContent=f.id;
-   b.setAttribute('aria-label',f.name);b.setAttribute('aria-pressed',String(f===u));
+   b.setAttribute('aria-label',f.name);b.setAttribute('aria-pressed',String(multiFields?chosen.has(f):f===u));
    b.title=f.name+' · '+fmt(f.ac)+' acres · '+fmt(f.buf[bandIndex])+' in buffer';
    if(d.fieldHits[bandIndex].buffer.includes(f.id))b.className='touched';
    b.classList.toggle('chosen',chosen.has(f));b.title+=' · '+money(Lease.quote(f).monthly)+'/mo';
-   if(f===u)b.classList.add('active');b.onclick=()=>pickLand(u===f?null:f,false);box.append(b)
+   if(multiFields?chosen.has(f):f===u)b.classList.add('active');
+   b.onclick=()=>{
+    selectField(f);
+    $('numbers')?.querySelector('[aria-label="'+f.name+'"]')?.focus({preventScroll:true})
+   };
+   box.append(b)
   }
   const help=document.createElement('div');help.id='fieldsHint';
-  help.textContent=bandIndex?'Teal buttons mark fields touched by the buffer. Select a field for acreage.':'Select a field on the map or by number.';
+  help.textContent=multiFields?'Tap field numbers or the map to add or remove fields. Dark green marks the quote.':bandIndex?'Teal marks fields touched by the buffer. Select a field for acreage.':'Select a field on the map or by number.';
   dir.append(box,help)
  }else{
   const items=[...d.envelopes,...d.yards,...d.ponds,...d.buildings];
@@ -166,7 +177,7 @@ function floodContext(){return farmData.context[onFarm()?2:regional?1:0]}
 function bandOn(){return panel==='landscape'&&bandIndex&&(onFarm()||$('carry').checked)}
 function hazardOn(){return panel==='landscape'&&$('farmFlood').checked}
 function drawFlood(){
- if(inBasin()||panel!=='landscape')return;
+ if(onPort()||inBasin()||panel!=='landscape')return;
  const f=floodContext();pc.save();pc.lineJoin='round';
  if(hazardOn()){
   fill(f.hazard,'#8955c838','#683497c4',onFarm()?2:1.7);
@@ -193,6 +204,7 @@ function drawFarmAreas(){
  drawFlood();
  for(const a of chosen)fill(a.shape,'#ffffff22','#135745',4);
  if(selectedLand)fill(selectedLand.shape,'#fff6b85a');
+ FarmProjects.drawAreas();
  pc.restore()
 }
 function farmLines(c,scale,for3){
@@ -243,6 +255,7 @@ function farmLabels(c,project){
    c.textAlign='center';c.fillStyle=color;c.fillText(name,xx,yy+.5);used.push([xx-bw/2-2,yy-13,xx+bw/2+2,yy+13]);break
   }
  };
+ FarmProjects.labels(c,project,used);
  for(const [n,p,side] of d.callouts){
   const building=n.startsWith('Building');
   if(n==='Chimacum Creek'){call(n,[681,410],-1,'#064f7a');continue}
@@ -272,6 +285,7 @@ function farmLabels(c,project){
  c.restore();
 }
 function badgeAt(x,y){
+ if(onPort())return PortMap.pick(x,y);
  if(inBasin()){
   const hit=basinBadges.find(b=>Math.abs(x-b.x)<b.width/2&&Math.abs(y-b.y)<12);
   if(hit)openBasin(hit.id);
@@ -280,12 +294,18 @@ function badgeAt(x,y){
  if(!onFarm())return false;
  const b=screenBadges.find(b=>Math.hypot(b.x-x,b.y-y)<b.rad+3);
  if(!b)return false;
- pickLand(b.a===selectedLand?null:b.a,!b.a.id);return true
+ if(b.a.id)selectField(b.a);
+ else pickLand(b.a===selectedLand?null:b.a,true);
+ return true
 }
 function inspectFarm(p,scale){
  const d=farmData,[x,y]=p,contains=a=>pc.isPointInPath(a.shape,x,y,'evenodd');
  if(!contains(d.farm)){pickLand(null);return}
  let obj;
+ if(multiFields&&$('showFields').checked){
+  const field=d.fields.find(contains);
+  if(field)return selectField(field)
+ }
  if($('showSites').checked)obj=d.buildings.find(contains);
  if(!obj&&$('showWater').checked)obj=d.ponds.find(contains);
  if(!obj&&$('showSites').checked)obj=d.envelopes.find(contains);
@@ -331,9 +351,6 @@ function updateKey(){
  $('context').textContent=note.join(' ');
  $('areaHeading').textContent=extent==='estuary'?'Irondale estuary':extent==='coast'?'Port Townsend':regional?'Quimper Peninsula':'Chimacum valley';
  $('extentText').textContent=extent==='estuary'?'Creek mouth to Skunk Island · 1.7 mi (2.7 km) straight line':extent==='coast'?'Point Wilson and the waterfront · 13 m terrain':regional?'20.8 × 28.6 km · Discovery Bay to Port Townsend Bay':'5 × 11 km · Short’s Farm to the Irondale estuary';
- for(const id of locations){
-  $(id).classList.toggle('active',extent===id);$(id).setAttribute('aria-pressed',String(id===extent))
- }
  farmReadout()
 }
 function hideDetails(){$('inspection').hidden=true;hoverPoint=null}
@@ -354,34 +371,34 @@ function initLayers(){
  pick.onchange=()=>{hideDetails();redrawLayer()};rows.append(pick);
  $('dismiss').onclick=()=>{hideDetails();draw()};
  $('restore').onclick=()=>{if(onFarm())return restoreFarm();
+ if(onPort())return PortMap.reset();
  if(inBasin()){$('basinStreams').checked=$('basinFema').checked=$('basinParts').checked=true;setBuffer(150);return openBasin('')}
  if(regional)cycling.reset(true);
  channels(false);$('carry').checked=true;$('zoneWide').checked=$('farmFlood').checked=false;if(!bandIndex)setBuffer(150);newSelection(defaults)};
  $('clear').onclick=()=>{if(regional)cycling.reset(false);$('carry').checked=false;$('zoneWide').checked=$('farmFlood').checked=false;newSelection([])};
  $('habitat').onclick=()=>{if(regional)cycling.reset(false);newSelection(['creek','roads','streams','corridor','core','wild','fish','kelp','kelpLine'])};
- for(const id of locations)$(id).onclick=()=>{if(id==='watersheds')return openBasin(onFarm()?'chimacum':'');if(id==='coast'){enabled.add('kelp');enabled.add('kelpLine')}if(id==='estuary')enabled.add('creek');setArea(id)};
- $('showLayers').onclick=()=>switchPanel('landscape')
+
 }
 function setArea(id){
  cancelBasinLoad();
  hideDetails();
  if(id==='farm'&&bandIndex)$('carry').checked=true;
- if(location.protocol.startsWith('http')){
-  const suffix='#'+id+(id==='watersheds'&&basin?'/'+basin.id:'');
-  if(location.hash!==suffix)history.replaceState(null,'',location.pathname+location.search+suffix);
- }
- extent=id;regional=id==='coast'||id==='peninsula';L=grids[inBasin()?3:onFarm()?2:+regional];H=L.H;
+ if(id!=='farm')FarmProjects.leave();
+ if(id==='coast'){enabled.add('kelp');enabled.add('kelpLine')}
+ if(id==='estuary')enabled.add('creek');
+ extent=id;regional=id==='coast'||id==='peninsula';L=grids[onPort()?4:inBasin()?3:onFarm()?2:+regional];H=L.H;
  cols=H.length/2200;
  if(paint.width!==cols)paint.width=cols;
  if(!L.base)L.base=makeRelief(L);
  if(mesh)updateTerrain();
- updateKey();home();redrawLayer();hint()
+ updateKey();home();redrawLayer();hint();AtlasNav.sync()
 }
 function fill(p,f,border,width=1.5){
  if(f){pc.fillStyle=f;pc.fill(p,'evenodd')}
  if(border){pc.strokeStyle=border;pc.lineWidth=width;pc.stroke(p)}
 }
 function areaFeatures(){
+ if(onPort())return PortMap.background();
  if(inBasin())return drawBasins();
  if(onFarm())return drawFarmAreas();
  pc.save();pc.lineJoin='round';pc.lineCap='round';
@@ -405,7 +422,7 @@ function areaFeatures(){
  pc.restore()
 }
 function linear(c,scale,for3=false){
- if(inBasin())return;
+ if(onPort()||inBasin())return;
  if(onFarm())return farmLines(c,scale,for3);
  c.save();c.lineCap='round';c.lineJoin='round';
  let q=for3?(regional?2.9:3.65)/Math.pow(Math.max(1,z),.66):Math.max(.86,Math.pow(Math.max(.7,z),.19))/scale;
@@ -438,6 +455,7 @@ function linear(c,scale,for3=false){
 }
 function filterFish(){const v=$('fishPick').value;return L.fish.filter(a=>v==='All'||a[0]===v)}
 function inspect(p,scale){
+ if(onPort())return PortMap.inspect(p);
  if(inBasin()){
   const found=basinAt(p);
   if(found)openBasin(found.id);
@@ -495,7 +513,7 @@ function inspect(p,scale){
  const el=$('readout'),b=document.createElement('b');b.textContent=title;el.replaceChildren(b,notes.join('\n'));addBasinLink(el,p);$('inspection').hidden=false;pc.restore();hoverPoint=p;draw()
 }
 function updateTerrain(){
- if(geometry3.cols!==cols){
+ if(geometry3.cols!==cols||geometry3.marine!==onPort()){
   for(const node of [...model.children]){model.remove(node);node.geometry.dispose();node.material.dispose()}
   tex.dispose();buildTerrain();return
  }
@@ -524,12 +542,9 @@ function switchPanel(id){
  hideDetails();
  panel=id;
  if(id!=='landscape'&&extent!=='valley')setArea('valley');
- $('showLayers').classList.toggle('active',id==='landscape');
  for(const k of ['tiles','gw','landscape'])$(k).hidden=k!==id;
- $('ground').classList.toggle('active',id==='gw');$('lidar').classList.toggle('active',id==='tiles');
  if(id==='gw')layers();else redrawLayer();hint()
 }
-$('lidar').onclick=()=>switchPanel('tiles');$('ground').onclick=()=>switchPanel('gw');
 function layers(){
  if(!ready)return;
  const u=+$('unit').value;
@@ -681,11 +696,14 @@ function render(){
    camera.left=-half*w/h;camera.right=-camera.left;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();
    camera.position.set(0,3*Math.sin(pitch),3*Math.cos(pitch));camera.lookAt(0,.04,0);
    model.rotation.y=yaw;
-   model.position.set(cutMode?0:(cols/2-focus[0])/1000,onFarm()?-.085:0,cutMode?0:1.1-focus[1]/1000).applyAxisAngle(new T.Vector3(0,1,0),yaw);
+   // At parcel zoom the camera's fixed vertical offset can put the coast offscreen.
+   const terrainHeight=onPort()?(x,y)=>PortGrid.meshHeight(x,y,elev):elev;
+   const lift=onPort() ? .04-terrainHeight(...focus)*4/(1000*L.step) : onFarm()?-.085:0;
+   model.position.set(cutMode?0:(cols/2-focus[0])/1000,lift,cutMode?0:1.1-focus[1]/1000).applyAxisAngle(new T.Vector3(0,1,0),yaw);
    renderer.render(scene,camera);
    setupCanvas(ctx3,r);lastMapScale=h/half/2000;
    if(!cutMode&&panel==='landscape')drawLabels(ctx3,p=>{
-    const a=new T.Vector3((p[0]-cols/2)/1000,elev(...p)*4/(1000*L.step),p[1]/1000-1.1);
+    const a=new T.Vector3((p[0]-cols/2)/1000,terrainHeight(...p)*4/(1000*L.step),p[1]/1000-1.1);
     a.applyMatrix4(model.matrixWorld).project(camera);return [(a.x+1)*w/2,(1-a.y)*h/2]
    });return
  }
@@ -703,12 +721,13 @@ function render(){
  }
  drawLabels(ctx,p=>[xo+p[0]*s,yo+p[1]*s]);
  if(w>490&&$('inspection').hidden){
-  let t=onFarm()?(z>4?50:z>2?100:200):(inBasin()?5000:regional?2000:1000)/(z>=4?4:z>=2?2:1);const l=t*s/L.step;
+  let t=onPort()?([5000,2000,1000,500,200,100,50,20,10].find(m=>m*s/20<160)||10):onFarm()?(z>4?50:z>2?100:200):(inBasin()?5000:regional?2000:1000)/(z>=4?4:z>=2?2:1);const l=t*s/L.step;
   ctx.fillStyle='#fffef3d9';ctx.beginPath();ctx.roundRect(12,h-96,Math.max(l+16,64),39,6);ctx.fill();
   ctx.fillStyle='#193b32';ctx.fillRect(20,h-65,l,3);ctx.fillRect(20,h-69,2,7);ctx.fillRect(18+l,h-69,2,7);ctx.fillText(t>=1000?t/1000+' km':t+' m',20,h-81)
  }
 }
 function drawLabels(c,project){
+ if(onPort())return PortMap.labels(c,project);
  if(inBasin())return basinLabels(c,project);
  if(onFarm())return farmLabels(c,project);
  const compact=w<540,skip=panel==='gw'&&(z>1.5||compact);
@@ -790,13 +809,14 @@ function buildTerrain(){
  for(let j=1;j<=550;j++)rim.push(j*stride+nx);
  for(let i=nx-1;i>=0;i--)rim.push(550*stride+i);
  for(let j=549;j>=0;j--)rim.push(j*stride);
+ const floor=onPort()?-.055:-.036;
  const wall=new T.BufferGeometry(),v=[];
  for(const [i,a] of rim.entries()){
-   v.push(pos.getX(a),pos.getY(a),pos.getZ(a),pos.getX(a),-.036,pos.getZ(a));let p=2*i,q=(p+2)%(rim.length*2);idx.push(p,p+1,q,q,p+1,q+1)
+   v.push(pos.getX(a),pos.getY(a),pos.getZ(a),pos.getX(a),floor,pos.getZ(a));let p=2*i,q=(p+2)%(rim.length*2);idx.push(p,p+1,q,q,p+1,q+1)
  }
  wall.setAttribute('position',new T.Float32BufferAttribute(v,3));wall.setIndex(idx);model.add(new T.Mesh(wall,new T.MeshBasicMaterial({color:0x79654b,side:T.DoubleSide})));
- const bottom=new T.Mesh(new T.PlaneGeometry(cols/1000,2.2),new T.MeshBasicMaterial({color:0x594e3e,side:T.DoubleSide}));bottom.rotation.x=-Math.PI/2;bottom.position.y=-.036;model.add(bottom);
- geometry3={wall,rim,cols};
+ const bottom=new T.Mesh(new T.PlaneGeometry(cols/1000,2.2),new T.MeshBasicMaterial({color:0x594e3e,side:T.DoubleSide}));bottom.rotation.x=-Math.PI/2;bottom.position.y=floor;model.add(bottom);
+ geometry3={wall,rim,cols,marine:onPort()};
 }
 function spatial(){
  if(renderer)return;
@@ -818,10 +838,16 @@ $('webxr').onclick=async()=>{
  }catch(e){if(session)session.end().catch(()=>{});$('tip').textContent='VR session unavailable. The terrain remains available here.'}
 };
 function hint(){
+ if(onPort()&&Nearshore.active()){
+  $('tip').textContent=view3?'Select a marker · Drag to orbit · Shift-drag to pan · Heights ×4':'Select a marker · Drag to pan · Scroll to zoom';
+  return
+ }
+ if(onPort()){$('tip').textContent=view3?'Select a site · Drag to orbit · Shift-drag to pan · Heights ×4':'Select a site or parcel · Drag to pan · Scroll to zoom';return}
  $('tip').textContent=cutMode?'West to east · Heights ×10 · Bands show hydraulic head':view3?'Drag to orbit · Shift-drag to pan · Scroll to zoom · Heights ×4':onFarm()?'Select a field or site · Drag to pan · Scroll to zoom':panel==='gw'?'Select a well or click for a west–east section':panel==='tiles'?'Select a tile · Drag to pan · Scroll to zoom':'Click to inspect · Drag to pan · Scroll to zoom'
 }
 function home(){
  hideDetails();dx=dy=0;
+ if(onPort())return PortMap.home();
  if(inBasin())return fitBasin();
  if(onFarm()){
   focus=[505,1100];
@@ -846,12 +872,13 @@ function changeView(value){
  if(cutMode)cut(false);
  if(value)try{spatial()}catch(e){$('tip').textContent='3D requires WebGL 2. Relief map remains available.';return}
  view3=value;tags3.hidden=!value;$('map').hidden=view3;$('gl').hidden=!view3;$('north').hidden=view3;
+ $('flat').setAttribute('aria-pressed',!value);$('orbit').setAttribute('aria-pressed',value);
  $('flat').classList.toggle('active',!value);$('orbit').classList.toggle('active',value);
  $('webxr').hidden=!view3;if($('webxr').textContent!=='Enter VR')$('webxr').textContent='WebXR info';
  home();redrawLayer();hint()
 }
 $('flat').onclick=()=>changeView(false);$('orbit').onclick=()=>changeView(true);
-function zoom(mult,x=w/2,y=h/2){const v=clamp(z*mult,.76,regional?16:6.5);if(!view3){dx=(x-w/2)-(x-w/2-dx)*v/z;dy=(y-h/2+10)-(y-h/2+10-dy)*v/z}z=v;if(view3&&!cutMode){if(!zoomFrame)zoomFrame=requestAnimationFrame(()=>{zoomFrame=0;redrawLayer()})}else draw()}
+function zoom(mult,x=w/2,y=h/2){const v=clamp(z*mult,.76,onPort()?95:regional?16:6.5);if(!view3){dx=(x-w/2)-(x-w/2-dx)*v/z;dy=(y-h/2+10)-(y-h/2+10-dy)*v/z}z=v;if(view3&&!cutMode){if(!zoomFrame)zoomFrame=requestAnimationFrame(()=>{zoomFrame=0;redrawLayer()})}else draw()}
 $('plus').onclick=()=>zoom(1.35);$('minus').onclick=()=>zoom(.74);$('reset').onclick=()=>{home();redrawLayer()};
 let drag,zoomFrame=0;
 for(const canvas of [map,$('gl')]){
@@ -892,26 +919,26 @@ function makeRelief({H,shade:sh}){
  c.putImageData(im,0,0);return base
 }
 async function init(){
- document.querySelectorAll('aside button,header .seg button,#controls button').forEach(b=>b.disabled=true);
+ document.querySelectorAll('aside button,header .seg button,#controls button,#atlasIndex button').forEach(b=>b.disabled=true);
  const data=await loadData();
  const [catalog,geo,csv,[local,region],farm,extra,drainages,raw,bikes]=data;
  D=catalog;GEO=geo;CSV=csv;initCatalog();
  grids=[compile(local,new Uint16Array(raw,0,2200000),new Uint8Array(raw,4400000,2200000),new Uint8Array(raw,coverStart,localCells/16),5),
  compile(region,new Uint16Array(raw,regionalStart,regionCells),new Uint8Array(raw,regionalStart+2*regionCells,regionCells),new Uint8Array(raw,regionCoverStart,regionCells/4),13),buildFarm(farm,raw,extra),buildBasins(drainages)];
- if(window.embedded&&location.protocol==='file:'){
-  const report=window.embedded['Shorts-Farm-Field-Plan.html'];
-  $('fieldPlanLink').href=URL.createObjectURL(new Blob([Uint8Array.from(atob(report),c=>c.charCodeAt(0))],{type:'text/html;charset=utf-8'}));
+ if(window.embedded){
+  for(const [key,file] of [['fieldPlanLink','Shorts-Farm-Field-Plan.html'],['proposalLink','Shorts-Farm-Proposal.html']]){
+   const report=window.embedded[file];
+   $(key).href=URL.createObjectURL(new Blob([Uint8Array.from(atob(report),c=>c.charCodeAt(0))],{type:'text/html;charset=utf-8'}));
+  }
  }
+ $('draftLink').href=$('proposalLink').href;
+ if(window.embedded)for(const key of ['fieldPlanLink','proposalLink','draftLink'])$(key).target='_blank';
+ PortMap.init();FarmProjects.init();Nearshore.init();Oxygen.init();
  cycling.init(bikes);initLayers();ready=true;$('loading').hidden=true;
- document.querySelectorAll('aside button,header .seg button,#controls button').forEach(b=>b.disabled=false);
- const initial=hashExtent(),spot=initial==='estuary'?2:0;
- if(initial==='watersheds'){
-  const id=location.hash.split('/')[1];
-  setArea('farm');openBasin(id)
- }else setArea(initial);
+ document.querySelectorAll('aside button,header .seg button,#controls button,#atlasIndex button').forEach(b=>b.disabled=false);
+ await AtlasNav.start();
+ const spot=extent==='estuary'?2:0;
  choose(tileAt(D.places[spot]),spot);draw();
- if(initial==='farm')changeView(true);
- window.addEventListener('hashchange',()=>{const k=hashExtent();switchPanel('landscape');if(k==='watersheds')openBasin(location.hash.split('/')[1]);else $(k).click()})
-
+ window.dispatchEvent(new Event('atlasready'));
 }
-init().catch(e=>{$('loading').textContent='Unable to load the terrain. Serve the docs folder over HTTP or use the standalone HTML.';console.error(e)});
+window.addEventListener('DOMContentLoaded',()=>init().catch(e=>{$('loading').textContent='Unable to load the terrain. Serve the docs folder over HTTP or use the standalone HTML.';console.error(e)}),{once:true});

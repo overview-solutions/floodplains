@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Productive floodplains · Short’s Family Farm</title>
+<title>Field plan · Short’s Family Farm · Floodplains</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#153c35;--muted:#53685e;--border:#d7dfd4;--paper:#fffdf7;--green:#154c43;--light:#ebf3eb;--serif:Georgia,serif}
-body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,select{font:600 13px/1.3 inherit;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);border:1px solid var(--border);background:var(--paper);border-radius:7px;padding:9px 12px}button:hover,select:hover{background:#e8efe7}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #b5572c;outline-offset:2px}button.active,.active:hover{background:var(--green);color:white;border-color:var(--green)}a{color:#116653;text-underline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 30px/1.12 var(--serif);letter-spacing:-.7px}h1{font-size:25px}h3{font-size:21px;letter-spacing:-.4px;margin:20px 0 7px}p+p,p+ul{margin-top:9px}small,.sub{font-size:12px;color:var(--muted)}.tag,.kicker{font-size:10.5px;letter-spacing:1.6px;font-weight:750;text-transform:uppercase;color:#427264}.tag{display:block;margin:0 0 7px}.row,header,nav,.brand{display:flex;align-items:center;gap:8px}.row{justify-content:space-between}header{padding:12px 22px;border-bottom:1px solid var(--border);background:var(--paper);gap:16px;justify-content:space-between;min-height:75px}.brand{gap:13px}nav{gap:3px;flex-wrap:wrap}nav button{padding:9px 12px;border-color:transparent;white-space:nowrap}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,41vw,640px);height:calc(100dvh - 76px);min-height:580px}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,select{font:600 13px/1.3 inherit;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);border:1px solid var(--border);background:var(--paper);border-radius:7px;padding:9px 12px}button:hover,select:hover{background:#e8efe7}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #b5572c;outline-offset:2px}button.active,.active:hover{background:var(--green);color:white;border-color:var(--green)}a{color:#116653;text-underline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 30px/1.12 var(--serif);letter-spacing:-.7px}h1{font-size:25px}h3{font-size:21px;letter-spacing:-.4px;margin:20px 0 7px}p+p,p+ul{margin-top:9px}small,.sub{font-size:12px;color:var(--muted)}.tag,.kicker{font-size:10.5px;letter-spacing:1.6px;font-weight:750;text-transform:uppercase;color:#427264}.tag{display:block;margin:0 0 7px}.row,header,nav,.brand{display:flex;align-items:center;gap:8px}.row{justify-content:space-between}header{padding:12px 22px;border-bottom:1px solid var(--border);background:var(--paper);gap:16px;justify-content:space-between;min-height:75px}.brand{gap:13px}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,41vw,640px);height:calc(100dvh - 76px);min-height:580px}
 #canvas{display:flex;flex-direction:column;position:relative;overflow:hidden;background:#e8ebe2;border-right:1px solid #c9d1c6}#map{width:100%;min-height:0;display:block;flex:1;touch-action:manipulation}#toolbar{position:absolute;left:13px;top:14px;display:flex;flex-direction:column;gap:5px}#toolbar button{font-weight:550;padding:8px 11px;box-shadow:0 1px 6px #25432810;text-align:left}#toolbar .pair{display:flex;gap:4px}#toolbar .pair button{flex:1;text-align:center;font-size:16px;line-height:1.1}
 #map .hit{cursor:pointer;stroke:#173a31;stroke-width:1.6;vector-effect:non-scaling-stroke;fill:#fff;fill-opacity:0.01}
 #map .hit:hover{fill-opacity:.24}#map text{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}#map .n{font-weight:700;text-anchor:middle;dominant-baseline:central}
@@ -36,17 +36,83 @@ summary:hover{color:#087453}details p,details ul{font-size:13px;margin:9px 0 4px
 #sourceList p{font-size:12px;color:var(--muted);margin-top:2px}
 .noprint{display:block}
 #printOnly{display:none}
-@media (min-width:1000px) and (max-width:1180px){nav button{padding:8px}header{gap:7px;padding:12px 15px}.brand svg{display:none}}
-@media(max-width:999px){header{padding:10px 12px;flex-wrap:wrap;gap:7px}.brand{flex:1}.brand svg{width:32px}h1{font-size:22px}.brand small{font-size:11px}nav{width:100%;flex-wrap:nowrap;overflow:auto;order:3}nav button{flex:1;padding:7px 9px}main{display:block;height:auto}#canvas{height:60dvh;min-height:405px;border-bottom:1px solid var(--border)}#side{overflow:visible;padding:19px 17px 40px}#toolbar{top:9px;left:7px}#toolbar button{font-size:11px;padding:6px 7px}#legend{font-size:10px;padding:5px 7px;left:7px;bottom:44px;max-width:122px}#caption{font-size:10px}#caption span:last-child{display:none}#layerBox{right:7px;top:7px}#layerBox select{font-size:11px}h2{font-size:26px}#map .n{font-size:28px}}
-@media(max-width:550px){#legend{position:static;max-width:none;border:0;box-shadow:none;display:flex;flex-wrap:wrap;gap:3px 10px;padding:6px 9px;border-radius:0}#legend div{margin:0;gap:2px}#legend .kicker{display:none}#toolbar button{font-size:10px;padding:6px}#toolbar .pair button{font-size:13px}#toolbar{gap:3px}.brand svg{display:none}#export{font-size:11px;padding:7px}.totals b{font-size:20px}#caption{padding:5px 8px}}
+@media(max-width:999px){header{padding:10px 12px;flex-wrap:wrap;gap:7px}.brand{flex:1}.brand svg{width:32px}h1{font-size:22px}.brand small{font-size:11px}main{display:block;height:auto}#canvas{height:60dvh;min-height:405px;border-bottom:1px solid var(--border)}#side{overflow:visible;padding:19px 17px 40px}#toolbar{top:9px;left:7px}#toolbar button{font-size:11px;padding:6px 7px}#legend{font-size:10px;padding:5px 7px;left:7px;bottom:44px;max-width:122px}#caption{font-size:10px}#caption span:last-child{display:none}#layerBox{right:7px;top:7px}#layerBox select{font-size:11px}h2{font-size:26px}#map .n{font-size:28px}}
+@media(max-width:550px){#legend{position:static;max-width:none;border:0;box-shadow:none;display:flex;flex-wrap:wrap;gap:3px 10px;padding:6px 9px;border-radius:0}#legend div{margin:0;gap:2px}#legend .kicker{display:none}#toolbar button{font-size:10px;padding:6px}#toolbar .pair button{font-size:13px}#toolbar{gap:3px}.brand svg{display:none}.totals b{font-size:20px}#caption{padding:5px 8px}}
+@media screen{
+.reportNav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;width:100%;max-width:1440px;margin:auto;padding:13px 24px;color:#153d37;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.reportNav a,.reportNav label{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.reportNav a[hidden]{display:none}
+.reportNav .home{font:normal 24px/1.1 Georgia,serif;letter-spacing:-.8px;gap:11px}
+.reportNav .home svg{width:40px;height:40px}
+.reportNav .indexLink,.reportNav select,.reportNav button{border-radius:7px;min-height:38px;border:1px solid #cddcd1;background:#fffdf7;padding:8px 12px;cursor:pointer;font:inherit;color:inherit}
+.reportNav label{margin-left:auto;min-width:0}
+.reportNav select{min-width:0;padding-right:5px}
+.reportNav button{background:#153d37;color:white;border-color:#153d37}
+.reportNav a:not(.indexLink):hover{text-decoration:underline;text-underline-offset:4px}
+.reportNav .indexLink:hover,.reportNav select:hover{background:#edf3ee}
+.reportNav button:hover{background:#126454}
+}
+@media screen and (max-width:840px){
+.reportNav{gap:8px 12px;padding:9px 14px}
+.reportNav .home{font-size:21px;gap:8px}
+.reportNav .home svg{width:33px;height:33px}
+.reportNav label{flex:1;order:1;margin:0}
+.reportNav select{flex:1}
+.reportNav button{order:2}
+.reportNav .home+.indexLink{margin-left:auto}
+.reportNav .home:not([hidden])~label{flex-basis:calc(100% - 120px)}
+}
+@media screen and (max-width:385px){
+.reportNav{font-size:12px;padding:7px 9px;gap:6px}
+.reportNav .home{font-size:19px;gap:5px}
+.reportNav .home svg{width:29px;height:29px}
+.reportNav .indexLink,.reportNav button,.reportNav select{padding:7px}
+}
+@media screen{
+header{padding:0;min-height:75px;position:sticky;top:0;z-index:3}
+header .brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#toolbar select,#layerBox select{box-shadow:0 1px 6px #25432810}
+#toolbar .pair button{font-size:13px;padding:8px}
+}
+@media screen and (max-width:999px){
+html{scroll-padding-top:5rem}
+header{min-height:0}
+#toolbar select{font-size:12px;padding:7px}
+#toolbar .pair button{font-size:12px;padding:6px}
+}
+@media screen and (max-width:840px){html{scroll-padding-top:7rem}}
 @media print{@page{size:letter;margin:13mm}body{font-size:10pt}header{padding:0 0 6pt;min-height:0}nav,#export,#toolbar,#layerBox,#ids,.noprint,#field,#yearPick{display:none!important}main,#side,#printOnly{display:block;height:auto;min-height:0;overflow:visible;padding:0}#canvas{height:213mm;border:1px solid #adbda6;break-after:page}#side>section:not(#field){display:block!important;break-before:page}#printOnly{break-before:page}tr,details,.pilot,.info,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}#map{height:195mm}*{print-color-adjust:exact}a{color:inherit}#sourceList a{margin-top:4pt}}
 </style></head>
 <body>
 <header><div class="brand"><svg viewBox="0 0 45 45" width="43" height="43" aria-hidden="true"><rect width="45" height="45" rx="11" fill="#17473d"/><path d="M7 13Q17 19 25 11L37 11M7 19Q17 25 26 17H37M7 25Q17 31 26 23H37M9 32Q19 37 28 29H37" stroke="#dceabf" fill="none" stroke-width="2"/></svg><div><h1>Productive floodplains</h1><small>Short’s Family Farm &nbsp; / &nbsp; Chimacum, WA &nbsp; / &nbsp; 2027 pilot</small></div></div>
-<nav aria-label="Plan sections"><button data-tab="plan">Plan</button><button data-tab="field">Fields</button><button data-tab="flood">Water</button><button data-tab="rotation">Rotation</button><button data-tab="control">Sensors &amp; gates</button><button data-tab="sources">Sources</button></nav>
-<button id="export">Print plan</button></header>
+<nav class="reportNav" aria-label="Floodplains and field plan">
+  <a class="atlas home" href="./#farm" aria-label="Floodplains · Return to the farm map" title="Return to the farm map" hidden><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#153d37"/><g fill="none" stroke="#d8e9b5" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 Q12 8 19 12 T35 10 M7 23 Q12 14 19 18 T35 16 M7 29 Q12 20 19 24 T35 22 M10 32 Q15 27 21 30 T34 28"/></g></svg>Floodplains</a>
+  <a class="atlas indexLink" href="./?index#farm" hidden><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg>Index</a>
+  <a class="atlas" href="./?projects#farm" hidden>Farm projects</a>
+  <label>Field plan
+    <select id="reportSection" aria-label="Field plan section">
+      <option value="plan">Plan overview</option>
+      <option value="field">Field register</option>
+      <option value="flood">Flood observations</option>
+      <option value="rotation">Crop rotation</option>
+      <option value="control">Sensors &amp; gates</option>
+      <option value="sources">Sources</option>
+    </select>
+  </label>
+  <button id="export" type="button">Print / PDF</button>
+</nav></header>
 <main><div id="canvas"><svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="10 390 980 1430" role="group" aria-label="Selectable Short’s Farm management zones, north up"></svg>
-<div id="toolbar" aria-label="Map layers"><button data-mode="zone">Proposed use</button><button data-mode="water">Water traces</button><button data-mode="soils">Soils</button><button data-mode="fema">FEMA + 150 ft</button><button data-mode="history">Crop history</button><button data-mode="network">Sensors</button><button data-mode="photo">Aerial</button><div class="pair"><button id="focus">Zoom</button><button id="resetMap">Fit</button></div></div>
+<div id="toolbar">
+  <select id="mapLayer" aria-label="Map layer">
+    <option value="zone">Proposed use</option>
+    <option value="water">Water traces</option>
+    <option value="soils">Soils</option>
+    <option value="fema">FEMA + 150 ft</option>
+    <option value="history">Crop history</option>
+    <option value="network">Sensors</option>
+    <option value="photo">Aerial</option>
+  </select>
+  <div class="pair"><button id="focus">Zoom</button><button id="resetMap">Fit</button></div></div>
 <div id="layerBox"><select id="frameChoice" aria-label="Observation date or year"></select></div>
 <div id="legend"></div><div id="caption"><span id="captionText"></span><span>Jefferson County · 2023 aerial</span></div></div>
 <div id="side">
@@ -267,7 +333,7 @@ function draw(){
  M.innerHTML=g;
  $('legend').innerHTML=leg(legend);$('legend').hidden=!legend.length;
  $('captionText').textContent=caption;
- document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+ $('mapLayer').value=mode;
  const options=mode==='history'?A[0].history.map(t=>t[0]):mode==='water'?dates:[];
  $('layerBox').style.display=options.length?'block':'none';
  $('frameChoice').replaceChildren(...options.map(n=>new Option(n,n,false,n===(mode==='history'?year:day))));
@@ -289,11 +355,28 @@ function profile(){
 }
 function show(key,layer,top=true){
  page=key;mode=layer;zoom=false;if(page!=='control')station='';
- for(const btn of document.querySelectorAll('nav button'))btn.classList.toggle('active',btn.dataset.tab===key);
+ $('reportSection').value=key;
  for(const sec of document.querySelectorAll('#side>section'))sec.classList.toggle('show',sec.id===key);
  if(key==='field')profile();draw();if(top)$('side').scrollTop=0;
 }
 const modes={plan:'zone',field:'zone',rotation:'history',control:'network',flood:'water',sources:'photo'};
+const hosted=/^https?:$/.test(location.protocol);
+if(hosted)document.querySelectorAll('.atlas').forEach(link=>link.hidden=false);
+function navigate(key,layer=modes[key]){
+ if(hosted&&page!==key)history.pushState(null,'','#'+key);
+ show(key,layer);
+}
+function openSection(){
+ const key=location.hash.slice(1);
+ const current=Object.hasOwn(modes,key)?key:'plan';
+ show(current,modes[current]);
+}
+addEventListener('hashchange',openSection);
+$('reportSection').onchange=e=>navigate(e.target.value);
+$('mapLayer').onchange=e=>{
+ if(e.target.value==='network')navigate('control');
+ else{mode=e.target.value;draw()}
+};
 $('yearPick').replaceChildren(...dates.map(v=>new Option(v,v)));
 $('yearPick').onchange=e=>{day=e.target.value;mode='water';draw()};
 $('frameChoice').onchange=e=>{if(mode==='history')year=e.target.value;else day=e.target.value;draw()};
@@ -304,12 +387,10 @@ $('waterTable').innerHTML='<h3>Winter detections</h3><table><thead><tr><th>Field
 $('stationList').innerHTML=D.sensors.map(s=>'<details id="s'+s.code+'"><summary data-station="'+s.code+'">'+s.code+' · '+s.name+'</summary><p>'+s.action+'</p></details>').join('');
 $('printOnly').innerHTML='<h2>Field register</h2><table><thead><tr><th>Field</th><th>Acres</th><th>Port check</th><th>Proposed management</th></tr></thead><tbody>'+A.map(f=>'<tr><td>'+f.id+'</td><td>'+num(f.ac,2)+'</td><td>'+f.operator+'</td><td>'+f.note+'</td></tr>').join('')+'</tbody></table>';
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-tab],[data-mode],[data-field],[data-station]');if(!b)return;
+ const b=e.target.closest('[data-field],[data-station]');if(!b)return;
  const t=b.dataset;
- if(t.tab)show(t.tab,modes[t.tab]);
- if(t.mode){mode=t.mode;if(mode==='network')show('control',mode);else draw()}
  if(t.field){
-  fid=+t.field;show('field',b.closest('#pilots')?'zone':mode==='network'?'zone':mode);
+  fid=+t.field;navigate('field',b.closest('#pilots')?'zone':mode==='network'?'zone':mode);
   if(matchMedia('(max-width:999px)').matches&&b.closest('#map'))$('side').scrollIntoView({behavior:'smooth'});
  }
  if(t.station){
@@ -324,6 +405,6 @@ let prev;
 window.onbeforeprint=()=>{prev=[page,mode,zoom,station,Array.from(document.querySelectorAll('details'),d=>d.open)];document.querySelectorAll('details').forEach(d=>d.open=true);show('plan','zone')};
 window.onafterprint=()=>{if(!prev)return;show(prev[0],prev[1]);zoom=prev[2];station=prev[3];document.querySelectorAll('details').forEach((d,i)=>d.open=prev[4][i]);draw()};
 $('export').onclick=()=>window.print();
-document.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});
-show('plan','zone');
+document.querySelectorAll('main a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+openSection();
 </script></body></html>

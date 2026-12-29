@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Productive Floodplains · Short’s Family Farm proposal</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153d37;--text:#2b4d46;--muted:#496961;--line:#cddcd1;--pine:#126454;--mint:#e7f1e9;--paper:#fffdf7;--wash:#edf3ee;--sea:#155e7e;--tide:#e7f1f5;--earth:#8d4727;--sand:#f9eddd;--serif:Georgia,"Times New Roman",serif}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--wash);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--pine);text-underline-offset:3px}
+a:hover{color:var(--earth)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cb751b;outline-offset:4px}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;z-index:2;top:0}
+@media screen{
+.reportNav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;width:100%;max-width:1440px;margin:auto;padding:13px 24px;color:#153d37;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.reportNav a,.reportNav label{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.reportNav a[hidden]{display:none}
+.reportNav .home{font:normal 24px/1.1 Georgia,serif;letter-spacing:-.8px;gap:11px}
+.reportNav .home svg{width:40px;height:40px}
+.reportNav .indexLink,.reportNav select,.reportNav button{border-radius:7px;min-height:38px;border:1px solid #cddcd1;background:#fffdf7;padding:8px 12px;cursor:pointer;font:inherit;color:inherit}
+.reportNav label{margin-left:auto;min-width:0}
+.reportNav select{min-width:0;padding-right:5px}
+.reportNav button{background:#153d37;color:white;border-color:#153d37}
+.reportNav a:not(.indexLink):hover{text-decoration:underline;text-underline-offset:4px}
+.reportNav .indexLink:hover,.reportNav select:hover{background:#edf3ee}
+.reportNav button:hover{background:#126454}
+}
+@media screen and (max-width:840px){
+.reportNav{gap:8px 12px;padding:9px 14px}
+.reportNav .home{font-size:21px;gap:8px}
+.reportNav .home svg{width:33px;height:33px}
+.reportNav label{flex:1;order:1;margin:0}
+.reportNav select{flex:1}
+.reportNav button{order:2}
+.reportNav .home+.indexLink{margin-left:auto}
+.reportNav .home:not([hidden])~label{flex-basis:calc(100% - 120px)}
+}
+@media screen and (max-width:385px){
+.reportNav{font-size:12px;padding:7px 9px;gap:6px}
+.reportNav .home{font-size:19px;gap:5px}
+.reportNav .home svg{width:29px;height:29px}
+.reportNav .indexLink,.reportNav button,.reportNav select{padding:7px}
+}
+main{width:min(960px,96%);margin:26px auto}
+.sheet{padding:clamp(22px,5.7vw,62px);background:var(--paper);margin:0 0 24px;box-shadow:0 1px 5px #0d3f3210;border:1px solid var(--line)}
+.strap,.cap,.num,.label{font-size:.7em;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.strap{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);color:var(--muted);padding-bottom:12px;margin-bottom:24px}
+.strap span:last-child{text-align:right}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+h1,h2{font:normal clamp(36px,6vw,64px)/1.02 var(--serif);color:var(--ink);letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(30px,4.8vw,48px)}
+h3{font:normal 1.55em/1.17 var(--serif);letter-spacing:-.02em;color:var(--ink);margin:1em 0 .35em}
+p+p{margin-top:.64em}
+strong,b{color:var(--ink)}
+.intro{font:normal 1.34em/1.34 var(--serif);color:var(--pine);margin:.6em 0 1.2em;text-wrap:pretty}
+.cap{color:var(--earth);display:block;margin-bottom:10px}
+.num{color:var(--pine);margin-right:.8em}
+.small,figcaption{font-size:.84em;color:var(--muted)}
+figcaption{margin-top:7px}
+.row{display:grid;grid-template-columns:12em 1fr;gap:20px;border-top:1px solid var(--line);padding:.85em 0;break-inside:avoid}
+.row h3,.blocks h3,.callout h3{margin:0 0 .22em;font-size:1.28em}
+.row>div>b,.row>div>.small{display:block}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:1.2em 0}
+.blocks article{border-top:2px solid var(--pine);padding-top:.8em}
+.callout{padding:1em 1.1em;background:var(--mint);margin-top:1em;border-left:3px solid var(--pine);break-inside:avoid}
+.caution{background:var(--sand);border-color:var(--earth)}
+.callout b{color:var(--pine)}
+.caution b{color:var(--earth)}
+.maplayout{display:grid;grid-template-columns:minmax(0,1fr) 31%;gap:5%;align-items:start}
+.maplayout h3:first-child{margin-top:0}
+.planmap{border:1px solid var(--line);background:#f0f4eb;border-radius:5px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.key{display:flex;align-items:baseline;gap:7px}
+.key i{width:11px;height:11px;display:inline-block;border:1px solid #486963;border-radius:2px;flex-shrink:0}
+.key i.field{background:#e2b965}.key i.watch{background:#7ebaca}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.timeline:before{position:absolute;top:6px;left:0;right:0;height:1px;background:#9cb5a4;content:""}
+.timeline div{position:relative;font-size:.89em}
+.timeline div:before{content:"";display:block;width:11px;height:11px;border-radius:50%;background:var(--pine);margin-bottom:10px;border:1px solid var(--paper)}
+.timeline b{display:block;margin-bottom:.3em}
+.process{padding:1em;background:#edf4ee;border:1px dashed #68a597;border-radius:8px}
+.process ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;gap:24px;padding:0;margin:.5em 0}
+.process li{position:relative;line-height:1.35;font-size:.9em}
+.process li:not(:last-child):after{content:"→";position:absolute;right:-20px;top:.4em;color:var(--pine);font-size:1.35em}
+.process b{display:block;color:var(--ink);margin-bottom:.25em}
+.sensors{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1em}
+.sensors figure{min-width:0}
+.sensors svg{background:var(--tide);border-radius:4px}
+.sensors figcaption b{display:block;color:var(--sea);font-size:1.12em}
+.list{padding-left:1.15em}
+.list li{margin:.34em 0}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.5em;margin-top:1em}
+.check label{cursor:pointer;display:flex;gap:.55em;align-items:flex-start;font-size:.92em;break-inside:avoid}
+.check input{flex-shrink:0;accent-color:var(--pine);margin:.2em 0 0;width:1.1em;height:1.1em}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.sources{font-size:.88em}
+.sources p{margin-top:.6em}
+.sources a{font-weight:650}
+.foot{margin-top:1.65em;border-top:1px solid var(--line);padding-top:.8em;font-size:.81em;color:var(--muted);display:flex;justify-content:space-between;gap:14px;break-inside:avoid}
+.foot a{flex-shrink:0}
+[hidden]{display:none!important}
+@media screen and (max-width:840px){html{scroll-padding-top:7rem}}
+@media(max-width:790px){.row{grid-template-columns:10em 1fr;gap:12px}.sheet{padding:26px}body{font-size:15px}}
+@media(max-width:620px){
+main{width:100%;margin:0 auto}.sheet{padding:26px 19px;margin:0 0 10px;border:none}.row,.blocks,.maplayout,.sensors,.check{grid-template-columns:1fr;gap:.55em}.maplayout figure{width:min(100%,265px);margin:10px auto}
+.timeline,.process ol{grid-template-columns:1fr 1fr}.process li:nth-child(2):after,.timeline:before{display:none}
+.process li:before{content:counter(list-item,decimal-leading-zero);font-size:.79em;color:var(--pine);font-weight:bold}
+.blocks article{margin:.4em 0}.sensors figure{display:grid;grid-template-columns:40% 1fr;gap:12px;align-items:center}.sensors figcaption{margin:0}
+.strap{font-size:10px;letter-spacing:.08em}.check label{padding:.3em 0}.foot{flex-wrap:wrap}
+}
+@page{size:letter;margin:.52in}
+@media print{
+html{scroll-padding:0}body{font:10pt/1.32 Arial,sans-serif;color:#17352e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body,.sheet{background:white}main{margin:0;width:100%}
+header,.foot a,.screen{display:none}
+.sheet{margin:0;padding:0;box-shadow:none;border:none;break-before:page}
+.sheet:first-child{break-before:auto}h1{font-size:32pt}h2{font-size:26pt}h3{font-size:14pt;margin:.75em 0 .3em}.cap{margin-bottom:5px}
+.strap{margin-bottom:13px;padding-bottom:7px}.intro{font-size:13pt;margin-bottom:1em}
+.maplayout{grid-template-columns:1fr 30%;gap:4%}.planmap{max-height:3.3in}
+.row{grid-template-columns:10.2em 1fr;gap:18px;padding:.68em 0}.blocks{grid-template-columns:1fr 1fr}
+.sensors{grid-template-columns:repeat(3,1fr)}.sensors figure{display:block}.sensors svg{max-height:1in}
+.check{grid-template-columns:1fr 1fr;gap:.55em 1.6em}.timeline,.process ol{grid-template-columns:repeat(4,1fr)}
+.process li:before{display:none}.process li:nth-child(2):after{display:block}
+.foot{margin-top:1em;padding-top:.5em}.callout{padding:.83em 1em}.small,figcaption,.foot,.sources{font-size:9pt}
+h2,h3,.strap{break-after:avoid}figure,article,.process{break-inside:avoid}p{orphans:2;widows:2}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="reportNav" aria-label="Floodplains and proposal">
+  <a class="atlas home" href="./#farm" aria-label="Floodplains · Return to the farm map" title="Return to the farm map" hidden><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#153d37"/><g fill="none" stroke="#d8e9b5" stroke-width="1.6" stroke-linecap="round"><path d="M7 17 Q12 8 19 12 T35 10 M7 23 Q12 14 19 18 T35 16 M7 29 Q12 20 19 24 T35 22 M10 32 Q15 27 21 30 T34 28"/></g></svg>Floodplains</a>
+  <a class="atlas indexLink" href="./?index#farm" hidden><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg>Index</a>
+  <a class="atlas" href="./?projects#farm" hidden>Farm projects</a>
+  <label>Proposal
+    <select id="reportSection" aria-label="Proposal section">
+      <option value="core">1 · Farm proposal</option>
+      <option value="habitat">2 · Habitat</option>
+      <option value="pilot">3 · Lagoon research</option>
+      <option value="review">4 · Decisions</option>
+      <option value="region">5 · Region &amp; sources</option>
+      <option value="water">6 · Water systems</option>
+    </select>
+  </label>
+  <button id="print" type="button">Print / PDF</button>
+</nav>
+</header>
+<main>
+<section id="core" class="sheet" aria-labelledby="title">
+  <div class="strap"><span>Short’s Family Farm · Chimacum, WA</span><span>01 / 06 &nbsp; Working draft · 29 Dec 2026</span></div>
+  <span class="cap">Port of Port Townsend &nbsp; / &nbsp; Partnership proposal</span>
+  <h1 id="title">Productive Floodplains</h1>
+  <p class="intro">Keep farmland productive as water levels change. Start with small crop trials, track where water lingers and give growers a field-by-field record of when they can safely return.</p>
+  <div class="maplayout">
+    <div>
+      <h3>1. Respondent</h3>
+      <p>Lead, legal entity, contact details and partner roles remain open. No tenant or agency has committed to this draft.</p>
+      <h3>2. Requested area</h3>
+      <p>Seek nonexclusive monitoring access and <b>up to two acres</b> of paired comparisons across four sites, with written operator consent. Keep existing gates and working lanes clear.</p>
+      <p><b>Start with Fields 11 and 3.</b> Test buckwheat against existing cover on workable mineral soil in 11. In 3, record seasonal water and existing vegetation before considering any wet-meadow planting.</p>
+      <p>Reserve Fields 19 and 24 for possible oat and forage comparisons. Limit each site to half an acre. No building, lagoon, water right or exclusive access is requested.</p>
+      <h3>3. Proposed use</h3>
+      <p>Growers retain cropping decisions. Compare yield, drying cost, labor and days of safe access. Confirm a local buyer, processor and food or feed clearance before selling a crop. Give the Port quarterly water records and an annual public field summary.</p>
+    </div>
+    <figure>
+      <!-- Graphic derived from docs/data/farm.json, NAD83 / UTM zone 10N, 1.25 m per diagram unit. -->
+      <svg class="planmap" viewBox="20 370 970 1460" role="img" aria-label="North-up map of Short’s Farm. Field 3 is in the north, 11 in the middle, 19 and 24 to the south.">
+        <path fill="#fcfbf2" stroke="#456f59" stroke-width="7" d="M881.68,1101.59 879.59,1210.59 878.92,1270.98 876.56,1341.63 873.35,1425.37 871.71,1507.65 870.84,1589.73 869.49,1682.17 870.16,1746.04 434.33,1742.47 439.19,1098.3 169.77,1084.36 165.7,745.7 102.53,743.99 100.9,657.74 105.63,637.96 109.16,617.62 439.81,616.5 440.02,456.4 685.25,457.56 684.5,670.49 832.86,670.84 830.45,815.46 899.3,815.47 895.83,870.73 891.25,932.91 887.69,1002.88 883.52,1052.32 881.68,1101.59Z"/>
+        <g stroke-width="3.5" stroke="#7d9380">
+        <path fill="#dde6d1" d="M830.53,672.52 831.47,753.94 830.93,786.48 813.16,786.87 796.75,802.17 783.46,862.25 759.16,862.78 725.09,848.57 685.78,847.56 688.35,671.88 830.53,672.52Z"/>
+        <path fill="#dde6d1" d="M667.67,457.47 684.2,457.55 680.33,853.29 646.62,852.15 652.43,457.81 667.67,457.47Z"/>
+        <path fill="#7ebaca" d="M652.43,457.81 646.62,852.15 560.58,852.16 558.9,457.98 652.43,457.81Z"/>
+        <path fill="#dde6d1" d="M558.9,457.98 560.58,852.16 497.07,855.42 495.55,801.27 485.99,794 439.15,791.29 440.96,456.4 510.3,456.73 558.9,457.98Z"/>
+        <path fill="#dde6d1" d="M439.85,615.65 438.42,765.15 357.56,750.1 362.36,854.62 306.22,853.98 305.15,616.96 439.81,616.5 439.85,615.65Z"/>
+        <path fill="#dde6d1" d="M306.22,853.98 190.15,850.9 196.31,736.8 192.21,723.81 101.42,685.22 100.9,657.74 105.63,637.96 108.16,623.94 109.97,617.62 305.15,616.96 306.22,853.98Z"/>
+        <path fill="#dde6d1" d="M196.31,736.8 190.15,850.9 171.41,849.45 170.14,737.37 196.31,736.8Z"/>
+        <path fill="#dde6d1" d="M212.13,900.87 244.63,859.06 313.91,861.28 292.19,1087.83 172.28,1081.1 172.4,884.92 212.13,900.87Z"/>
+        <path fill="#dde6d1" d="M350.48,965.11 342.61,1084.86 337.16,1090.58 292.19,1087.83 309.25,962.28 350.48,965.11Z"/>
+        <path fill="#e2b965" d="M557.2,865.32 561.81,1096.89 440.24,1097.67 352.12,1090.26 368.28,865.7 557.2,865.32Z"/>
+        <path fill="#dde6d1" d="M677.01,868.31 675.04,931.87 583.33,930.14 578.97,907.81 567.28,891.25 572.21,866.86 677.01,868.31Z"/>
+        <path fill="#dde6d1" d="M583.65,941.34 583.39,932.01 675.1,933.74 674.24,1103.78 575,1100.34 565.39,1091.21 564.95,941.75 583.65,941.34Z"/>
+        <path fill="#dde6d1" d="M714.4,867.49 711.12,1418.73 679.33,1419.42 688.22,868.06 714.4,867.49Z"/>
+        <path fill="#dde6d1" d="M768.61,866.31 771.17,957.8 780.22,1013.65 814.98,1119.39 852.21,1112.97 845.48,1206.54 847.06,1329.82 853.71,1367.04 838.24,1415.95 714.86,1418.64 720.01,867.37 768.61,866.31Z"/>
+        <path fill="#dde6d1" d="M457.12,1099.18 473.59,1153 496.5,1169.31 480.51,1199.56 487.37,1244.25 440.58,1243.4 440.29,1099.54 457.12,1099.18Z"/>
+        <path fill="#e2b965" d="M486.29,1339.56 489.46,1318.93 508.31,1324.13 527.8,1418.99 497.74,1481.3 471.28,1605.19 436.23,1622.77 439.51,1338.71 486.29,1339.56Z"/>
+        <path fill="#dde6d1" d="M487.37,1244.25 495.37,1262.76 486.29,1339.56 439.51,1338.71 440.58,1243.4 487.37,1244.25Z"/>
+        <path fill="#dde6d1" d="M616.82,1190.98 645.28,1205.3 675.2,1204.65 671.75,1415.85 568.88,1416.22 570.31,1266.72 566.86,1143.49 604.25,1142.67 616.82,1190.98ZM647.14,1405.17 645.15,1334.22 581.9,1346.81 579.78,1404.78 647.14,1405.17Z"/>
+        <path fill="#dde6d1" d="M541.78,1183.27 564.27,1184.65 563.18,1212.7 550.1,1212.98 535.71,1233.85 536.97,1278.66 548.81,1300.82 565.95,1311.66 563.27,1416.35 527.8,1418.99 512.52,1340.85 520.81,1236.04 541.78,1183.27Z"/>
+        <path fill="#dde6d1" d="M670.09,1423.36 662.1,1739.28 446.95,1738.37 457.84,1659.66 489.46,1653.37 543.72,1586.79 558.82,1524.81 561.61,1423.86 670.09,1423.36Z"/>
+        <path fill="#e2b965" d="M836.53,1421.59 836.72,1628.98 848.93,1664.21 845.57,1744.62 673.42,1742.77 679.49,1425.02 836.53,1421.59Z"/>
+        </g>
+        <path fill="#a1c8d4" d="M439.84,756.9 440.68,786.58 493.86,789.48 495.75,856.26 362,858.57 361.07,750.4 439.84,756.9Z M358.39,881.36 354.31,962.72 307.56,961.78 313.78,881.01 358.39,881.36Z M678.82,1096.67 679.78,1205.9 650.03,1205.59 637,1195.31 627.67,1165.84 623.25,1159.59 580.8,1160.66 574.73,1096.11 678.82,1096.67Z M647.37,1337.19 647.31,1410.38 562.38,1411.46 564.53,1337.16 647.37,1337.19Z M793,957.8 808.19,1014.27 787.23,1016.71 777.64,962.64 793,957.8Z"/>
+        <path d="M424.75,2200 422,2184.8 421.6,2162 432,2140 450.8,2132.8 476.8,2114 482.4,2085.2 483.6,2075.2 482.8,2062 482,2054 484.4,2047.6 489.6,2042 494.8,2012.4 499.2,1997.2 505.6,1993.6 507.6,1989.6 511.6,1976.8 515.2,1968 522.4,1966.8 524.8,1960.4 530.4,1953.6 532.4,1947.6 534.4,1943.6 538.4,1941.6 544.8,1942.4 550,1942 551.6,1935.2 596,1886.4 617.2,1870 628.8,1850.8 644,1830.8 654,1816.8 659.6,1795.6 665.6,1782.4 669.2,1755.2 672,1742.4 673.2,1731.2 673.2,1680 674.4,1613.6 674.4,1538 675.6,1491.2 675.6,1422.4 676.8,1101.6 679.6,857.6 677.6,821.6 680,782.4 681.2,732.4 681.2,673.2 684,638.4 682.4,592.8 686.4,543.2 686.8,499.6 683.2,442.8 672.8,289.6 661.6,136 660,110.8 654.72,0 M345.67,1085.35 353.51,1001.99 358.45,928.46 358.75,879.02 363.54,868.08 370.68,865.14 450.09,864.2 564.13,863.44 680.53,863.26" fill="none" stroke="#246b83" stroke-width="10"/>
+        <g fill="#153d37" font-weight="700" font-size="56" text-anchor="middle">
+        <text x="601.77" y="668.22">3</text>
+        <text x="461.1" y="988.91">11</text>
+        <text x="462.01" y="1489.61">19</text>
+        <text x="756.79" y="1595.28">24</text>
+        <text x="161" y="477" font-size="45">N</text><path d="M161 495l-33 86 33-22 33 22Z"/>
+        <path d="M95 1660v25h200v-25" stroke="#153d37" stroke-width="8" fill="none"/>
+        <text x="195" y="1755" font-size="44">250 m</text></g>
+      </svg>
+      <figcaption>
+        <span class="key"><i class="field"></i>Crop comparisons</span>
+        <span class="key"><i class="watch"></i>Hydrology baseline</span>
+        Approximate field outlines from Exhibit 4. Exact strip locations await review.
+      </figcaption>
+    </figure>
+  </div>
+  <div class="blocks">
+    <article><h3>4. Implementation</h3><p>After sign-off, survey the sites and an access route. Use agreed parking and removable battery loggers. No utility expansion assumed. Defer planting on saturated ground.</p></article>
+    <article><h3>5. Agreement terms</h3><p>Discuss a first-year monitoring license and an operator-led lease amendment for approved strips. Review annually. If a new lease is required, evaluate a five-year term with restoration and renewal provisions.</p></article>
+    <article><h3>6. Qualifications</h3><p>Attach verified farming, survey and water-monitoring experience, evidence of insurance and up to three references. Confirm who manages the trial and who removes equipment.</p></article>
+    <article><h3>7. Tenant status</h3><p>Confirm the respondent’s status. Exhibit 7 lists Fields 1 and 19 for Finnriver. Resolve the 1 / 11 discrepancy against current agreements. No field is presumed available.</p></article>
+  </div>
+  <div class="foot"><span>1720 Center Road · Approx. 253 acres overall · Responses due 31 January 2027</span><a href="#review">Open items →</a></div>
+</section>
+
+<section id="habitat" class="sheet" aria-labelledby="habitat-title">
+  <div class="strap"><span>Stewardship plan &nbsp; / &nbsp; Proposed work</span><span>02 / 06 &nbsp; Farm &amp; watershed</span></div>
+  <h2 id="habitat-title">Room for water and wildlife</h2>
+  <p class="intro">Protect existing wet meadows, open ponds and farm access. Test where added shade can cool the creek without obstructing flow or maintenance.</p>
+  <div class="callout">
+    <h3>What the records establish</h3>
+    <p>Jefferson Land Trust holds the conservation easement. Its 2016 stewardship plan describes regular November–April flooding, winter waterfowl and habitat along Chimacum and Naylor creeks. The plan also flags maintenance access as a concern for bank plantings. Recheck current conditions and review the deed before any disturbance.</p>
+  </div>
+  <h3>Three decisions on the ground</h3>
+  <div class="row"><div><b>Creek banks</b><span class="small">Where would shade help?</span></div><p>Compare 150 ft per side with narrower and wider planning buffers. Have specialists delineate wetlands, ordinary high water and required setbacks. Preserve existing canopy and livestock exclusion. Check sun exposure, migration and flow before siting native willow, alder or cottonwood. Record survival, shade, erosion and summer temperature.</p></div>
+  <div class="row"><div><b>Wet meadow</b><span class="small">Where should land stay open?</span></div><p>Compare inundation duration, water levels and bird counts. Retain open water and existing wetland vegetation. Consider sedges and rushes only after review for fish stranding, loss of pasture and extra flooding on neighbors. No excavation or channel work in the initial scope.</p></div>
+  <div class="row"><div><b>Productive edges</b><span class="small">Where can species move?</span></div><p>Test native flowering hedges, less frequent mowing, dark edges and livestock-safe crossings. Keep safe snags, lichen-bearing trees and nurse logs. Track pollinators, invasive plants, crop damage and livestock incidents before extending the design.</p></div>
+  <h3>Connections to investigate</h3>
+  <p>Review the Finnriver edge to the south, Meacham Forest across West Valley Road and Chimacum Ridge across Center Road. Ruby Ranch and Mats Mats Ridge offer regional comparisons. Trace the creek toward the estuary and Port Townsend Bay. These links are candidates. Road crossings, fences and seasonal water can break them.</p>
+  <div class="blocks">
+    <article><h3>Observe first</h3><p>Seek current fish records and qualified passage surveys. Repeat winter bird counts, pollinator transects, amphibian checks and bat listening. Use unbaited cameras or tracks for mammals. Record effort, including visits with no detections.</p></article>
+    <article><h3>Protect sensitive locations</h3><p>Check habitat inventories, roads, terrain and flood barriers against field observations. Keep exact species and tenant locations private. Publish generalized detections separately from predicted routes, with dates and uncertainty.</p></article>
+  </div>
+  <div class="foot"><span>No current wildlife route or on-farm salmon season has been verified here.</span><a href="#region">Source register →</a></div>
+</section>
+
+<section id="pilot" class="sheet" aria-labelledby="pilot-title">
+  <div class="strap"><span>Optional research &nbsp; / &nbsp; Separate funding</span><span>03 / 06 &nbsp; Concept only</span></div>
+  <h2 id="pilot-title">A contained lagoon study</h2>
+  <p class="intro">Could a small, isolated treatment unit capture nutrients across dark winters and bright summers at an acceptable energy and labor cost?</p>
+  <div class="callout caution">
+    <p><b>Hold for investigation.</b> The reported former dairy lagoon’s elevation and flood isolation remain unverified. Survey berms, liner, groundwater, residues, hydraulic links and storm overflow. No lagoon conversion, creek connection, irrigation, wildlife access or release is proposed.</p>
+  </div>
+  <h3>Conceptual process · no engineered design</h3>
+  <figure class="process" aria-label="Separate contained study with four conceptual stages">
+    <ol>
+      <li><b>Check the site</b>Independent structural, water and sediment review</li>
+      <li><b>Isolate a unit</b>Removable module with secondary containment</li>
+      <li><b>Compare options</b>Reference versus approved treatment concepts</li>
+      <li><b>Account for outputs</b>Water balance, residues and disposal records</li>
+    </ol>
+    <figcaption>Closed study boundary · Hold water and residuals for an approved disposition. Keep the natural wetland and all food systems independent.</figcaption>
+  </figure>
+  <p class="small" style="margin-top:.8em">Candidates range from attached algal turf and rotating biofilms to closed light-driven systems. Mixed fungal and algal concepts are exploratory. A lichen-inspired material would need separate stability testing. No true lichen symbiosis or building performance is assumed.</p>
+  <h3>Three ways to observe oxygen and growth</h3>
+  <div class="sensors">
+    <figure>
+      <svg viewBox="0 0 220 116" role="img" aria-label="A cable with three point sensors at different depths in a tank">
+        <path d="M22 42H198V100H22Z" fill="#aed8df"/><path d="M22 24V100H198V24" fill="none" stroke="#245669" stroke-width="3"/>
+        <path d="M110 10V87" stroke="#20475a" stroke-width="3"/>
+        <g fill="#f3bf6a" stroke="#164d5f" stroke-width="2"><circle cx="110" cy="51" r="6"/><circle cx="110" cy="69" r="6"/><circle cx="110" cy="87" r="6"/></g>
+        <g stroke="#427e91" stroke-dasharray="4 4"><path d="M23 51h79M23 69h79M23 87h79"/></g>
+      </svg>
+      <figcaption><b>Point sensor</b>Measure dissolved oxygen at selected depths. Check temperature compensation and an independent reference.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 220 116" role="img" aria-label="Camera and light outside a transparent wall facing an oxygen-sensitive film">
+        <path d="M104 42H198V100H104Z" fill="#aed8df"/><path d="M104 23V100H198V23" fill="none" stroke="#245669" stroke-width="3"/>
+        <path d="M110 42V98" stroke="#176d63" stroke-width="8"/><path d="M110 72V88" stroke="#d8974b" stroke-width="8"/>
+        <path d="M38 27L104 43V84Z" fill="#8fbcd8" opacity=".7"/><path d="M47 78L101 49V95Z" fill="#f2be69" opacity=".52"/>
+        <rect x="20" y="20" width="24" height="13" rx="3" fill="#286985"/>
+        <path d="M20 66h23v24H20zM43 73l12-6v22l-12-6Z" fill="#204c61"/>
+      </svg>
+      <figcaption><b>Oxygen film</b>Image a calibrated film through a clear wall. Its surface pattern describes the wall, with no direct view of the tank interior.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 220 116" role="img" aria-label="An overhead camera observes the water surface and floating plant cover">
+        <path d="M22 63H198V100H22Z" fill="#aed8df"/><path d="M22 40V100H198V40" fill="none" stroke="#245669" stroke-width="3"/>
+        <path d="M106 27L42 63H180L114 27Z" fill="#f2c67d" opacity=".55"/>
+        <g fill="#49836a"><ellipse cx="70" cy="63" rx="23" ry="6"/><ellipse cx="137" cy="63" rx="19" ry="5"/><ellipse cx="166" cy="64" rx="8" ry="4"/></g>
+        <path d="M94 10h32v14H94zm9 14h14l5 7H98Z" fill="#204c61"/>
+      </svg>
+      <figcaption><b>Overhead camera</b>Estimate surface cover and chlorophyll trends. Compare with samples before interpreting imagery. Color alone cannot measure oxygen.</figcaption>
+    </figure>
+  </div>
+  <h3>What would justify another season?</h3>
+  <p>Compare nitrogen and phosphorus mass entering and leaving against a control. Account for flow, stored material, labor, power and seasonal CO₂, methane and nitrous oxide flux. Separate oxygen concentration from production by accounting for respiration, water movement and gas exchange.</p>
+  <p><b>Stop on a containment or safety failure.</b> Require testing for pathogens, metals and cyanotoxins before any approved reuse. Exclude food and feed. Count no biomass revenue or carbon benefit without independent verification.</p>
+  <div class="foot"><span>Independent authorization, operating partner, budget and removal plan required.</span><a href="#review">Decision gates →</a></div>
+</section>
+
+<section id="review" class="sheet" aria-labelledby="review-title">
+  <div class="strap"><span>Operating plan &nbsp; / &nbsp; Internal review</span><span>04 / 06 &nbsp; Before submission</span></div>
+  <h2 id="review-title">Decisions before investment</h2>
+  <p class="intro">Keep the initial agreement small enough to operate without research funding. Expand only when growers can see a return and a site review supports it.</p>
+  <div class="timeline">
+    <div><b>Before submission</b>Review leases and access. Obtain site-specific quotes and confirm the team.</div>
+    <div><b>Year one</b>Survey in months 1–2. Compare field conditions and log floods. Review results in month 12.</div>
+    <div><b>After baseline</b>Repeat promising trials on independent blocks. Require a separate review of any larger installation.</div>
+    <div><b>Regional option</b>Only after successful trials, discuss a new agreement for the coast.</div>
+  </div>
+  <h3>Cost and return</h3>
+  <p>At the Port’s published average of $12.50 per acre per month, two acres would cost <b>$25 per month or $300 per year</b> if separately priced. An existing lease could change that comparison. No Port capital contribution is assumed.</p>
+  <p>Obtain low and high quotes for survey, installation and removal. Budget annual seed, insurance, labor, calibration, laboratory, utilities, transport and drying costs separately. Compare saleable yield × confirmed price against all costs and the existing forage margin. Keep any unfunded work on hold.</p>
+  <h3>Monitoring and responsibility</h3>
+  <p>Identify operators, a funded equipment lead and an independent reviewer. Invite the Conservation District, North Olympic Salmon Coalition, WDFW, county staff and affected Tribal governments to discuss priorities. Seek Port and Land Trust review of access and design before work. Offer off-site teaching from the atlas with no unrestricted farm visits.</p>
+  <p>Pair upstream and downstream records with a reference site. Log water level, flow, temperature, dissolved oxygen, nutrients and light on a common clock. Compare before, during and after floods from safe locations. Store station coordinates, units, calibration and uncertainty. Keep lagoon records separate.</p>
+  <p class="small">Use Circaevum to compare seasons and day–night cycles. Label measurements, imagery and forecasts separately. Replay model scenarios offline, validate on a withheld season and log versions. Keep safety limits independent. Models may flag events. They cannot authorize releases, modify flows or operate infrastructure.</p>
+  <h3>Submission checklist</h3>
+  <p class="small screen">Checks apply only to this open document. Print to retain this review.</p>
+  <div class="check">
+    <label><input type="checkbox"><span>Confirm legal entity, contact, tenant status, team roles and references.</span></label>
+    <label><input type="checkbox"><span>Resolve field IDs, current leases, shared access, utilities and parking.</span></label>
+    <label><input type="checkbox"><span>Review deed, wetlands, flood risks, insurance, land use and permit needs.</span></label>
+    <label><input type="checkbox"><span>Confirm funding, operating costs, business terms and removal duties.</span></label>
+    <label><input type="checkbox"><span>Review public disclosure, remove sensitive records and check all addenda.</span></label>
+    <label><input type="checkbox"><span>Complete the seven RFP items, separate options and confirm Port receipt.</span></label>
+  </div>
+  <div class="callout"><b>Port deadline · January 31, 2027</b><br>One PDF to Heron Scott at hscott@portofpt.com. Use “Short’s Family Farm RFP – [RESPONDENT NAME]” as the subject. Verify the schedule before submission.</div>
+</section>
+
+<section id="region" class="sheet" aria-labelledby="region-title">
+  <div class="strap"><span>Regional appendix &nbsp; / &nbsp; Outside the farm request</span><span>05 / 06 &nbsp; Evidence log</span></div>
+  <h2 id="region-title">From Chimacum to the coast</h2>
+  <p class="intro">Use common observation methods across separate sites. The farm agreement would convey no shoreline rights, marine access or permission to deploy equipment.</p>
+  <div class="row">
+    <div><b>Quilcene Bay</b><span class="small">First regional discussion</span></div>
+    <p>At Herb Beck Marina, discuss passive monitoring with shellfish operators and shoreline users. The Port’s 2020 plan describes waterfront and uplands separately from submerged tidelands. Resolve intervening parcels and aquatic rights before siting any study. Keep any seaweed research contained.</p>
+  </div>
+  <div class="row">
+    <div><b>Marine trades</b><span class="small">Industrial safeguards</span></div>
+    <p>Consider sensor fabrication and stormwater studies at Boat Haven. Its 2020 marina description distinguishes Port tidelands from a state lease beneath the breakwater. Keep industrial water isolated from farming and seafood. At the airport, limit ideas to indoor calibration compatible with aviation safety.</p>
+  </div>
+  <div class="row">
+    <div><b>Town waterfront</b><span class="small">Education and access</span></div>
+    <p>Discuss shore observation at Point Hudson or the Fort Worden beach parcel with the Marine Science Center. The 2020 plan distinguishes Union Wharf improvements and tideland 51, City Dock and adjacent City land, and the former Quincy Street dock site. Check each interest individually.</p>
+  </div>
+  <div class="row">
+    <div><b>Launch sites</b><span class="small">Public use first</span></div>
+    <p>Check current construction and access at Port Hadlock, tidal rights at Mats Mats and the narrow ramp easement at Gardiner. Maintain launching lanes, public access and navigation. Verify site condition before considering even a temporary station.</p>
+  </div>
+  <div class="callout caution"><b>Before any marine action</b> · Confirm deeds, county surveys, DNR aquatic leases, treaty rights and tenant consent. Consult affected Tribes, Ecology, DNR, local agencies and shellfish operators. Protect eelgrass and forage fish habitat. No assumed public seabed access, kelp cultivation, introductions, substrate placement or discharge.</div>
+  <p class="screen" style="margin-top:1em"><a class="atlas" href="./#port" hidden>Explore the Port map →</a></p>
+  <h3>Evidence and limits</h3>
+  <div class="sources">
+    <p><b>Scope and terms · 2026.</b> <a href="https://portofpt.com/wp-content/uploads/Shorts-RFP_FINAL.pdf">Port RFP, §§2–10</a> · <a href="https://portofpt.com/bids-rfps-rfqs/">Addenda and attachments</a> · <a href="https://portofpt.com/wp-content/uploads/FAQ.pdf">FAQ, Nov 19</a> · <a href="https://portofpt.com/wp-content/uploads/7.-Current-Tenants-and-Rates1.pdf">Tenant and rate exhibit</a>. Current signatures and actual costs remain open.</p>
+    <p><b>Land · 2016–24.</b> <a href="https://portofpt.com/wp-content/uploads/2.-ShortsFamilyFarmCE_StewardshipPlan_20161215_signed.pdf">Easement stewardship plan</a> · <a href="https://saveland.org/protected-properties/short-family-farm/">Jefferson Land Trust</a> · <a href="https://portofpt.com/wp-content/uploads/Shorts-Family-Farm-Plan-Combined.070924.pdf">2024 Farm Plan</a> · <a href="https://portofpt.com/wp-content/uploads/4.-Shorts-Farm-Fields.pdf">Field map</a>. The sketch uses the atlas’s traced fields in NAD83 / UTM zone 10N. It cannot set boundaries.</p>
+    <p><b>Regional context · reviewed Dec 2026.</b> <a href="https://saveland.org/protected-properties/chimacum-ridge-community-forest/">Chimacum Ridge</a> · <a href="https://saveland.org/protected-properties/ruby-ranch/">Ruby Ranch</a> · <a href="https://portofpt.com/wp-content/uploads/CSHI-2020-Update-Final.101420.pdf#page=16">Port 2020 plan, chapter III</a> · <a href="https://portofpt.com/quilcene/">Herb Beck Marina</a> · <a href="https://portofpt.com/port-to-remove-port-hadlock-floats-rebuild-possible/">Hadlock update</a>. Historic inventory alone cannot establish present title or corridor use.</p>
+    <p><b>Research examples.</b> <a href="https://doi.org/10.2166/wst.2001.0862">Algal turf</a> · <a href="https://www.pasco-wa.gov/1178/Process-Water-Reuse-Facility-PWRF">Water reuse</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4886447/">Fungal–algal research</a>. No local treatment result, approved system or net climate benefit is claimed.</p>
+  </div>
+  <div class="foot"><span>Draft for discussion · Source links require an internet connection.</span><a href="#core">Back to top ↑</a></div>
+</section>
+<section id="water" class="sheet" aria-labelledby="water-title">
+  <div class="strap"><span>Regional appendix &nbsp; / &nbsp; Separate partnerships</span><span>06 / 06 &nbsp; Screening concepts</span></div>
+  <h2 id="water-title">Kelp, oxygen and mill water</h2>
+  <p class="intro">The farm could host a small, contained comparison. The shoreline survey and mill work would each need their own partners, permissions and funding.</p>
+  <div class="row">
+    <div><b>Quimper coast</b><span class="small">McCurdy Point to Point Wilson</span></div>
+    <p>Jeff Taylor and Chris Kelley documented a canopy gap near Glass Beach. Their drone view of feeder bluffs raises a sediment question. Test it with repeat underwater imagery of rock and sand. Pair a proposed fixed bluff camera with drone passes and kayak tracks. Match current, tide and glare. Report bed extent separately from visible fronds.</p>
+  </div>
+  <div class="row">
+    <div><b>Seaweeds</b><span class="small">Separate water supplies</span></div>
+    <p>Survey wild habitat before discussing a Hood Canal sugar kelp trial with Tribes and growers. Compare dulse and sea lettuce in clean seawater tanks. Track nitrogen in harvested dry matter and account for inputs and losses. Screen any farm amendment for salt and contaminants. Exclude lagoon and industrial biomass from food, feed and fields.</p>
+  </div>
+  <div class="row">
+    <div><b>Port Townsend Paper</b><span class="small">WA0000922 · April 2026</span></div>
+    <p>At basin outlet 001A, monthly average loads were below their limits, yet Ecology recorded two daily oxygen demand and four suspended solids exceedances. Prioritize spill capture, working diffusers, usable basin volume and settling. Compare daily loads with flow. Marine outfall 001 also receives sanitary effluent. No causal link to the kelp gap is established.</p>
+  </div>
+  <h3>Which problem would each system solve?</h3>
+  <div class="blocks">
+    <article><h3>Transfer oxygen</h3><p>Compare fine-bubble air with a stepped waterfall where a drop already exists. Count pumping energy. A fountain can demonstrate surface exchange in clean water. Check deep water independently. Reserve oxygen injection for a documented deficit and specialist review.</p></article>
+    <article><h3>Observe living surfaces</h3><p>Compare a shaded lichen rack with bare panels and an air monitor. Track growth and deposition without assuming water treatment. In a separate lined unit, test algal turf for nutrient uptake. Include dark hours and account for harvested material.</p></article>
+  </div>
+  <div class="callout"><b>Decision rule</b> · Compare against an untreated control at matched flow and temperature. Check pre-dawn and near-bottom oxygen, pH, energy, solids and upkeep. Reject designs that spread spray, disturb sediment or impede fish passage.</div>
+  <p class="screen" style="margin-top:1em"><a class="atlas" href="./#port/kelp" hidden>Map the surveys →</a> &nbsp; <a class="atlas" href="./#port/mill" hidden>Read mill records →</a> &nbsp; <a class="atlas" href="./?water=cascade#farm" hidden>Compare six systems →</a></p>
+  <div class="sources" style="margin-top:1em">
+    <p><b>Field records.</b> <a href="https://www.jeffersonmrc.org/media/htthibxj/kelpsatellitereport_2024_reduced.pdf">Jefferson MRC · Quimper</a> · <a href="https://dnr.wa.gov/sites/default/files/2025-03/aqr_nrsh_monitoring_bull_kelp_multispectral_uas.pdf#page=42">DNR drone comparison</a> · <a href="https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-32811.pdf">PNNL · Hood Canal</a> · <a href="https://repository.library.noaa.gov/view/noaa/59263/noaa_59263_DS1.pdf">Manchester tanks</a></p>
+    <p><b>Mill and research.</b> <a href="https://echo.epa.gov/effluent-charts?p_id=WA0000922">EPA ECHO</a> · <a href="https://apps.ecology.wa.gov/paris/DownloadDocument.aspx?id=648280#page=6">Ecology · Table 1</a> · <a href="https://fortress.wa.gov/ecy/industrial/UIPermit/ViewDocument.aspx?DocumentId=690#page=42">Permit · outfall inspection</a> · <a href="https://www.nps.gov/articles/lichens-as-bioindicators.htm">Lichen indicators</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34450302/">Stepped channels</a></p>
+  </div>
+  <div class="foot"><span>Independent concepts · No site access or treatment result assumed.</span><a href="#core">Back to top ↑</a></div>
+</section>
+</main>
+<script>
+if (/^https?:$/.test(location.protocol)) {
+  for (const link of document.querySelectorAll('.atlas')) link.hidden = false;
+}
+document.getElementById('print').addEventListener('click', () => window.print());
+const section = document.getElementById('reportSection');
+const sheets = [...document.querySelectorAll('main > .sheet')];
+const bar = document.querySelector('header');
+function updateSection() {
+  const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const edge = Math.max(bar.getBoundingClientRect().bottom, inset) + 24;
+  let current = sheets[0];
+  for (const sheet of sheets) {
+    if (sheet.getBoundingClientRect().top > edge) break;
+    current = sheet;
+  }
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) current = sheets.at(-1);
+  if (section.value !== current.id) section.value = current.id;
+}
+section.addEventListener('change', () => {
+  const id = section.value;
+  if (location.hash === '#' + id) document.getElementById(id).scrollIntoView();
+  else location.hash = id;
+});
+addEventListener('pageshow', updateSection);
+addEventListener('resize', updateSection);
+addEventListener('scroll', updateSection, {passive:true});
+updateSection();
+</script>
+</body>
+</html>

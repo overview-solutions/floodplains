@@ -4,7 +4,7 @@ const usd = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'});
 const money = n => usd.format(n);
 const number = (n, digits=0) => n.toLocaleString('en-US',{maximumFractionDigits:digits});
 const allStreams = () => $('tributaries').checked;
-let trackAffected = false, streamLine, channels, primary;
+let trackAffected = false, multiFields = false, streamLine, channels, primary;
 
 function preparePlanning(d, extra) {
   const collections = ['fields','yards','envelopes','buildings','ponds'];
@@ -37,6 +37,7 @@ function preparePlanning(d, extra) {
     channels(true);
     if (onFarm()) {
       trackAffected = true;
+      multiFields = true;
       selectedLand = null;
       landList = false;
       $('showFields').checked = true;
@@ -45,9 +46,17 @@ function preparePlanning(d, extra) {
     else refreshPlanning();
     if (inBasin()) openBasin('');
   };
+  $('multiFields').onclick = () => {
+    multiFields = !multiFields;
+    if (multiFields) $('showFields').checked = true;
+    pickLand(null,false);
+  };
+  $('everyField').onclick = () => selectFields(d.fields);
+  $('bufferFields').onclick = () => selectFields(Lease.affectedFields(d,bandIndex,false));
   $('emptyLots').onclick = () => {
     trackAffected = false;
     chosen.clear();
+    if (multiFields) selectedLand = null;
     refreshPlanning();
   };
   $('estimateCSV').onclick = exportEstimate;
@@ -65,9 +74,40 @@ function syncSelection() {
 }
 function resetEstimate() {
   trackAffected = false;
+  multiFields = false;
   chosen.clear();
   yardSizes.clear();
   channels(false);
+}
+// Bulk field shortcuts preserve any separately quoted sites. Reject the
+// entire change if it would price an overlapping building envelope twice.
+function selectFields(fields) {
+  const sites = [...chosen].filter(item => item.key[0] !== 'f');
+  for (const f of fields) {
+    const conflict = Lease.conflict(sites,f,farmData.overlapSf);
+    if (conflict) {
+      $('fieldMessage').textContent = f.name+' overlaps '+conflict.name+'. Remove that site first. Selection unchanged.';
+      return;
+    }
+  }
+  trackAffected = false;
+  chosen.clear();
+  for (const item of [...sites,...fields]) chosen.add(item);
+  multiFields = true;
+  $('showFields').checked = true;
+  pickLand(null,false);
+}
+function selectField(field) {
+  if (!multiFields) return pickLand(selectedLand===field ? null : field,false);
+  const conflict = Lease.conflict(chosen,field,farmData.overlapSf);
+  if (conflict) {
+    $('fieldMessage').textContent = field.name+' overlaps '+conflict.name+'. Remove that site first.';
+    return;
+  }
+  landList = false;
+  selectedLand = null;
+  $('showFields').checked = true;
+  toggleLot(field);
 }
 function toggleLot(item) {
   trackAffected = false;
@@ -79,7 +119,7 @@ function toggleLot(item) {
 function renderEstimate(item) {
   const el = $('estimate'), q = Lease.quote(item,yardSizes);
   const adjacent = item.envelope && farmData.envelopes[item.envelope-1];
-  el.hidden = item === farmData.farm && chosen.size > 0;
+  el.hidden = item === farmData.farm && (chosen.size > 0 || multiFields);
   if (q) {
     const yard = item.key[0] === 'y', gross = item.key[0] === 'e';
     const conflict = Lease.conflict(chosen,item,farmData.overlapSf);
@@ -92,6 +132,13 @@ function renderEstimate(item) {
         ' × ' + money(bill.rate) + ' per ' + bill.unit;
     };
     display();
+    if (item.key[0] === 'f') {
+      const cost = Lease.fieldCosts([item],bandIndex,$('farmFlood').checked);
+      const area = $('farmFlood').checked ? 'Buffer or Zone A' : 'Buffer';
+      const caption = document.createElement('p');
+      caption.textContent = area+' · '+money(cost.affected.monthly)+'/mo · Outside · '+money(cost.outside.monthly)+'/mo';
+      el.append(caption);
+    }
     const btn = $('toggleLot');
     btn.textContent = chosen.has(item) ? 'Remove lot' : 'Add lot';
     btn.onclick = () => toggleLot(item);
@@ -139,20 +186,52 @@ function renderEstimate(item) {
   }
   renderBasket();
 }
+function renderFieldComparison(cost, fema) {
+  const box = $('fieldComparison');
+  box.replaceChildren();
+  if (!cost.count) return;
+  const table = document.createElement('table');
+  const title = table.createCaption();
+  title.textContent = cost.count+(cost.count===1?' field':' fields')+' · '+money(Lease.rates.f)+'/ac per month · '+
+    (bandIndex ? bandIndex*25+' ft '+(allStreams()?'all streams':'main stem') : 'Buffer off');
+  const head = table.createTHead().insertRow();
+  for (const label of ['Field area','Acres','Monthly','Yearly']) {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    cell.textContent = label;
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  function add(label, part) {
+    const row = body.insertRow(), name = document.createElement('th');
+    name.scope = 'row';
+    name.textContent = label;
+    row.append(name);
+    for (const value of [number(part.ac,2),money(part.monthly),money(part.annual)]) row.insertCell().textContent = value;
+  }
+  add('Full fields',cost.full);
+  if (bandIndex) add('In buffer',cost.buffer);
+  if (fema) {
+    add('Zone A',cost.flood);
+    if (bandIndex) add('Either or both',cost.affected);
+  }
+  if (fema || bandIndex) add(fema ? (bandIndex?'Outside both':'Outside Zone A') : 'Outside buffer',cost.outside);
+  box.append(table);
+  const note = document.createElement('small');
+  note.textContent = (fema && bandIndex ? number(cost.overlap.ac,2)+' ac in both layers counted once. ' : '')+
+    'Area prices are alternatives within the full field total. Sites are separate.';
+  box.append(note);
+}
 function renderBasket() {
   $('basket').hidden = !(chosen.size || trackAffected);
-  const fields = [...chosen].filter(f => f.id);
-  const affected = fields.reduce((n,f) => n + Lease.impact(f,bandIndex,$('farmFlood').checked),0);
+  const fema = $('farmFlood').checked;
+  const costs = Lease.fieldCosts(chosen,bandIndex,fema);
   $('monthlyTotal').textContent = money(Lease.sum(chosen,yardSizes)) + ' / mo';
-  $('lotCount').textContent = chosen.size + (trackAffected ? ' affected fields' : chosen.size === 1 ? ' lot' : ' lots');
+  $('lotCount').textContent = chosen.size + (trackAffected ? ' affected fields' : chosen.size === 1 ? ' full lot' : ' full lots');
+  $('estimateCSV').disabled = !chosen.size;
+  renderFieldComparison(costs,fema);
   const box = $('lineItems');
   box.replaceChildren();
-  if (fields.length) {
-    const summary = document.createElement('p');
-    summary.textContent = 'Affected field area · ' + number(affected,2) +
-      ' ac · ' + money(affected*Lease.rates.f) + '/mo. Overlap counted once.';
-    box.append(summary);
-  }
   const rows = document.createElement('div');
   rows.id = 'lotRows';
   for (const item of chosen) {
@@ -174,13 +253,22 @@ function renderBasket() {
   box.append(note);
 }
 function exportEstimate() {
-  const rows = [['Lot','Billable quantity','Unit','USD per unit monthly','USD monthly','Mapped acres','FEMA acres','Buffer acres','FEMA enabled','Selected flood layers ac (mapped footprint)','Stream scenario','Buffer feet each side']];
+  const fema = $('farmFlood').checked;
+  const rows = [['Lot','Billable quantity','Unit','USD per unit monthly','USD monthly','Mapped acres','FEMA acres','Buffer acres','FEMA enabled','Selected flood layers ac (mapped footprint)','Stream scenario','Buffer feet each side','USD annually',
+    'Buffer USD monthly','Buffer USD annually','FEMA and buffer overlap ac','Selected layers USD monthly','Selected layers USD annually','Outside selected layers ac','Outside USD monthly','Outside USD annually']];
+  const comparison = cost => cost.count ? [cost.buffer.monthly.toFixed(2),cost.buffer.annual.toFixed(2),cost.overlap.ac,
+    cost.affected.monthly.toFixed(2),cost.affected.annual.toFixed(2),cost.outside.ac,cost.outside.monthly.toFixed(2),cost.outside.annual.toFixed(2)] : Array(8).fill('');
+  const scenario = allStreams() ? 'All mapped streams' : 'Main stem';
   for (const item of chosen) {
     const q = Lease.quote(item,yardSizes);
     rows.push([item.name,q.quantity,q.unit,q.rate.toFixed(2),q.monthly.toFixed(2),item.ac,item.fema,
-      item.buf[bandIndex],$('farmFlood').checked,Lease.impact(item,bandIndex,$('farmFlood').checked),
-      allStreams() ? 'All mapped streams' : 'Main stem',bandIndex*25]);
+      item.buf[bandIndex],fema,Lease.impact(item,bandIndex,fema),scenario,bandIndex*25,(q.monthly*12).toFixed(2),
+      ...comparison(Lease.fieldCosts([item],bandIndex,fema))]);
   }
-  rows.push(['Total','','','',Lease.sum(chosen,yardSizes).toFixed(2)],['Scenario only. Gross envelopes and estimated yards. Total uses unrounded quantities.']);
+  const cost = Lease.fieldCosts(chosen,bandIndex,fema), total = Lease.sum(chosen,yardSizes);
+  if (cost.count) rows.push(['Field subtotal',cost.full.ac,'ac',Lease.rates.f.toFixed(2),cost.full.monthly.toFixed(2),
+    cost.full.ac,cost.flood.ac,cost.buffer.ac,fema,cost.affected.ac,scenario,bandIndex*25,cost.full.annual.toFixed(2),...comparison(cost)]);
+  rows.push(['Total','','','',total.toFixed(2),'','','','','','','',(total*12).toFixed(2)],
+    ['Planning scenario. Field area prices are alternatives included in the full lot total. Overlap is counted once. Totals use unrounded quantities.']);
   save('Shorts-Farm-estimate.csv',rows.map(r => r.map(v => '"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv');
 }

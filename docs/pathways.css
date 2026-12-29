@@ -1,0 +1,138 @@
+body:has(#pathways[open]){overflow:hidden}
+#pathways{
+  --edge:#d5ded4;--sub:#415f57;--dark:#133d35;
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--dark);background:#f5f6ef;margin:0;padding:0;border:none;border-radius:0;
+  width:100%;height:100dvh;max-width:none;max-height:none;overflow:auto;
+  font-variant-numeric:tabular-nums;overscroll-behavior:contain
+}
+#pathways :focus-visible{outline:3px solid #e7983e;outline-offset:2px}
+#pathways a{color:#196653;text-underline-offset:3px;font-size:12px;font-weight:600}
+#pathways p{font-size:13px;line-height:1.48;margin:7px 0 0}
+#pathways h3{font:500 22px/1.17 Georgia,serif;letter-spacing:-.5px;margin:0 0 12px}
+#pathways .bio-line h3{margin:0}
+#pathways button,#pathways input,#pathways select{font:600 13px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+#pathways select,#pathways input[type=date]{background:#f6f8f2;border:1px solid #c9d7cd;color:inherit;
+  padding:8px;border-radius:7px;min-width:0;width:100%;height:37px}
+#pathways label{font-weight:600;margin:12px 0 5px;font-size:12px}
+#pathways summary{margin:9px 0 0;cursor:pointer;color:#20604f;font-size:12px;font-weight:600}
+.bio-kicker{font-weight:700;letter-spacing:1.6px;text-transform:uppercase;font-size:10px;color:#53746a}
+.bio-bar,.bio-line,.bio-season,.bio-buttons{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bio-bar{background:#fffef7f7;position:sticky;top:0;z-index:2;isolation:isolate;border-bottom:1px solid var(--edge);
+  padding:18px max(3vw,calc((100% - 1320px)/2))}
+#bioTitle{margin:3px 0 0;font:500 clamp(24px,2.5vw,34px)/1.1 Georgia,serif;letter-spacing:-.8px}
+#bioClose{white-space:nowrap}
+#bioClose span{font-size:18px;line-height:.85}
+.bio-body{margin:24px auto 48px;max-width:1320px;width:94%;display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:start}
+.bio-rail{position:sticky;top:115px}
+.bio-rail .bio-kicker{margin:6px 0 12px 5px}
+#bioFields,#bioProtected{display:grid;gap:5px;margin-bottom:18px}
+#pathways .bio-rail button{display:flex;gap:10px;justify-content:flex-start;padding:10px;
+  background:transparent;text-align:left;border:1px solid transparent;border-radius:11px;font-size:14px}
+#pathways .bio-rail button:hover{background:#eaf0e6}
+#pathways .bio-rail button[aria-pressed=true]{background:#dfeddc;border-color:#a4c1a2}
+.bio-rail button svg{width:37px;height:37px;padding:5px;border-radius:50%;color:#3f7059;background:#e5ebda}
+.bio-rail button[aria-pressed=true] svg{background:#1b5347;color:#dbf4ad}
+.bio-rail button small{display:block;font-weight:400;margin-top:2px}
+#pathways .bio-rail p{padding:12px 5px 0;border-top:1px solid var(--edge);font-size:12px}
+#bioPlan{display:inline-block;margin:8px 5px}
+.bio-mobile{display:none}
+.bio-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);align-items:start;gap:15px;min-width:0}
+.bio-route{grid-column:1/-1;border-radius:17px;background:radial-gradient(ellipse at 84% 3%,#22625d,transparent 70%),#103932;
+  padding:17px 22px 23px;color:#fcfcef}
+#bioRouteTitle{font:500 22px Georgia,serif;letter-spacing:-.3px}
+#bioMode{color:#c5e7d7}
+#bioSteps{padding:19px 0 0;margin:15px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;
+  border-top:1px solid #ffffff30}
+#bioSteps li{position:relative;display:grid;gap:2px;justify-items:center;text-align:center;align-content:start}
+#bioSteps li:not(:last-child)::after{content:"";position:absolute;top:24px;left:calc(50% + 32px);
+  width:calc(100% - 66px);height:1px;background:linear-gradient(90deg,#81b9a788,#c6de9e)}
+#bioSteps li:not(:last-child)::before{content:"";position:absolute;top:21px;right:31px;
+  width:6px;height:6px;border-top:1px solid #c6de9e;border-right:1px solid #c6de9e;transform:rotate(45deg)}
+#bioSteps svg{background:#ffffff08;border:1px solid #75a99988;width:49px;height:49px;padding:9px;
+  color:#cff6a1;border-radius:50%;margin-bottom:7px}
+#bioSteps li:nth-child(2) svg{color:#f4d99b}
+#bioSteps li:nth-child(3) svg{color:#ffb9a3}
+#bioSteps li:last-child svg{color:#9ddfe4}
+#bioSteps strong{font-size:clamp(13px,1.22vw,17px);font-weight:600}
+#bioSteps span{font-size:12px;color:#c5dcd7}
+.bio-details,.bio-site{display:grid;gap:15px;min-width:0}
+.bio-card{background:#fffef9;border:1px solid var(--edge);border-radius:14px;padding:18px 19px;min-width:0;overflow-wrap:anywhere}
+.bio-season{align-items:baseline;flex-wrap:wrap;gap:4px 9px}
+.bio-season strong{font-size:14px;color:#276844}
+#bioProcess{border-left:3px solid #a2bd7b;padding-left:10px}
+#bioEvidence>div{display:grid;grid-template-columns:106px minmax(0,1fr);gap:8px;
+  align-items:baseline;color:var(--sub);font-size:13px;line-height:1.45}
+#bioEvidence>div+div{border-top:1px solid #e3e8df;padding-top:10px;margin-top:10px}
+#bioEvidence b{color:#185847;font-size:12px;letter-spacing:.05px}
+#bioEvidence a{display:inline-block}
+#pathways #bioField{width:auto;max-width:48%}
+#pathways .bio-flag{background:#eff0dc;border-radius:7px;padding:8px 10px;color:#684c1e;font-weight:600;margin-top:12px}
+#bioExposure dl{margin:10px 0;font-size:13px;color:var(--sub)}
+#bioExposure dl div{display:flex;justify-content:space-between;gap:4px}
+#bioExposure dd{font-weight:600;margin:0;color:var(--dark);white-space:nowrap}
+#pathways #bioWarning{border-left:3px solid #dca044;padding-left:9px;color:#774821;margin:10px 0 7px}
+#pathways #bioWarning.bio-stop{border-color:#b93f2d;color:#902e22;background:#fff0ea;padding:9px;font-weight:600}
+#bioSafetyLinks{display:flex;gap:12px;flex-wrap:wrap}
+#bioOutput{color:var(--sub);font-size:13px}
+#bioOutput table{width:100%;border-collapse:collapse}
+#bioOutput :is(th,td){text-align:right;padding:6px;border-bottom:1px solid #dfe7dd}
+#bioOutput th{font-size:12px;background:#eff4ec}
+#bioOutput :is(th,td):first-child{text-align:left}
+.bio-orbit{background:#0e282b;color:#e3f4e7;border-radius:11px;margin-top:12px;display:flex;align-items:center;gap:10px;
+  padding:9px 12px 9px 5px;font-size:12px}
+#bioDial{width:48%;height:auto;aspect-ratio:1;flex:none}
+#bioMonth{display:block;font-size:15px;margin:2px 0 4px}
+#bioWindow{color:#c9dcd5}
+#bioWindow.bio-mark{color:#ffb4d0}
+#pathways .bio-target{display:flex;align-items:center;gap:7px;cursor:pointer}
+.bio-target input{accent-color:#1b5347;margin:0}
+#bioRotation{font-size:12px;color:var(--sub);margin:10px 0 12px}
+#bioRotation>div{display:grid;grid-template-columns:repeat(3,1fr);background:#f2f4ed;border-radius:8px;margin-top:6px}
+#bioRotation span{text-align:center;font-size:11px;padding:7px 2px}
+#bioRotation b{display:block;font-size:11px}
+#bioRotation .bio-current{border-radius:8px;background:#d7eacf;color:#18493a}
+.bio-buttons button{flex:1;padding:9px 6px}
+#bioYear{background:var(--dark);color:#fffef7}
+#bioYear:hover{background:#215f52}
+@media(max-height:740px){.bio-rail{position:static}}
+@media(max-width:1100px){
+  .bio-body{grid-template-columns:1fr;gap:15px;margin-top:14px}
+  .bio-rail{position:static;display:grid;grid-template-columns:2fr 1fr;gap:6px}
+  #bioFields,#bioProtected{grid-row:2;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0}
+  .bio-rail .bio-kicker{margin:0 0 0 5px}
+  #pathways .bio-rail button{padding:7px;gap:6px}
+  .bio-rail button small,.bio-rail p,#bioPlan{display:none}
+  .bio-rail button svg{width:31px;height:31px;flex-shrink:0}
+  #bioEvidence>div{grid-template-columns:1fr;gap:3px}
+}
+@media(max-width:860px){
+  .bio-rail{display:none}
+  #pathways .bio-mobile{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;margin:0}
+  .bio-main{grid-template-columns:minmax(0,1fr)}
+  .bio-details,.bio-site{display:contents}
+  .bio-route{order:0}
+  .bio-site>section:first-child{order:2}
+  .bio-calendar{order:3}
+  .bio-details>section:nth-child(2){order:4}
+  .bio-details>section:last-child{order:5}
+  #bioDial{max-width:185px}
+  .bio-orbit{justify-content:center}
+  #bioSteps li{padding:0 2px}
+}
+@media(max-width:640px){
+  .bio-body{gap:10px}
+  .bio-main{gap:10px}
+  .bio-bar{padding:13px 3%;gap:6px}
+  #bioTitle{font-size:21px}
+  #pathways #bioClose{padding:7px;font-size:12px}
+  #bioClose span,.bio-bar .bio-kicker,#bioMode{display:none}
+  .bio-route,.bio-card{padding:14px}
+  #bioRouteTitle{font-size:19px}
+  #bioSteps{grid-template-columns:1fr;padding-top:9px;gap:10px;margin-top:10px}
+  #bioSteps li{display:grid;grid-template-columns:34px auto;text-align:left;justify-items:start;column-gap:10px;row-gap:0}
+  #bioSteps svg{grid-row:1/3;width:34px;height:34px;padding:6px;margin:0}
+  #bioSteps li:not(:last-child)::before{display:none}
+  #bioSteps li:not(:last-child)::after{height:10px;width:1px;left:19px;top:35px}
+  #bioOutput :is(th,td){padding:5px 3px;font-size:11.5px}
+}
